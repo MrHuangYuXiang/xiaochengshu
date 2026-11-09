@@ -48,9 +48,8 @@ export const UserSchemaWithFollow = objectType({
 
 const workCommonFields = {
     title: stringType,
-    permission: numberType,
     user_id: stringType,
-    type: numberType,
+    permission: numberType,
 }
 
 // 作品简单模型
@@ -66,12 +65,20 @@ export const workDetailSchema = objectType({
     content: stringType,
 })
 
+// 作品合集模型
+export const workCollectionSchema = objectType({
+    ...baseSchema,
+    type: numberType,
+    name: stringType,
+    intro: stringType,
+    user_id: stringType,
+})
+
 // 作品附件模型
 export const workAttachmentSchema = objectType({
     ...baseSchema,
     work_id: stringType,
     path: stringType,
-    priority: numberType,
     type: numberType,
 })
 

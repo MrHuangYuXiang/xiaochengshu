@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-  import { onMounted, ref, watch } from 'vue'
+  import { ref, watch } from 'vue'
 
   const props = withDefaults(defineProps<{
     fields: {text: string, key: string}[]
@@ -28,13 +28,18 @@
   const currentIndex = ref(0)
 
   const clickField = (index: number) => {
+    if (index === currentIndex.value) return
     currentIndex.value = index
     emits("changeField", props.fields[index]!.key)
   }
 
   watch(() => props.fields, (newFields) => {
     if (newFields[0]) emits("changeField", newFields[0].key)
-  }, { immediate: true })
+  }, {
+      // 组件挂载自动触发一次
+      immediate: true
+    }
+  )
 
 </script>
 

@@ -4,7 +4,7 @@ import { sscanf } from "scanf"
 import { AppError } from "./app-error.js"
 import fs from "fs"
 import { clientEvents } from "../domain/model/dto/event.js"
-import { FileExtEnum } from '../domain/model/enum/file.js';
+import { FileTypeEnum } from '../domain/model/enum/file.js';
 import { getEnv } from '../helper/env.js';
 
 // 路由映射表
@@ -40,12 +40,12 @@ export class FormHeader {
 
     // 仅对文件字段有值,当字段为普通字段时以下为空字符串
     filename: string
-    contentType: FileExtEnum
+    contentType: FileTypeEnum
 
     constructor() {
         this.name = ""
         this.filename = ""
-        this.contentType = FileExtEnum.JSON
+        this.contentType = FileTypeEnum.JSON
     }
 }
 
@@ -71,7 +71,7 @@ export class FormParser {
     private writerProvider: undefined | ((fieldType: FormHeader) => Promise<WritableStreamDefaultWriter<Buffer>>)
 
     // 当前可接受的文件类型
-    private accept: FileExtEnum[] = []
+    private accept: FileTypeEnum[] = []
 
     // reject和resolve对象
     private currentReject: (err: any) => void
@@ -117,7 +117,7 @@ export class FormParser {
         this.status = 0
         this.isEnd = false
         this.isExecuting = false
-        this.accept = [FileExtEnum.JSON]
+        this.accept = [FileTypeEnum.JSON]
         this.currentFieldHeader = new FormHeader()
         this.currentReadSize = 0
     }
@@ -127,11 +127,11 @@ export class FormParser {
         switch (contentType) {
             case "image/jpeg":
             case "image/jpg":
-                return FileExtEnum.JPG
+                return FileTypeEnum.JPG
             case "image/png":
-                return FileExtEnum.PNG
+                return FileTypeEnum.PNG
             case "video/mp4":
-                return FileExtEnum.MP4
+                return FileTypeEnum.MP4
             default:
                 throw new AppError(`非法的文件类型: ${contentType}`)
         }
@@ -142,20 +142,20 @@ export class FormParser {
         this.currentReadSize += size
         const mb = this.currentReadSize / 1024 / 1024
         switch (this.currentFieldHeader.contentType) {
-            case FileExtEnum.JSON:
+            case FileTypeEnum.JSON:
                 const maxJsonFileSize = Number(getEnv("MAX_JSON_FILE_SIZE"))
                 if (mb > maxJsonFileSize) {
                     throw new AppError(`json文件大小不能超过 ${maxJsonFileSize} mb`)
                 }
                 break
-            case FileExtEnum.JPG:
-            case FileExtEnum.PNG:
+            case FileTypeEnum.JPG:
+            case FileTypeEnum.PNG:
                 const maxImageFileSize = Number(getEnv("MAX_IMAGE_FILE_SIZE"))
                 if (mb > maxImageFileSize) {
                     throw new AppError(`图片文件大小不能超过 ${maxImageFileSize} mb`)
                 }
                 break
-            case FileExtEnum.MP4:
+            case FileTypeEnum.MP4:
                 const maxVideoFileSize = Number(getEnv("MAX_VIDEO_FILE_SIZE"))
                 if (mb > maxVideoFileSize) {
                     throw new AppError(`视频文件大小不能超过 ${maxVideoFileSize} mb`)
@@ -171,7 +171,7 @@ export class FormParser {
      */
     exec(
         provider: (fieldType: FormHeader) => Promise<WritableStreamDefaultWriter<Buffer>>,
-        accept: FileExtEnum[],
+        accept: FileTypeEnum[],
     ) {
         return new Promise(async (resolve, reject) => {
             if (this.isEnd) {
@@ -320,7 +320,7 @@ export async function getFormJsonData<T extends z.ZodObject>(parser: FormParser,
     try {
         await parser.exec(async (fieldHeader: FormHeader) => {
             return writer
-        }, [FileExtEnum.JSON])
+        }, [FileTypeEnum.JSON])
         return stream.parse()
     } catch (error) {
         await writer.close()

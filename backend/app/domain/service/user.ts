@@ -1,7 +1,7 @@
 import { getCurrent } from "../../lib/local-stroage.js";
 import { BaseService } from "./base.js";
 import { UserTable, FollowTable } from "../model/db-schema/user.js";
-import { WorkCollectTable, WorkTable, WorkLikeTable } from "../model/db-schema/work.js";
+import { WorkTable } from "../model/db-schema/work.js";
 import { eq, and, inArray, getTableColumns, gt, sql, count, desc, fillPlaceholders } from "drizzle-orm";
 import {
     updateUserInput,
@@ -25,7 +25,7 @@ import { v4 as uuidv4 } from "uuid";
 import { heartbeatClientEvent, ClientEventType } from "../model/dto/event.js";
 import { AppError } from "../../lib/app-error.js";
 import { ClientChatMessageTypeEnum, ClientChatSessionTypeEnum } from "../model/enum/chat.js";
-import { FileExtEnum } from "../model/enum/file.js";
+import { FileTypeEnum } from "../model/enum/file.js";
 import e from "express";
 import { ChatMessageTable, ChatSessionMemberTable, ChatSessionTable } from "../model/db-schema/chat.js";
 
@@ -72,6 +72,9 @@ export class UserService extends BaseService {
                 avatar_path: userAvatarPath,
                 is_complete_profile: 0,
             })
+
+            // 作品模块初始化
+            await this.workShareService.init()
 
             // 创建默认会话
             const ids = await this.chatShareService.createDefaultSession(userId)
@@ -167,8 +170,6 @@ export class UserService extends BaseService {
             followingCount: current.tx.select({ "count": count(FollowTable.id).as("followingCount") }).from(FollowTable).where(eq(FollowTable.follower_id, body.userId)).as("followingCount"),
             followerCount: current.tx.select({ "count": count(FollowTable.id).as("followerCount") }).from(FollowTable).where(eq(FollowTable.following_id, body.userId)).as("followerCount"),
             workCount: current.tx.select({ "count": count(WorkTable.id).as("workCount") }).from(WorkTable).where(eq(WorkTable.user_id, body.userId)).as("workCount"),
-            likeCount: current.tx.select({ "count": count(WorkLikeTable.id).as("likeCount") }).from(WorkLikeTable).where(eq(WorkLikeTable.user_id, body.userId)).as("likeCount"),
-            collectCount: current.tx.select({ "count": count(WorkCollectTable.id).as("collectCount") }).from(WorkCollectTable).where(eq(WorkCollectTable.user_id, body.userId)).as("collectCount"),
         }).
             from(followRelationSubQuery).
             where(eq(followRelationSubQuery.user.id, body.userId))
@@ -194,11 +195,11 @@ export class UserService extends BaseService {
         }
 
         if (jsonData.isUploadAvatar) {
-            avatarPath = await this.fileStorage.writeFileByParser(
+            avatarPath = (await this.fileStorage.writeFileByParser(
                 `/user-avatars/${current.payload.userId}`,
                 parser,
-                [FileExtEnum.JPG, FileExtEnum.PNG]
-            )
+                [FileTypeEnum.JPG, FileTypeEnum.PNG]
+            )).filePath
             user["avatar_path"] = avatarPath
         }
 

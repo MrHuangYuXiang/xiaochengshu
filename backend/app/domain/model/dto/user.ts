@@ -24,13 +24,8 @@ export const getUserDetailOutput = objectType({
         followerCount: numberType,
         // 作品数量
         workCount: numberType,
-        // 点赞作品数量
-        likeCount: numberType,
-        // 收藏作品数量
-        collectCount: numberType,
     }).optional(),
-}
-)
+})
 
 // 更新用户信息输入
 export const updateUserInput = objectType({

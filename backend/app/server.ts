@@ -4,14 +4,12 @@ import { ChatService } from "./domain/service/chat.js"
 import { WorkService } from "./domain/service/work.js"
 import { ReportService } from "./domain/service/report.js"
 import {
-    getWorksInput,
     createWorkCommentInput,
     createWorkCommentOutput,
     getWorkDetailInput,
     getWorkDetailOutput,
     getWorkCommentsOutput,
     getWorkCommentsInput,
-    getWorksOutput,
     likeWorkInput,
     collectWorkInput,
     likeWorkCommentInput,
@@ -19,8 +17,22 @@ import {
     shareWorkInput,
     replyWorkCommentInput,
     replyWorkCommentOutput,
-    createImageWorkInput,
-    createVideoWorkInput,
+    createWorkInput,
+    getPublicWorksOutput,
+    getPublicWorksInput,
+    getPrivateWorksOutput,
+    getPrivateWorksInput,
+    getLikeWorksOutput,
+    getLikeWorksInput,
+    getCollecteWorksOutput,
+    getCollecteWorksInput,
+    getRecommendWorksOutput,
+    getRecommendWorksInput,
+    getWorksByCollectionOutput,
+    getWorksByCollectionInput,
+    createWorkCollectionInput,
+    getUserWorkCollectionsInput,
+    getUserWorkCollectionsOutput,
 } from "./domain/model/dto/work.js"
 import {
     smsSendInput,
@@ -66,6 +78,7 @@ import { ReportShareService } from "./domain/service/report-share.js"
 import { UserShareService } from "./domain/service/user-share.js"
 import { ChatShareService } from "./domain/service/chat-share.js"
 import type { FileStoragePort } from "./port/file-storage-port.js"
+import { ShareService } from "./domain/service/share.js"
 
 export interface ServerPort {
     Run(): void
@@ -92,12 +105,13 @@ export class Server implements ServerPort {
         const workShareService = new WorkShareService(this.fileStorage, clientManager)
         const userShareService = new UserShareService(this.fileStorage, clientManager)
         const chatShareService = new ChatShareService(this.fileStorage, clientManager)
-
+        const shareService = new ShareService(this.fileStorage, clientManager, chatShareService, workShareService, userShareService, reportShareService)
+        
         // 服务实例
-        const chatService = new ChatService(this.fileStorage, clientManager, chatShareService, workShareService, userShareService, reportShareService)
-        const reportService = new ReportService(this.fileStorage, clientManager, chatShareService, workShareService, userShareService, reportShareService)
-        const userService = new UserService(this.fileStorage, clientManager, chatShareService, workShareService, userShareService, reportShareService)
-        const workService = new WorkService(this.fileStorage, clientManager, chatShareService, workShareService, userShareService, reportShareService)
+        const chatService = new ChatService(this.fileStorage, clientManager, chatShareService, workShareService, userShareService, reportShareService, shareService)
+        const reportService = new ReportService(this.fileStorage, clientManager, chatShareService, workShareService, userShareService, reportShareService, shareService)
+        const userService = new UserService(this.fileStorage, clientManager, chatShareService, workShareService, userShareService, reportShareService, shareService)
+        const workService = new WorkService(this.fileStorage, clientManager, chatShareService, workShareService, userShareService, reportShareService, shareService)
 
         // express中间件注册
         this.app.use(express.json())
@@ -123,9 +137,13 @@ export class Server implements ServerPort {
 
         // 作品模块
         this.registerHandler('/get/work', getWorkDetailInput, getWorkDetailOutput, workService.getWorkDetail.bind(workService))
-        this.registerHandler('/get/works', getWorksInput, getWorksOutput, workService.getWorks.bind(workService))
-        this.registerHandler('/create/image/work', createImageWorkInput, undefined, workService.createImageWork.bind(workService))
-        this.registerHandler('/create/video/work', createVideoWorkInput, undefined, workService.createVideoWork.bind(workService))
+        this.registerHandler('/get/public/works', getPublicWorksInput, getPublicWorksOutput, workService.getPublicWorks.bind(workService))
+        this.registerHandler('/get/private/works', getPrivateWorksInput, getPrivateWorksOutput, workService.getPrivateWorks.bind(workService))
+        this.registerHandler('/get/like/works', getLikeWorksInput, getLikeWorksOutput, workService.getLikeWorks.bind(workService))
+        this.registerHandler('/get/collect/works', getCollecteWorksInput, getCollecteWorksOutput, workService.getCollecteWorks.bind(workService))
+        this.registerHandler('/get/recommend/works', getRecommendWorksInput, getRecommendWorksOutput, workService.getRecommendWorks.bind(workService))
+        this.registerHandler('/get/collection/works', getWorksByCollectionInput, getWorksByCollectionOutput, workService.getWorksByCollection.bind(workService))
+        this.registerHandler('/create/work', createWorkInput, undefined, workService.createWork.bind(workService))
         this.registerHandler('/delete/work', deleteWorkInput, undefined, workService.deleteWork.bind(workService))
         this.registerHandler('/like/work', likeWorkInput, undefined, workService.likeWork.bind(workService))
         this.registerHandler('/collect/work', collectWorkInput, undefined, workService.collectWork.bind(workService))
@@ -134,6 +152,8 @@ export class Server implements ServerPort {
         this.registerHandler('/create/work/comment', createWorkCommentInput, createWorkCommentOutput, workService.createWorkComment.bind(workService))
         this.registerHandler('/reply/work/comment', replyWorkCommentInput, replyWorkCommentOutput, workService.replyWorkComment.bind(workService))
         this.registerHandler('/like/work/comment', likeWorkCommentInput, undefined, workService.likeWorkComment.bind(workService))
+        this.registerHandler('/create/work/collection', createWorkCollectionInput, undefined, workService.createWorkCollection.bind(workService))
+        this.registerHandler('/get/user/work/collections', getUserWorkCollectionsInput, getUserWorkCollectionsOutput, workService.getUserWorkCollections.bind(workService))
 
         // 聊天模块
         this.registerHandler('/create/chat/session', createSessionInput, createSessionOutput, chatService.createSession.bind(chatService))

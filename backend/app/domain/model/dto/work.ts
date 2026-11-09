@@ -1,5 +1,5 @@
-import { WorkPermissionEnum } from "../enum/work.js";
-import { userSchema, workDetailSchema, workSimpleSchema, workCommentSchema, page, workAttachmentSchema, UserSchemaWithFollow } from "./common.js";
+import { WorkCollectionTypeEnum, WorkPermissionEnum } from "../enum/work.js";
+import { userSchema, workDetailSchema, workSimpleSchema, workCommentSchema, page, workAttachmentSchema, UserSchemaWithFollow, workCollectionSchema } from "./common.js";
 import {
     booleanType,
     numberType,
@@ -15,6 +15,13 @@ export const workCommentAggregate = {
     isLiked: numberType,
     likeCount: numberType,
     replyCount: numberType,
+}
+
+// 作品聚合模型
+export const workAggregate = {
+    user: userSchema,
+    work: workDetailSchema,
+    coverImage: workAttachmentSchema,
 }
 
 // 获取作品详情输入
@@ -35,32 +42,96 @@ export const getWorkDetailOutput = objectType({
     }).optional(),
 })
 
-// 获取用户作品列表输入
-export const getWorksInput = objectType({
+// 获取用户公共作品输入
+export const getPublicWorksInput = objectType({
     ...page,
-    // 查询类型
-    type: stringType.refine((value) => {
-        const validTypes = ["recommend", "self-public", "self-private", "like", "collect", "following"]
-        return validTypes.includes(value)
-    }, { message: "type参数非法" }),
     // 目标用户id
     targetUserId: stringType,
 })
 
-// 获取用户作品列表输出
-export const getWorksOutput = objectType({
-    workList: arrayType(objectType({
-        user: userSchema,
-        work: workSimpleSchema,
-        cover_image: workAttachmentSchema,
-        likeCount: numberType,
-        isLiked: numberType,
-    })),
+// 获取用户公共作品输出
+export const getPublicWorksOutput = objectType({
+    works: arrayType(objectType(workAggregate)),
+})
+
+// 获取用户私密作品输入
+export const getPrivateWorksInput = objectType({
+    ...page,
+    // 目标用户id
+    targetUserId: stringType,
+})
+
+// 获取用户私密作品输出
+export const getPrivateWorksOutput = objectType({
+    works: arrayType(objectType(workAggregate)),
+})
+
+// 获取用户点赞作品输入
+export const getLikeWorksInput = objectType({
+    ...page,
+    // 目标用户id
+    targetUserId: stringType,
+})
+
+// 获取用户点赞作品输出
+export const getLikeWorksOutput = objectType({
+    works: arrayType(objectType(workAggregate)),
+})
+
+// 获取用户收藏作品输入
+export const getCollecteWorksInput = objectType({
+    ...page,
+    // 目标用户id
+    targetUserId: stringType,
+})
+
+// 获取用户收藏作品输出
+export const getCollecteWorksOutput = objectType({
+    works: arrayType(objectType(workAggregate)),
+})
+
+// 获取指定合集作品输入
+export const getWorksByCollectionInput = objectType({
+    ...page,
+    // 目标合集id
+    collectionId: stringType,
+})
+
+// 获取指定合集作品输出
+export const getWorksByCollectionOutput = objectType({
+    works: arrayType(objectType(workAggregate)),
+})
+
+// 获取推荐作品输入
+export const getRecommendWorksInput = objectType({
+    ...page,
+})
+
+// 获取推荐作品输出
+export const getRecommendWorksOutput = objectType({
+    works: arrayType(objectType(workAggregate)),
 })
 
 // 删除作品输入
 export const deleteWorkInput = objectType({
     workId: stringType,
+})
+
+// 创建作品合集输入
+export const createWorkCollectionInput = objectType({
+    name: stringType.min(1, "合集名称至少为1个字符").max(20, "合集名称最多为20个字符"),
+    intro: stringType.min(1, "合集介绍至少为1个字符").max(200, "合集介绍最多为200个字符"),
+})
+
+// 获取用户的作品合集输入
+export const getUserWorkCollectionsInput = objectType({
+    userId: stringType,
+    ...page,
+})
+
+// 获取用户的作品合集输出
+export const getUserWorkCollectionsOutput = objectType({
+    collections: arrayType(workCollectionSchema),
 })
 
 // 获取作品评论输入
@@ -140,23 +211,17 @@ export const likeWorkCommentInput = objectType({
     isLike: numberType,
 })
 
-// 创建作品公共字段
-export const createWorkFields = {
+// 创建作品输入
+export const createWorkInput = objectType({
     title: stringType.min(1, "请输入作品标题").max(20, "作品标题长度不能超过20"),
     content: stringType.min(1, "请输入作品内容").max(200, "作品内容长度不能超过200"),
+    // 作品权限 1: 公开 2: 私有
     permission: numberType.refine((value) => {
-        if (WorkPermissionEnum[value]) return true
+        if (Object.values(WorkPermissionEnum).includes(value)) return true
         else return false
     }, { message: "权限无效" }),
-}
-
-// 发布图片作品输入
-export const createImageWorkInput = objectType({
-    ...createWorkFields,
-    workImageCount: numberType.min(1, "至少需要一张图片").max(9, "最多上传9张图片"),
-})
-
-// 发布视频作品输入
-export const createVideoWorkInput = objectType({
-    ...createWorkFields,
+    // 加入的合集id
+    collectionIds: arrayType(stringType),
+    // 附件数量
+    attachmentCount: numberType.gte(2, "至少需要两个附件").lte(20, "最多上传20个附件"),
 })

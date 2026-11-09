@@ -4,7 +4,7 @@ import path from "path"
 import { Writable } from "stream"
 import { getEnv } from "../helper/env.js";
 import { AppError } from "../lib/app-error.js";
-import { FileExtEnum } from "../domain/model/enum/file.js";
+import { FileTypeEnum } from "../domain/model/enum/file.js";
 import type { FormHeader, FormParser } from "../lib/framework-ext.js";
 import { execCommandLineProgram } from "../lib/command-line.js";
 import { getCurrent } from "../lib/local-stroage.js";
@@ -25,17 +25,17 @@ export class LocalFileStorageAdapter extends baseFileStorageAdapter implements F
     // 已写入文件映射表
     private writtenFiles: Map<string, string[]> = new Map()
 
-    async writeFileByParser(filePathWithoutExt: string, parser: FormParser, accept: FileExtEnum[]) {
+    async writeFileByParser(filePathWithoutExt: string, parser: FormParser, accept: FileTypeEnum[]) {
         const current = getCurrent()
         let writer: WritableStreamDefaultWriter<Buffer> | undefined
-        let fileExt: FileExtEnum | undefined
+        let fileType: FileTypeEnum | undefined
         let filePath = ""
         let realPath = ""
 
         try {
             await parser.exec(async (fieldHeader: FormHeader) => {
-                fileExt = fieldHeader.contentType
-                filePath = `${filePathWithoutExt}${fileExt}`
+                fileType = fieldHeader.contentType
+                filePath = `${filePathWithoutExt}${fileType}`
                 realPath = this.getFilePath(filePath)
 
                 // 保存本次写入的文件路径
@@ -47,7 +47,7 @@ export class LocalFileStorageAdapter extends baseFileStorageAdapter implements F
             }, accept)
 
             // 如果写入mp4文件,需要前置元数据(faststart)
-            if (fileExt === FileExtEnum.MP4) {
+            if (fileType === FileTypeEnum.MP4) {
                 await execCommandLineProgram("ffmpeg", [
                     "-y",
                     "-i", realPath,
@@ -59,7 +59,10 @@ export class LocalFileStorageAdapter extends baseFileStorageAdapter implements F
                 await fs.promises.rename(`${realPath}.tmp.mp4`, realPath)
             }
 
-            return filePath
+            return {
+                filePath,
+                fileType: fileType as FileTypeEnum,
+            }
         } catch (error) {
             writer?.close()
             throw error
@@ -83,16 +86,5 @@ export class LocalFileStorageAdapter extends baseFileStorageAdapter implements F
     async commit() {
         const current = getCurrent()
         this.writtenFiles.delete(current.requestId)
-    }
-
-    async mp4ExtractKeyFrame(inputFilePath: string, outputFilePath: string) {
-        await execCommandLineProgram("ffmpeg", [
-            "-y",
-            "-skip_frame", "nokey",
-            "-i", this.getFilePath(inputFilePath),
-            "-frames:v", "1",
-            "-update", "1",
-            this.getFilePath(outputFilePath)
-        ])
     }
 }

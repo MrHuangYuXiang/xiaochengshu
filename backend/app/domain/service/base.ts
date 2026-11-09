@@ -4,6 +4,8 @@ import type { ChatShareService } from "./chat-share.js"
 import type { WorkShareService } from "./work-share.js"
 import type { UserShareService } from "./user-share.js"
 import type { ReportShareService } from "./report-share.js"
+import type { ShareService } from "./share.js"
+
 
 // 公共服务基类
 export class BaseShareService {
@@ -16,8 +18,7 @@ export class BaseShareService {
     }
 }
 
-// 服务基类
-export class BaseService extends BaseShareService {
+export class BaseServiceWithoutShare extends BaseShareService {
     protected readonly chatShareService: ChatShareService
     protected readonly workShareService: WorkShareService
     protected readonly userShareService: UserShareService
@@ -36,5 +37,22 @@ export class BaseService extends BaseShareService {
         this.workShareService = workShareService
         this.userShareService = userShareService
         this.reportShareService = reportShareService
+    }
+}
+
+export class BaseService extends BaseServiceWithoutShare {
+    protected readonly shareService: ShareService
+
+    constructor(
+        fileStorage: FileStoragePort,
+        clientManager: ClientManagerPort,
+        chatShareService: ChatShareService,
+        workShareService: WorkShareService,
+        userShareService: UserShareService,
+        reportShareService: ReportShareService,
+        shareService: ShareService,
+    ) {
+        super(fileStorage, clientManager, chatShareService, workShareService, userShareService, reportShareService)
+        this.shareService = shareService
     }
 }

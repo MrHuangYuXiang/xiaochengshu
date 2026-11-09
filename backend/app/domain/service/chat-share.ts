@@ -8,7 +8,7 @@ import { ClientChatMessageTypeEnum, ClientChatSessionTypeEnum } from "../model/e
 import { AppError } from "../../lib/app-error.js";
 import { ClientEventType, pushChatMessageClientEvent } from "../model/dto/event.js";
 import type { workInteractInputFields } from "../model/dto/work.js";
-import { throwServerError } from "../../lib/app-error.js";
+import { ServerError } from "../../lib/app-error.js";
 import { BaseShareService } from "./base.js";
 
 export class ChatShareService extends BaseShareService {
@@ -136,7 +136,7 @@ export class ChatShareService extends BaseShareService {
             }
           })
         } else {
-          throwServerError()
+          throw ServerError()
         }
     }
 

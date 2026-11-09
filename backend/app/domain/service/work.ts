@@ -2,7 +2,7 @@ import { db } from "../db.js";
 import { BaseService } from "./base.js";
 import { getCurrent } from "../../lib/local-stroage.js";
 import { FollowTable, UserTable } from "../model/db-schema/user.js";
-import { WorkTable, WorkCollectTable, WorkCommentTable, WorkLikeTable, WorkCommentLikeTable, WorkAttachmentTable } from "../model/db-schema/work.js";
+import { WorkTable, WorkCommentTable, WorkCommentLikeTable, WorkAttachmentTable, WorkCollectionTable, WorkCollectionRelationTable } from "../model/db-schema/work.js";
 import { and, eq, getTableColumns, count, inArray, not, sql, desc, like, asc } from "drizzle-orm";
 import type { Request, Response } from "express";
 import {
@@ -11,8 +11,6 @@ import {
   createWorkCommentOutput,
   getWorkCommentsInput,
   getWorkCommentsOutput,
-  getWorksInput,
-  getWorksOutput,
   likeWorkInput,
   collectWorkInput,
   likeWorkCommentInput,
@@ -21,18 +19,32 @@ import {
   shareWorkInput,
   replyWorkCommentInput,
   replyWorkCommentOutput,
-  createImageWorkInput,
-  createVideoWorkInput,
+  getPublicWorksInput,
+  getPublicWorksOutput,
+  createWorkInput,
+  getPrivateWorksInput,
+  getPrivateWorksOutput,
+  getLikeWorksInput,
+  getLikeWorksOutput,
+  getCollecteWorksOutput,
+  getCollecteWorksInput,
+  getWorksByCollectionInput,
+  getWorksByCollectionOutput,
+  getRecommendWorksInput,
+  getRecommendWorksOutput,
+  createWorkCollectionInput,
+  getUserWorkCollectionsInput,
+  getUserWorkCollectionsOutput,
 } from "../model/dto/work.js";
 import { v4 as uuidv4 } from "uuid";
 import { handleRawSqlRes } from "../../helper/sql.js";
 import { FormParser, getFormJsonData } from "../../lib/framework-ext.js";
-import { AppError, throwServerError, throwServerBusy } from "../../lib/app-error.js";
-import { WorkAttachmentPriorityEnum, WorkAttachmentTypeEnum, WorkPermissionEnum, WorkTypeEnum } from "../model/enum/work.js";
-import { FileExtEnum } from "../model/enum/file.js";
+import { AppError, ServerError, throwServerBusy } from "../../lib/app-error.js";
+import { WorkAttachmentTypeEnum, WorkCollectionTypeEnum, WorkPermissionEnum } from "../model/enum/work.js";
+import { FileTypeEnum } from "../model/enum/file.js";
 import { getTableConfig } from "drizzle-orm/mysql-core";
 import { ClientChatMessageTypeEnum } from "../model/enum/chat.js";
-import { getRequestBody, getRequestPage } from "../model/dto/index.js";
+import { getPage, getRequestBody, getRequestPage } from "../model/dto/index.js";
 
 export class WorkService extends BaseService {
   /** 获取作品详情 */
@@ -45,15 +57,20 @@ export class WorkService extends BaseService {
 
     const likeSubQuery = this.workShareService.getLikeSubQuery()
 
-    const collectSubQuery = db.
-      select({
-        collectWorkId: WorkCollectTable.work_id,
-        collectCount: sql<number>`COUNT(${WorkCollectTable.id})`.as("collectCount"),
-        isCollected: sql<number>`MAX(CASE WHEN ${WorkCollectTable.user_id} = ${current.payload.userId} THEN 1 ELSE 0 END)`.as("isCollected"),
-      }).
-      from(WorkCollectTable).
-      groupBy(WorkCollectTable.work_id).
-      as("collectSubQuery")
+    const collectSubQuery = db
+      .select({
+        collectWorkId: WorkCollectionRelationTable.work_id,
+        collectCount: sql<number>`COUNT(${WorkCollectionRelationTable.id})`.as("collectCount"),
+        isCollected: sql<number>`MAX(CASE WHEN ${WorkCollectionTable.user_id} = ${current.payload.userId} THEN 1 ELSE 0 END)`.as("isCollected"),
+      })
+      .from(WorkCollectionTable)
+      .innerJoin(
+        WorkCollectionRelationTable,
+        eq(WorkCollectionTable.id, WorkCollectionRelationTable.collection_id)
+      )
+      .where(eq(WorkCollectionTable.type, WorkCollectionTypeEnum.COLLECT))
+      .groupBy(WorkCollectionRelationTable.work_id)
+      .as("collectSubQuery");
 
     const work = await db.select({
       user: followRelationSubQuery.user,
@@ -82,8 +99,10 @@ export class WorkService extends BaseService {
     const attachments = await db.
       select().
       from(WorkAttachmentTable).
-      where(eq(WorkAttachmentTable.work_id, workId)).
-      orderBy(asc(WorkAttachmentTable.priority))
+      where(and(
+        eq(WorkAttachmentTable.work_id, workId),
+        not(eq(WorkAttachmentTable.type, WorkAttachmentTypeEnum.COVER)),
+      ))
 
     res.json(getWorkDetailOutput.parse({
       work: {
@@ -93,198 +112,320 @@ export class WorkService extends BaseService {
     }))
   }
 
-  /** 
-   * 获取作品
-   * 所有获取多作品都统一请求该接口,避免sql,作品权限过滤等重复逻辑
-   * 散落在多个接口函数中
-   * 输入type字段: 
-      - "recommend": 推荐作品
-      - "self-public": 获取用户发布的公开作品
-      - "self-private": 获取用户发布的私密作品
-      - "like": 获取用户点赞的作品
-      - "collect": 获取用户收藏的作品
-      - "following": 获取当前用户关注的作者的作品
+  /**
+   * 获取用户公开作品
    */
-  async getWorks(req: Request, res: Response) {
+  async getPublicWorks(req: Request, res: Response) {
     const current = getCurrent()
-    const body = getRequestBody<typeof getWorksInput>(res)
-    const targetUserId = body.targetUserId
-    const { offset, limit } = getRequestPage(res)
-    let whereStmt: any[] = [eq(WorkTable.permission, WorkPermissionEnum.PUBLIC)]
+    const body = getRequestBody<typeof getPublicWorksInput>(res)
+    const { offset, limit } = getPage(body)
 
-    switch (body.type) {
-      /**
-       * 获取推荐作品
-       * TODO: 推荐系统未实现,返回作品按时间降序模拟 
-       */
-      case "recommend":
-        break
+    const works = await this.workShareService.getWorks(
+      and(
+        eq(WorkTable.permission, WorkPermissionEnum.PUBLIC),
+        eq(WorkTable.user_id, current.payload.userId),
+      ),
+      offset,
+      limit,
+    )
 
-      // 获取用户发布的公开作品
-      case "self-public":
-        whereStmt.push(eq(WorkTable.user_id, targetUserId))
-        break
-
-      // 获取用户发布的私密作品
-      case "self-private":
-        whereStmt.pop()
-        whereStmt.push(eq(WorkTable.user_id, targetUserId), eq(WorkTable.permission, WorkPermissionEnum.PRIVATE))
-        break
-
-      // 获取用户点赞的作品
-      case "like":
-        const likedWorkIds = (await db.
-          select({ workId: WorkLikeTable.work_id }).
-          from(WorkLikeTable).
-          where(eq(WorkLikeTable.user_id, targetUserId)).
-          orderBy(desc(WorkLikeTable.created_at)).
-          limit(limit).
-          offset(offset)).
-          map((item) => item.workId)
-        whereStmt.push(inArray(WorkTable.id, likedWorkIds))
-        break
-
-      // 获取用户收藏的作品
-      case "collect":
-        const collectedWorkIds = (await db.
-          select({ workId: WorkCollectTable.work_id }).
-          from(WorkCollectTable).
-          where(eq(WorkCollectTable.user_id, targetUserId)).
-          orderBy(desc(WorkCollectTable.created_at)).
-          limit(limit).
-          offset(offset)).
-          map((item) => item.workId)
-        whereStmt.push(inArray(WorkTable.id, collectedWorkIds))
-        break
-
-      // 获取当前用户关注作者的作品
-      case "following":
-        const followingUserIds = (await db.
-          select({ followingUserId: FollowTable.following_id }).
-          from(FollowTable).
-          where(eq(FollowTable.follower_id, current.payload.userId)).
-          orderBy(desc(FollowTable.created_at)).
-          limit(limit).
-          offset(offset)).
-          map((item) => item.followingUserId)
-        whereStmt.push(inArray(WorkTable.user_id, followingUserIds))
-        break
-    }
-
-    const likeSubQuery = this.workShareService.getLikeSubQuery()
-
-    const works = await current.tx.select({
-      user: UserTable,
-      work: WorkTable,
-      cover_image: WorkAttachmentTable,
-      likeCount: sql<number>`CASE WHEN likeSubQuery.likeCount IS NULL THEN 0 ELSE likeSubQuery.likeCount END`,
-      isLiked: sql<number>`CASE WHEN likeSubQuery.isLiked IS NULL THEN 0 ELSE likeSubQuery.isLiked END`,
-    }).
-      from(WorkTable).
-      leftJoin(WorkAttachmentTable, and(
-        eq(WorkTable.id, WorkAttachmentTable.work_id),
-        eq(WorkAttachmentTable.priority, WorkAttachmentPriorityEnum.COVER),
-        eq(WorkAttachmentTable.type, WorkAttachmentTypeEnum.IMAGE),
-      )).
-      leftJoin(UserTable, eq(WorkTable.user_id, UserTable.id)).
-      leftJoin(likeSubQuery, eq(WorkTable.id, likeSubQuery.workId)).
-      where(and(...whereStmt)).
-      limit(limit).
-      offset(offset).
-      orderBy(desc(WorkTable.created_at))
-
-    res.json(getWorksOutput.parse({
-      workList: works.map((item) => ({
-        ...item,
-      }))
+    res.json(getPublicWorksOutput.parse({
+      works: works,
     }))
   }
 
-  /**
-   * 发布图片作品, 前端上传的第一张图片默认设置为封面图片
-   */
-  async createImageWork(req: Request, res: Response) {
+  /** 获取用户私密作品 */
+  async getPrivateWorks(req: Request, res: Response) {
+    const current = getCurrent()
+    const body = getRequestBody<typeof getPrivateWorksInput>(res)
+    const { offset, limit } = getPage(body)
+
+    const works = await this.workShareService.getWorks(
+      and(
+        eq(WorkTable.permission, WorkPermissionEnum.PRIVATE),
+        eq(WorkTable.user_id, current.payload.userId),
+      ),
+      offset,
+      limit,
+    )
+
+    res.json(getPrivateWorksOutput.parse({
+      works: works,
+    }))
+  }
+
+  /** 获取用户点赞作品 */
+  async getLikeWorks(req: Request, res: Response) {
+    const current = getCurrent()
+    const body = getRequestBody<typeof getLikeWorksInput>(res)
+    const { offset, limit } = getPage(body)
+
+    const works = await this.workShareService.getWorksByCollection(
+      and(
+        eq(WorkCollectionTable.type, WorkCollectionTypeEnum.LIKE),
+        eq(WorkCollectionTable.user_id, current.payload.userId),
+      ),
+      offset,
+      limit,
+    )
+
+    res.json(getLikeWorksOutput.parse({
+      works: works,
+    }))
+  }
+
+  /** 获取用户收藏作品 */
+  async getCollecteWorks(req: Request, res: Response) {
+    const current = getCurrent()
+    const body = getRequestBody<typeof getCollecteWorksInput>(res)
+    const { offset, limit } = getPage(body)
+
+    const works = await this.workShareService.getWorksByCollection(
+      and(
+        eq(WorkCollectionTable.type, WorkCollectionTypeEnum.COLLECT),
+        eq(WorkCollectionTable.user_id, current.payload.userId),
+      ),
+      offset,
+      limit,
+    )
+
+    res.json(getCollecteWorksOutput.parse({
+      works: works,
+    }))
+  }
+
+  /** 获取指定合集作品 */
+  async getWorksByCollection(req: Request, res: Response) {
+    const current = getCurrent()
+    const body = getRequestBody<typeof getWorksByCollectionInput>(res)
+    const { offset, limit } = getPage(body)
+
+    const works = await this.workShareService.getWorksByCollection(
+      and(
+        eq(WorkCollectionTable.type, WorkCollectionTypeEnum.CUSTOM),
+        eq(WorkCollectionTable.id, body.collectionId),
+      ),
+      offset,
+      limit,
+    )
+
+    res.json(getWorksByCollectionOutput.parse({
+      works: works,
+    }))
+  }
+
+  /** TODO: 获取推荐作品,未实现推荐系统,当前仅为普通查询 */
+  async getRecommendWorks(req: Request, res: Response) {
+    const current = getCurrent()
+    const body = getRequestBody<typeof getRecommendWorksInput>(res)
+    const { offset, limit } = getPage(body)
+
+    const works = await this.workShareService.getWorks(
+      and(
+        eq(WorkTable.permission, WorkPermissionEnum.PUBLIC),
+      ),
+      offset,
+      limit,
+    )
+
+    res.json(getRecommendWorksOutput.parse({
+      works: works,
+    }))
+  }
+
+  async createWork(req: Request, res: Response) {
     const current = getCurrent()
     const formParser = new FormParser(req)
     const workId = uuidv4()
     const images: Array<typeof WorkAttachmentTable.$inferInsert> = []
-    const jsonData = await getFormJsonData(formParser, createImageWorkInput)
 
-    // 解析图片流并写入文件
-    for (let i = 0; i < jsonData.workImageCount; i++) {
+    // 解析json数据
+    const jsonData = await getFormJsonData(formParser, createWorkInput)
+    for (let i = 0; i < jsonData.attachmentCount; i++) {
       const imageId = uuidv4()
-      const filePath = await this.fileStorage.writeFileByParser(`/work-attachments/${imageId}`, formParser, [FileExtEnum.JPG, FileExtEnum.PNG])
+      let workType: WorkAttachmentTypeEnum
+      
+      const writeRes = await this.fileStorage.writeFileByParser(
+        `/work-attachments/${imageId}`,
+        formParser,
+        [FileTypeEnum.JPG, FileTypeEnum.PNG, FileTypeEnum.MP4]
+      )
+
+      // 判断附件类型
+      if (i === 0) {
+        workType = WorkAttachmentTypeEnum.COVER
+      } else if (writeRes.fileType === FileTypeEnum.MP4) {
+        workType = WorkAttachmentTypeEnum.VIDEO
+      } else {
+        workType = WorkAttachmentTypeEnum.IMAGE
+      }
+
       images.push({
         id: imageId,
         work_id: workId,
-        path: filePath,
-        // 第一张图片默认为封面图片
-        type: WorkAttachmentTypeEnum.IMAGE,
-        priority: i === 0 ? WorkAttachmentPriorityEnum.COVER : WorkAttachmentPriorityEnum.NORMAL,
+        path: writeRes.filePath,
+        type: workType,
       })
     }
 
-    // 数据库插入图片信息
+    // 写入附件信息
     await current.tx.insert(WorkAttachmentTable).values(images)
-
-    // 数据库插入作品信息
+    
+    // 写入作品信息
     await current.tx.insert(WorkTable).values({
       id: workId,
       user_id: current.payload.userId,
       title: jsonData.title,
       content: jsonData.content,
-      type: WorkTypeEnum.IMAGE,
       permission: jsonData.permission,
     })
-  }
-
-  // 发布视频作品
-  async createVideoWork(req: Request, res: Response) {
-    const current = getCurrent()
-    const formParser = new FormParser(req)
-    const workId = uuidv4()
-    const coverImageId = uuidv4()
-    let videos: typeof WorkAttachmentTable.$inferInsert[] = []
-
-    const jsonData = await getFormJsonData(formParser, createVideoWorkInput)
-    const videoId = uuidv4()
-    const videoPath = await this.fileStorage.writeFileByParser(`/work-attachments/${videoId}`, formParser, [FileExtEnum.MP4])
-    videos.push({
-      id: videoId,
-      work_id: workId,
-      path: videoPath,
-      type: WorkAttachmentTypeEnum.VIDEO,
-      priority: WorkAttachmentPriorityEnum.NORMAL,
-    })
-
-    // 提取首个关键帧作为封面图片
-    const coverFilePath = `/work-attachments/${coverImageId}${FileExtEnum.JPG}`
-    await this.fileStorage.mp4ExtractKeyFrame(videoPath, coverFilePath)
-    videos.push({
-      id: coverImageId,
-      work_id: workId,
-      path: coverFilePath,
-      type: WorkAttachmentTypeEnum.IMAGE,
-      priority: WorkAttachmentPriorityEnum.COVER,
-    })
-
-    // 数据库插入视频信息
-    await current.tx.insert(WorkAttachmentTable).values(videos)
-    // 数据库插入作品信息
-    await current.tx.insert(WorkTable).values({
-      id: workId,
-      user_id: current.payload.userId,
-      title: jsonData.title,
-      content: jsonData.content,
-      type: WorkTypeEnum.VIDEO,
-      permission: jsonData.permission,
-    })
+    
+    // 写入作品合集关联信息
+    if (jsonData.collectionIds.length > 0) {
+      await current.tx.insert(WorkCollectionRelationTable).values(
+        jsonData.collectionIds.map((item) => ({
+          collection_id: item,
+          work_id: workId,
+        }))
+      )
+    }
   }
 
   /** 删除作品(级联删除相关资源) */
   async deleteWork(req: Request, res: Response) {
     const body = getRequestBody<typeof deleteWorkInput>(res)
     await this.workShareService.deleteWork(body.workId)
+  }
+
+  // 点赞作品
+  async likeWork(req: Request, res: Response) {
+    const body = getRequestBody<typeof likeWorkInput>(res)
+    const current = getCurrent()
+    
+    // 查询当前用户的点赞合集
+    const collection = await current.tx
+        .select()
+        .from(WorkCollectionTable)
+        .where(and(
+          eq(WorkCollectionTable.type, WorkCollectionTypeEnum.LIKE),
+          eq(WorkCollectionTable.user_id, current.payload.userId),
+        ))
+    if (!collection[0]) {
+      throw ServerError()
+    }
+
+    // 点赞作品
+    if (body.isLike) {
+      await current.tx.insert(WorkCollectionRelationTable).values({
+        collection_id: collection[0].id,
+        work_id: body.workId,
+      })
+    
+      // 发送互动消息
+      await this.chatShareService.sendInteractionMessage(body, ClientChatMessageTypeEnum.WORK_LIKE_NOTICE)
+    }
+
+    // 取消点赞作品
+    else {
+      await current.tx.delete(WorkCollectionRelationTable).where(and(
+        eq(WorkCollectionRelationTable.work_id, body.workId),
+        eq(WorkCollectionRelationTable.collection_id, collection[0].id),
+      ))
+    }
+  }
+
+  // 收藏作品
+  async collectWork(req: Request, res: Response) {
+    const body = getRequestBody<typeof collectWorkInput>(res)
+    const current = getCurrent()
+
+    const collection = await current.tx
+        .select()
+        .from(WorkCollectionTable)
+        .where(and(
+          eq(WorkCollectionTable.type, WorkCollectionTypeEnum.COLLECT),
+          eq(WorkCollectionTable.user_id, current.payload.userId),
+        ))
+    if (!collection[0]) {
+      throw ServerError()
+    }
+    // 收藏作品
+    if (body.isCollect) {
+      await current.tx.insert(WorkCollectionRelationTable).values({
+        collection_id: collection[0].id,
+        work_id: body.workId,
+      })
+
+      // 发送互动消息
+      await this.chatShareService.sendInteractionMessage(body, ClientChatMessageTypeEnum.WORK_COLLECT_NOTICE)
+    } else {
+      await current.tx.delete(WorkCollectionRelationTable).where(and(
+        eq(WorkCollectionRelationTable.work_id, body.workId),
+        eq(WorkCollectionRelationTable.collection_id, collection[0].id),
+      ))
+    }
+  }
+
+  // 分享作品
+  async shareWork(req: Request, res: Response) {
+    const body = getRequestBody<typeof shareWorkInput>(res)
+    const current = getCurrent()
+
+    // 向目标会话发送分享消息
+    await this.chatShareService.sendChatMessage({
+      session_id: body.sessionId,
+      user_id: current.payload.userId,
+      type: ClientChatMessageTypeEnum.WORK_SHARE,
+      content: "",
+    }, {
+      [ClientChatMessageTypeEnum.WORK_SHARE]: {
+        work_id: body.workId,
+        work_title: body.workTitle,
+        work_cover_image_path: body.workCoverImagePath,
+        work_user_id: body.workUserId,
+        work_user_name: body.workUserName,
+        work_user_avatar_path: body.workUserAvatarPath,
+      }
+    })
+
+    // 向作品作者发送互动消息
+    await this.chatShareService.sendInteractionMessage(
+      body,
+      ClientChatMessageTypeEnum.WORK_FORWARD_NOTICE,
+    )
+  }
+
+  /** 创建作品合集 */
+  async createWorkCollection(req: Request, res: Response) {
+    const current = getCurrent()
+    const body = getRequestBody<typeof createWorkCollectionInput>(res)
+
+    await current.tx.insert(WorkCollectionTable).values({
+      type: WorkCollectionTypeEnum.CUSTOM,
+      name: body.name,
+      intro: body.intro,
+      user_id: current.payload.userId,
+    })
+  }
+
+  /** 获取用户合集作品 */
+  async getUserWorkCollections(req: Request, res: Response) {
+    const current = getCurrent()
+    const body = getRequestBody<typeof getUserWorkCollectionsInput>(res)
+    const { offset, limit } = getPage(body)
+
+    const collections = await current.tx.
+      select({
+        ...getTableColumns(WorkCollectionTable),
+      }).
+      from(WorkCollectionTable).
+      where(eq(WorkCollectionTable.user_id, body.userId)).
+      offset(offset).
+      limit(limit)
+
+    res.json(getUserWorkCollectionsOutput.parse({
+      collections: collections,
+    }))
   }
 
   /**
@@ -470,80 +611,6 @@ export class WorkService extends BaseService {
     res.json(replyWorkCommentOutput.parse({
       comment: comment[0],
     }))
-  }
-
-  // 点赞作品
-  async likeWork(req: Request, res: Response) {
-    const body = getRequestBody<typeof likeWorkInput>(res)
-    const current = getCurrent()
-
-    // 点赞作品
-    if (body.isLike) {
-      await current.tx.insert(WorkLikeTable).values({
-        work_id: body.workId,
-        user_id: current.payload.userId,
-      })
-
-      // 发送互动消息
-      await this.chatShareService.sendInteractionMessage(body, ClientChatMessageTypeEnum.WORK_LIKE_NOTICE)
-    }
-
-    // 取消点赞作品
-    else {
-      await current.tx.delete(WorkLikeTable).where(and(
-        eq(WorkLikeTable.work_id, body.workId),
-        eq(WorkLikeTable.user_id, current.payload.userId),
-      ))
-    }
-  }
-
-  // 收藏作品
-  async collectWork(req: Request, res: Response) {
-    const body = getRequestBody<typeof collectWorkInput>(res)
-    const current = getCurrent()
-    if (body.isCollect) {
-      await current.tx.insert(WorkCollectTable).values({
-        work_id: body.workId,
-        user_id: current.payload.userId,
-      })
-
-      // 发送互动消息
-      await this.chatShareService.sendInteractionMessage(body, ClientChatMessageTypeEnum.WORK_COLLECT_NOTICE)
-    } else {
-      await current.tx.delete(WorkCollectTable).where(and(
-        eq(WorkCollectTable.work_id, body.workId),
-        eq(WorkCollectTable.user_id, current.payload.userId),
-      ))
-    }
-  }
-
-  // 分享作品
-  async shareWork(req: Request, res: Response) {
-    const body = getRequestBody<typeof shareWorkInput>(res)
-    const current = getCurrent()
-
-    // 向目标会话发送分享消息
-    await this.chatShareService.sendChatMessage({
-      session_id: body.sessionId,
-      user_id: current.payload.userId,
-      type: ClientChatMessageTypeEnum.WORK_SHARE,
-      content: "",
-    }, {
-      [ClientChatMessageTypeEnum.WORK_SHARE]: {
-        work_id: body.workId,
-        work_title: body.workTitle,
-        work_cover_image_path: body.workCoverImagePath,
-        work_user_id: body.workUserId,
-        work_user_name: body.workUserName,
-        work_user_avatar_path: body.workUserAvatarPath,
-      }
-    })
-
-    // 向作品作者发送互动消息
-    await this.chatShareService.sendInteractionMessage(
-      body,
-      ClientChatMessageTypeEnum.WORK_FORWARD_NOTICE,
-    )
   }
 
   // 点赞评论

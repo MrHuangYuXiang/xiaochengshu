@@ -196,9 +196,7 @@
                         "user",
                         "followingCount",
                         "followerCount",
-                        "workCount",
-                        "likeCount",
-                        "collectCount"
+                        "workCount"
                       ],
                       "properties": {
                         "user": {
@@ -259,12 +257,6 @@
                           "type": "integer"
                         },
                         "workCount": {
-                          "type": "integer"
-                        },
-                        "likeCount": {
-                          "type": "integer"
-                        },
-                        "collectCount": {
                           "type": "integer"
                         }
                       }
@@ -620,9 +612,8 @@
                             "created_at",
                             "updated_at",
                             "title",
-                            "permission",
                             "user_id",
-                            "type",
+                            "permission",
                             "content"
                           ],
                           "properties": {
@@ -638,13 +629,10 @@
                             "title": {
                               "type": "string"
                             },
-                            "permission": {
-                              "type": "integer"
-                            },
                             "user_id": {
                               "type": "string"
                             },
-                            "type": {
+                            "permission": {
                               "type": "integer"
                             },
                             "content": {
@@ -662,7 +650,6 @@
                               "updated_at",
                               "work_id",
                               "path",
-                              "priority",
                               "type"
                             ],
                             "properties": {
@@ -680,9 +667,6 @@
                               },
                               "path": {
                                 "type": "string"
-                              },
-                              "priority": {
-                                "type": "integer"
                               },
                               "type": {
                                 "type": "integer"
@@ -731,7 +715,7 @@
         }
       }
     },
-    "/get/works": {
+    "/get/public/works": {
       "post": {
         "parameters": [],
         "responses": {
@@ -742,19 +726,17 @@
                 "schema": {
                   "type": "object",
                   "required": [
-                    "workList"
+                    "works"
                   ],
                   "properties": {
-                    "workList": {
+                    "works": {
                       "type": "array",
                       "items": {
                         "type": "object",
                         "required": [
                           "user",
                           "work",
-                          "cover_image",
-                          "likeCount",
-                          "isLiked"
+                          "coverImage"
                         ],
                         "properties": {
                           "user": {
@@ -807,9 +789,9 @@
                               "created_at",
                               "updated_at",
                               "title",
-                              "permission",
                               "user_id",
-                              "type"
+                              "permission",
+                              "content"
                             ],
                             "properties": {
                               "id": {
@@ -824,18 +806,18 @@
                               "title": {
                                 "type": "string"
                               },
-                              "permission": {
-                                "type": "integer"
-                              },
                               "user_id": {
                                 "type": "string"
                               },
-                              "type": {
+                              "permission": {
                                 "type": "integer"
+                              },
+                              "content": {
+                                "type": "string"
                               }
                             }
                           },
-                          "cover_image": {
+                          "coverImage": {
                             "type": "object",
                             "required": [
                               "id",
@@ -843,7 +825,6 @@
                               "updated_at",
                               "work_id",
                               "path",
-                              "priority",
                               "type"
                             ],
                             "properties": {
@@ -862,19 +843,10 @@
                               "path": {
                                 "type": "string"
                               },
-                              "priority": {
-                                "type": "integer"
-                              },
                               "type": {
                                 "type": "integer"
                               }
                             }
-                          },
-                          "likeCount": {
-                            "type": "integer"
-                          },
-                          "isLiked": {
-                            "type": "integer"
                           }
                         }
                       }
@@ -895,7 +867,6 @@
                 "required": [
                   "page",
                   "pageSize",
-                  "type",
                   "targetUserId"
                 ],
                 "properties": {
@@ -904,9 +875,6 @@
                   },
                   "pageSize": {
                     "type": "integer"
-                  },
-                  "type": {
-                    "type": "string"
                   },
                   "targetUserId": {
                     "type": "string"
@@ -918,7 +886,858 @@
         }
       }
     },
-    "/create/image/work": {
+    "/get/private/works": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "响应模型",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "works"
+                  ],
+                  "properties": {
+                    "works": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "user",
+                          "work",
+                          "coverImage"
+                        ],
+                        "properties": {
+                          "user": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "name",
+                              "desc",
+                              "birthday",
+                              "gender",
+                              "avatar_path",
+                              "is_complete_profile"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "desc": {
+                                "type": "string"
+                              },
+                              "birthday": {
+                                "type": "string"
+                              },
+                              "gender": {
+                                "type": "integer"
+                              },
+                              "avatar_path": {
+                                "type": "string"
+                              },
+                              "is_complete_profile": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "work": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "title",
+                              "user_id",
+                              "permission",
+                              "content"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "user_id": {
+                                "type": "string"
+                              },
+                              "permission": {
+                                "type": "integer"
+                              },
+                              "content": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "coverImage": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "work_id",
+                              "path",
+                              "type"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "work_id": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "请求体参数",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "page",
+                  "pageSize",
+                  "targetUserId"
+                ],
+                "properties": {
+                  "page": {
+                    "type": "integer"
+                  },
+                  "pageSize": {
+                    "type": "integer"
+                  },
+                  "targetUserId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/get/like/works": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "响应模型",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "works"
+                  ],
+                  "properties": {
+                    "works": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "user",
+                          "work",
+                          "coverImage"
+                        ],
+                        "properties": {
+                          "user": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "name",
+                              "desc",
+                              "birthday",
+                              "gender",
+                              "avatar_path",
+                              "is_complete_profile"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "desc": {
+                                "type": "string"
+                              },
+                              "birthday": {
+                                "type": "string"
+                              },
+                              "gender": {
+                                "type": "integer"
+                              },
+                              "avatar_path": {
+                                "type": "string"
+                              },
+                              "is_complete_profile": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "work": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "title",
+                              "user_id",
+                              "permission",
+                              "content"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "user_id": {
+                                "type": "string"
+                              },
+                              "permission": {
+                                "type": "integer"
+                              },
+                              "content": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "coverImage": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "work_id",
+                              "path",
+                              "type"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "work_id": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "请求体参数",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "page",
+                  "pageSize",
+                  "targetUserId"
+                ],
+                "properties": {
+                  "page": {
+                    "type": "integer"
+                  },
+                  "pageSize": {
+                    "type": "integer"
+                  },
+                  "targetUserId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/get/collect/works": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "响应模型",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "works"
+                  ],
+                  "properties": {
+                    "works": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "user",
+                          "work",
+                          "coverImage"
+                        ],
+                        "properties": {
+                          "user": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "name",
+                              "desc",
+                              "birthday",
+                              "gender",
+                              "avatar_path",
+                              "is_complete_profile"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "desc": {
+                                "type": "string"
+                              },
+                              "birthday": {
+                                "type": "string"
+                              },
+                              "gender": {
+                                "type": "integer"
+                              },
+                              "avatar_path": {
+                                "type": "string"
+                              },
+                              "is_complete_profile": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "work": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "title",
+                              "user_id",
+                              "permission",
+                              "content"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "user_id": {
+                                "type": "string"
+                              },
+                              "permission": {
+                                "type": "integer"
+                              },
+                              "content": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "coverImage": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "work_id",
+                              "path",
+                              "type"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "work_id": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "请求体参数",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "page",
+                  "pageSize",
+                  "targetUserId"
+                ],
+                "properties": {
+                  "page": {
+                    "type": "integer"
+                  },
+                  "pageSize": {
+                    "type": "integer"
+                  },
+                  "targetUserId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/get/recommend/works": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "响应模型",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "works"
+                  ],
+                  "properties": {
+                    "works": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "user",
+                          "work",
+                          "coverImage"
+                        ],
+                        "properties": {
+                          "user": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "name",
+                              "desc",
+                              "birthday",
+                              "gender",
+                              "avatar_path",
+                              "is_complete_profile"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "desc": {
+                                "type": "string"
+                              },
+                              "birthday": {
+                                "type": "string"
+                              },
+                              "gender": {
+                                "type": "integer"
+                              },
+                              "avatar_path": {
+                                "type": "string"
+                              },
+                              "is_complete_profile": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "work": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "title",
+                              "user_id",
+                              "permission",
+                              "content"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "user_id": {
+                                "type": "string"
+                              },
+                              "permission": {
+                                "type": "integer"
+                              },
+                              "content": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "coverImage": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "work_id",
+                              "path",
+                              "type"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "work_id": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "请求体参数",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "page",
+                  "pageSize"
+                ],
+                "properties": {
+                  "page": {
+                    "type": "integer"
+                  },
+                  "pageSize": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/get/collection/works": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "响应模型",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "works"
+                  ],
+                  "properties": {
+                    "works": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "user",
+                          "work",
+                          "coverImage"
+                        ],
+                        "properties": {
+                          "user": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "name",
+                              "desc",
+                              "birthday",
+                              "gender",
+                              "avatar_path",
+                              "is_complete_profile"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "desc": {
+                                "type": "string"
+                              },
+                              "birthday": {
+                                "type": "string"
+                              },
+                              "gender": {
+                                "type": "integer"
+                              },
+                              "avatar_path": {
+                                "type": "string"
+                              },
+                              "is_complete_profile": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "work": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "title",
+                              "user_id",
+                              "permission",
+                              "content"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "user_id": {
+                                "type": "string"
+                              },
+                              "permission": {
+                                "type": "integer"
+                              },
+                              "content": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "coverImage": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "work_id",
+                              "path",
+                              "type"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "created_at": {
+                                "type": "string"
+                              },
+                              "updated_at": {
+                                "type": "string"
+                              },
+                              "work_id": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "请求体参数",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "page",
+                  "pageSize",
+                  "collectionId"
+                ],
+                "properties": {
+                  "page": {
+                    "type": "integer"
+                  },
+                  "pageSize": {
+                    "type": "integer"
+                  },
+                  "collectionId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/create/work": {
       "post": {
         "parameters": [],
         "responses": {
@@ -945,7 +1764,8 @@
                   "title",
                   "content",
                   "permission",
-                  "workImageCount"
+                  "collectionIds",
+                  "attachmentCount"
                 ],
                 "properties": {
                   "title": {
@@ -957,52 +1777,13 @@
                   "permission": {
                     "type": "integer"
                   },
-                  "workImageCount": {
-                    "type": "integer"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/create/video/work": {
-      "post": {
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "响应模型",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "required": [],
-                  "properties": {}
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "description": "请求体参数",
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "title",
-                  "content",
-                  "permission"
-                ],
-                "properties": {
-                  "title": {
-                    "type": "string"
+                  "collectionIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
                   },
-                  "content": {
-                    "type": "string"
-                  },
-                  "permission": {
+                  "attachmentCount": {
                     "type": "integer"
                   }
                 }
@@ -1715,6 +2496,134 @@
                     "type": "string"
                   },
                   "isLike": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/create/work/collection": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "响应模型",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [],
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "请求体参数",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "intro"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "intro": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/get/user/work/collections": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "响应模型",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "collections"
+                  ],
+                  "properties": {
+                    "collections": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "created_at",
+                          "updated_at",
+                          "type",
+                          "name",
+                          "intro",
+                          "user_id"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "updated_at": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "intro": {
+                            "type": "string"
+                          },
+                          "user_id": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "请求体参数",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userId",
+                  "page",
+                  "pageSize"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "type": "integer"
+                  },
+                  "pageSize": {
                     "type": "integer"
                   }
                 }
