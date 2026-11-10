@@ -50,6 +50,7 @@ const workCommonFields = {
     title: stringType,
     user_id: stringType,
     permission: numberType,
+    type: numberType,
 }
 
 // 作品简单模型

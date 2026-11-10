@@ -211,8 +211,7 @@ export const likeWorkCommentInput = objectType({
     isLike: numberType,
 })
 
-// 创建作品输入
-export const createWorkInput = objectType({
+const createWorkCommonFields = {
     title: stringType.min(1, "请输入作品标题").max(20, "作品标题长度不能超过20"),
     content: stringType.min(1, "请输入作品内容").max(200, "作品内容长度不能超过200"),
     // 作品权限 1: 公开 2: 私有
@@ -222,6 +221,16 @@ export const createWorkInput = objectType({
     }, { message: "权限无效" }),
     // 加入的合集id
     collectionIds: arrayType(stringType),
+}
+
+// 创建视频作品输入
+export const createVideoWorkInput = objectType({
+    ...createWorkCommonFields,
+})
+
+// 创建图片作品输入
+export const createImageWorkInput = objectType({
+    ...createWorkCommonFields,
     // 附件数量
     attachmentCount: numberType.gte(2, "至少需要两个附件").lte(20, "最多上传20个附件"),
 })

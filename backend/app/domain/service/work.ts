@@ -21,7 +21,7 @@ import {
   replyWorkCommentOutput,
   getPublicWorksInput,
   getPublicWorksOutput,
-  createWorkInput,
+  createVideoWorkInput,
   getPrivateWorksInput,
   getPrivateWorksOutput,
   getLikeWorksInput,
@@ -35,12 +35,13 @@ import {
   createWorkCollectionInput,
   getUserWorkCollectionsInput,
   getUserWorkCollectionsOutput,
+  createImageWorkInput,
 } from "../model/dto/work.js";
 import { v4 as uuidv4 } from "uuid";
 import { handleRawSqlRes } from "../../helper/sql.js";
 import { FormParser, getFormJsonData } from "../../lib/framework-ext.js";
 import { AppError, ServerError, throwServerBusy } from "../../lib/app-error.js";
-import { WorkAttachmentTypeEnum, WorkCollectionTypeEnum, WorkPermissionEnum } from "../model/enum/work.js";
+import { WorkAttachmentTypeEnum, WorkCollectionTypeEnum, WorkPermissionEnum, WorkTypeEnum } from "../model/enum/work.js";
 import { FileTypeEnum } from "../model/enum/file.js";
 import { getTableConfig } from "drizzle-orm/mysql-core";
 import { ClientChatMessageTypeEnum } from "../model/enum/chat.js";
@@ -233,14 +234,64 @@ export class WorkService extends BaseService {
     }))
   }
 
-  async createWork(req: Request, res: Response) {
+  // 创建视频作品
+  async createVideoWork(req: Request, res: Response) {
     const current = getCurrent()
     const formParser = new FormParser(req)
     const workId = uuidv4()
     const images: Array<typeof WorkAttachmentTable.$inferInsert> = []
 
     // 解析json数据
-    const jsonData = await getFormJsonData(formParser, createWorkInput)
+    const jsonData = await getFormJsonData(formParser, createVideoWorkInput)
+    for (let i = 0; i < 2; i++) {
+      const imageId = uuidv4()
+      let workType: WorkAttachmentTypeEnum
+      
+      const writeRes = await this.fileStorage.writeFileByParser(
+        `/work-attachments/${imageId}`,
+        formParser,
+        [FileTypeEnum.MP4]
+      )
+
+      // 判断附件类型,第一个附件为封面图片
+      if (i === 0) {
+        workType = WorkAttachmentTypeEnum.COVER
+      } else {
+        workType = WorkAttachmentTypeEnum.VIDEO
+      }
+
+      images.push({
+        id: imageId,
+        work_id: workId,
+        path: writeRes.filePath,
+        type: workType,
+      })
+    }
+
+    await this.workShareService.createWork(
+      images,
+      workId,
+      {
+        id: workId,
+        user_id: current.payload.userId,
+        title: jsonData.title,
+        content: jsonData.content,
+        type: WorkTypeEnum.VIDEO,
+        permission: jsonData.permission,
+      },
+      jsonData.collectionIds,
+    )
+  }
+
+  // 创建图片作品
+  async createImageWork(req: Request, res: Response) {
+    const current = getCurrent()
+    const formParser = new FormParser(req)
+    const workId = uuidv4()
+    const images: Array<typeof WorkAttachmentTable.$inferInsert> = []
+
+    // 解析json数据
+    const jsonData = await getFormJsonData(formParser, createImageWorkInput)
     for (let i = 0; i < jsonData.attachmentCount; i++) {
       const imageId = uuidv4()
       let workType: WorkAttachmentTypeEnum
@@ -248,14 +299,12 @@ export class WorkService extends BaseService {
       const writeRes = await this.fileStorage.writeFileByParser(
         `/work-attachments/${imageId}`,
         formParser,
-        [FileTypeEnum.JPG, FileTypeEnum.PNG, FileTypeEnum.MP4]
+        [FileTypeEnum.JPG, FileTypeEnum.PNG]
       )
 
-      // 判断附件类型
+      // 判断附件类型,第一个附件为封面图片
       if (i === 0) {
         workType = WorkAttachmentTypeEnum.COVER
-      } else if (writeRes.fileType === FileTypeEnum.MP4) {
-        workType = WorkAttachmentTypeEnum.VIDEO
       } else {
         workType = WorkAttachmentTypeEnum.IMAGE
       }
@@ -268,27 +317,19 @@ export class WorkService extends BaseService {
       })
     }
 
-    // 写入附件信息
-    await current.tx.insert(WorkAttachmentTable).values(images)
-    
-    // 写入作品信息
-    await current.tx.insert(WorkTable).values({
-      id: workId,
-      user_id: current.payload.userId,
-      title: jsonData.title,
-      content: jsonData.content,
-      permission: jsonData.permission,
-    })
-    
-    // 写入作品合集关联信息
-    if (jsonData.collectionIds.length > 0) {
-      await current.tx.insert(WorkCollectionRelationTable).values(
-        jsonData.collectionIds.map((item) => ({
-          collection_id: item,
-          work_id: workId,
-        }))
-      )
-    }
+    await this.workShareService.createWork(
+      images,
+      workId,
+      {
+        id: workId,
+        user_id: current.payload.userId,
+        title: jsonData.title,
+        content: jsonData.content,
+        type: WorkTypeEnum.IMAGE,
+        permission: jsonData.permission,
+      },
+      jsonData.collectionIds,
+    )
   }
 
   /** 删除作品(级联删除相关资源) */

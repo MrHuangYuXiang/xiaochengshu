@@ -7,7 +7,11 @@ import { v4 as uuidv4 } from "uuid";
 import { UserTable } from "../model/db-schema/user.js";
 import { ServerError } from "../../lib/app-error.js";
 import { BaseShareService } from "./base.js";
-import { WorkAttachmentTypeEnum, WorkCollectionTypeEnum, WorkPermissionEnum } from "../model/enum/work.js";
+import { WorkAttachmentTypeEnum, WorkCollectionTypeEnum, WorkPermissionEnum, WorkTypeEnum } from "../model/enum/work.js";
+import { FormParser, getFormJsonData } from "../../lib/framework-ext.js"
+import { createImageWorkInput } from "../model/dto/work.js"
+import type { Request } from "express"
+import { FileTypeEnum } from "../model/enum/file.js"
 
 export class WorkShareService extends BaseShareService {
     // 作品模块初始化逻辑
@@ -166,5 +170,33 @@ export class WorkShareService extends BaseShareService {
                 coverImage: item.work_attachment,
             })
         )
+    }
+
+    async createWork(
+        images: Array<typeof WorkAttachmentTable.$inferInsert>,
+        workId: string,
+        work: typeof WorkTable.$inferInsert,
+        collectionIds: Array<string>,
+    ) {
+        const current = getCurrent()
+    
+        // 写入附件信息
+        await current.tx.insert(WorkAttachmentTable).values(images)
+        
+        // 写入作品信息
+        await current.tx.insert(WorkTable).values({
+            ...work,
+            id: workId,
+        })
+        
+        // 写入作品合集关联信息
+        if (collectionIds.length > 0) {
+            await current.tx.insert(WorkCollectionRelationTable).values(
+                collectionIds.map((item) => ({
+                    collection_id: item,
+                    work_id: workId,
+                }))
+            )
+        }
     }
 }

@@ -7,6 +7,7 @@ export const WorkTable = mysqlTable('work', {
     title: varchar({ length: 20 }).notNull(),
     content: varchar({ length: 200 }).notNull(),
     user_id: idType(),
+    type: tinyint().notNull(),
     permission: tinyint().notNull(),
 });
 

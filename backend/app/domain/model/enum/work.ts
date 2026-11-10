@@ -8,6 +8,14 @@ export enum WorkAttachmentTypeEnum {
     COVER = 3,
 }
 
+// 作品类型枚举
+export enum WorkTypeEnum {
+    // 图片
+    IMAGE = 1,
+    // 视频
+    VIDEO = 2,
+}
+
 // 作品合集枚举
 export enum WorkCollectionTypeEnum {
     // 点赞

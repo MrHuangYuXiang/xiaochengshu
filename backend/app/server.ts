@@ -17,7 +17,7 @@ import {
     shareWorkInput,
     replyWorkCommentInput,
     replyWorkCommentOutput,
-    createWorkInput,
+    createVideoWorkInput,
     getPublicWorksOutput,
     getPublicWorksInput,
     getPrivateWorksOutput,
@@ -33,6 +33,7 @@ import {
     createWorkCollectionInput,
     getUserWorkCollectionsInput,
     getUserWorkCollectionsOutput,
+    createImageWorkInput,
 } from "./domain/model/dto/work.js"
 import {
     smsSendInput,
@@ -143,7 +144,8 @@ export class Server implements ServerPort {
         this.registerHandler('/get/collect/works', getCollecteWorksInput, getCollecteWorksOutput, workService.getCollecteWorks.bind(workService))
         this.registerHandler('/get/recommend/works', getRecommendWorksInput, getRecommendWorksOutput, workService.getRecommendWorks.bind(workService))
         this.registerHandler('/get/collection/works', getWorksByCollectionInput, getWorksByCollectionOutput, workService.getWorksByCollection.bind(workService))
-        this.registerHandler('/create/work', createWorkInput, undefined, workService.createWork.bind(workService))
+        this.registerHandler('/create/video/work', createVideoWorkInput, undefined, workService.createVideoWork.bind(workService))
+        this.registerHandler('/create/image/work', createImageWorkInput, undefined, workService.createImageWork.bind(workService))
         this.registerHandler('/delete/work', deleteWorkInput, undefined, workService.deleteWork.bind(workService))
         this.registerHandler('/like/work', likeWorkInput, undefined, workService.likeWork.bind(workService))
         this.registerHandler('/collect/work', collectWorkInput, undefined, workService.collectWork.bind(workService))
