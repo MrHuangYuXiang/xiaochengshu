@@ -614,6 +614,7 @@
                             "title",
                             "user_id",
                             "permission",
+                            "type",
                             "content"
                           ],
                           "properties": {
@@ -633,6 +634,9 @@
                               "type": "string"
                             },
                             "permission": {
+                              "type": "integer"
+                            },
+                            "type": {
                               "type": "integer"
                             },
                             "content": {
@@ -791,6 +795,7 @@
                               "title",
                               "user_id",
                               "permission",
+                              "type",
                               "content"
                             ],
                             "properties": {
@@ -810,6 +815,9 @@
                                 "type": "string"
                               },
                               "permission": {
+                                "type": "integer"
+                              },
+                              "type": {
                                 "type": "integer"
                               },
                               "content": {
@@ -962,6 +970,7 @@
                               "title",
                               "user_id",
                               "permission",
+                              "type",
                               "content"
                             ],
                             "properties": {
@@ -981,6 +990,9 @@
                                 "type": "string"
                               },
                               "permission": {
+                                "type": "integer"
+                              },
+                              "type": {
                                 "type": "integer"
                               },
                               "content": {
@@ -1133,6 +1145,7 @@
                               "title",
                               "user_id",
                               "permission",
+                              "type",
                               "content"
                             ],
                             "properties": {
@@ -1152,6 +1165,9 @@
                                 "type": "string"
                               },
                               "permission": {
+                                "type": "integer"
+                              },
+                              "type": {
                                 "type": "integer"
                               },
                               "content": {
@@ -1304,6 +1320,7 @@
                               "title",
                               "user_id",
                               "permission",
+                              "type",
                               "content"
                             ],
                             "properties": {
@@ -1323,6 +1340,9 @@
                                 "type": "string"
                               },
                               "permission": {
+                                "type": "integer"
+                              },
+                              "type": {
                                 "type": "integer"
                               },
                               "content": {
@@ -1475,6 +1495,7 @@
                               "title",
                               "user_id",
                               "permission",
+                              "type",
                               "content"
                             ],
                             "properties": {
@@ -1494,6 +1515,9 @@
                                 "type": "string"
                               },
                               "permission": {
+                                "type": "integer"
+                              },
+                              "type": {
                                 "type": "integer"
                               },
                               "content": {
@@ -1642,6 +1666,7 @@
                               "title",
                               "user_id",
                               "permission",
+                              "type",
                               "content"
                             ],
                             "properties": {
@@ -1661,6 +1686,9 @@
                                 "type": "string"
                               },
                               "permission": {
+                                "type": "integer"
+                              },
+                              "type": {
                                 "type": "integer"
                               },
                               "content": {
@@ -1737,7 +1765,59 @@
         }
       }
     },
-    "/create/work": {
+    "/create/video/work": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "响应模型",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [],
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "请求体参数",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "content",
+                  "permission",
+                  "collectionIds"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "permission": {
+                    "type": "integer"
+                  },
+                  "collectionIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/create/image/work": {
       "post": {
         "parameters": [],
         "responses": {

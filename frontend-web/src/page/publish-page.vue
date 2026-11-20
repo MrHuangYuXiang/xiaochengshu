@@ -10,12 +10,30 @@
         <div class="item-label">作品正文</div>
         <FormInput ref="contentInputRef" :rows="20" type="textarea" placeholder="请输入文章正文" v-model="form.content" :rule="rules.content"></FormInput>
       </div>
+      <div class="form-item">
+        <div class="item-label">作品封面</div>
+        <FileUploader
+          class="cover-image"
+          v-if="!workCoverImage"
+          :accept="['image/jpeg', 'image/png']"
+          @upload="updateWorkCoverImage"
+        />
+        <ImageSlider
+          v-else
+          class="cover-image"
+          :src="workCoverImage.url"
+          type="local"
+          :is-upload-image="false"
+          :can-preview="true"
+          :can-hover="true"
+        />
+      </div>
       <div class="form-item" v-if="currentField === 'image'">
         <div class="item-label">上传图片</div>
         <div class="images">
           <ImageSlider
             class="image"
-            v-for="(file, index) in files"
+            v-for="(file, index) in workAccatchments"
             type="local"
             :key="index"
             :src="file.url"
@@ -25,25 +43,29 @@
           >
             <div class="image-options">
               <div class="delete-btn" @click="deleteFile(index)">删除</div>
-              <div class="set-cover-btn" @click="setCover(index)">设置封面</div>
+              <div class="set-cover-btn" @click="updateWorkCoverImage(file.file)">设置封面</div>
             </div>
           </ImageSlider>
           <FileUploader 
             :accept="['image/jpeg', 'image/png']" 
-            @upload="changeFile"
+            @upload="addWorkAttachment"
           />
         </div>
       </div>
       <div class="form-item" v-else>
         <div class="item-label">上传视频</div>
         <div class="video">
-          <FileUploader :accept="['video/mp4']" @upload="changeFile" v-if="!files[0]" />
+          <FileUploader :accept="['video/mp4']" @upload="addWorkAttachment" v-if="!workAccatchments[0]" />
           <VideoPlayer 
-            :src="files[0].url"
+            :src="workAccatchments[0].url"
             :isUploadFile="false"
             v-else 
           />
         </div>
+      </div>
+      <div class="form-item">
+        <div class="item-label">加入合集</div>
+        <FormSelect class="collection-select" :load-more-callback="loadMoreCollection" ref="collectionSelectRef"></FormSelect>
       </div>
       <div class="form-item">
         <div class="item-label">谁可以看</div>
@@ -66,11 +88,15 @@
   import FileUploader from '@/component/file/file-uploader.vue';
   import ImageSlider from '@/component/file/image-slider.vue';
   import VideoPlayer from '@/component/file/video-player.vue';
+  import FormSelect from '@/component/form/form-select.vue';
   import { ElMessage } from 'element-plus';
   import { axiosProxy } from '@/api/axios';
+  import type { paths } from '@/api/gen';
   import z from 'zod';
   import { AppError } from '@/error';
+  import { storage } from '@/storage';
 
+  const collectionSelectRef = useTemplateRef("collectionSelectRef");
   const titleInputRef = useTemplateRef("titleInputRef");
   const contentInputRef = useTemplateRef("contentInputRef");
   const form = ref({
@@ -86,8 +112,14 @@
   // 分段器当前选中项
   const currentField = ref('image')
 
-  // 文件图片相关变量
-  const files = ref<{
+  // 作品封面图片
+  const workCoverImage = ref<{
+    file: File,
+    url: string,
+  }>()
+
+  // 作品附件
+  const workAccatchments = ref<{
     file: File,
     url: string,
   }[]>([])
@@ -103,15 +135,20 @@
     form.value.title = '';
     form.value.content = '';
     form.value.permission = 1;
-    files.value = [];
+    workAccatchments.value = [];
+    workCoverImage.value = undefined;
+    collectionSelectRef.value?.clearSelectedOptions();
   }
 
-  /**
-   * 利用createObjectURL渲染预览文件
-   */
-  const changeFile = (file: File) => {
-      if (!files.value.find((item) => item.file.name === file.name)) {
-        files.value.push({file, url: URL.createObjectURL(file)});
+  // 修改作品封面图片
+  const updateWorkCoverImage = (file: File) => {
+    workCoverImage.value = {file, url: URL.createObjectURL(file)};
+  }
+
+  // 添加作品附件
+  const addWorkAttachment = (file: File) => {
+      if (!workAccatchments.value.find((item) => item.file.name === file.name)) {
+        workAccatchments.value.push({file, url: URL.createObjectURL(file)});
       } else {
         throw new AppError('同名文件已存在')
       }
@@ -119,20 +156,16 @@
 
   // 内存URL对象由子组件释放
   const deleteFile = (index: number) => {
-    const file = files.value[index];
+    const file = workAccatchments.value[index];
     if (!file) { return }
-    files.value.splice(index, 1);
-  }
-  
-  // 后端约定formData第一张图片是封面图片
-  const setCover = (index: number) => {
-    const file = files.value[index];
-    if (!file) { return }
-    files.value.splice(index, 1);
-    files.value.unshift(file);
+    workAccatchments.value.splice(index, 1);
   }
 
   const publish = async () => {
+    if (!collectionSelectRef.value) {
+      throw new AppError('未知的collectionSelectRef实例')
+    }
+
     if (
       !titleInputRef.value?.validate() || 
       !contentInputRef.value?.validate()
@@ -140,29 +173,62 @@
       return
     }
 
-    if (!files.value[0]) {
-      throw new AppError('请上传文件')
+    if (!workCoverImage.value) {
+      throw new AppError('请上传作品封面图片')
+    }
+
+    if (!workAccatchments.value[0]) {
+      throw new AppError('请上传至少一个作品附件')
     }
 
     if (currentField.value === 'image') {
       const formData = new FormData();
-      formData.append("json", JSON.stringify({
+      const jsonData: paths["/create/image/work"]["post"]["requestBody"]["content"]["application/json"] = {
         ...form.value,
-        workImageCount: files.value.length,
-      }));
-      for (const item of files.value) {
+        collectionIds: collectionSelectRef.value.getSelectedOptions().map((item) => item.value),
+        attachmentCount: workAccatchments.value.length + 1,
+      }
+      formData.append("json", JSON.stringify(jsonData));
+      formData.append("coverImage", workCoverImage.value.file);
+      for (const item of workAccatchments.value) {
         formData.append(`workImage`, item.file);
       }
       await axiosProxy.post("/create/image/work", formData, { showLoading: 'circle' })
     } else {
       const formData = new FormData();
-      formData.append("json", JSON.stringify(form.value));
-      formData.append("video", files.value[0].file);
+      const jsonData: paths["/create/video/work"]["post"]["requestBody"]["content"]["application/json"] = {
+        ...form.value,
+        collectionIds: [],
+      }
+      formData.append("json", JSON.stringify(jsonData ));
+      formData.append("coverImage", workCoverImage.value.file);
+      formData.append("video", workAccatchments.value[0].file);
       await axiosProxy.post("/create/video/work", formData, { showLoading: 'circle' })
     }
 
     clear();
     ElMessage('发布成功')
+  }
+
+  const loadMoreCollection = async (currentPage: number, pageSize: number) => {
+    const currentUserId = storage.initData.value?.user.id
+    if (!currentUserId) {
+      throw new AppError('未知当前用户id')
+    }
+
+    const collections = (await axiosProxy.post<
+      paths["/get/user/work/collections"]["post"]["requestBody"]["content"]["application/json"],
+      paths["/get/user/work/collections"]["post"]["responses"]["200"]["content"]["application/json"]
+    >("/get/user/work/collections", {
+      userId: currentUserId,
+      page: currentPage,
+      pageSize: pageSize,
+    })).collections
+
+    return collections.map((item) => ({
+      label: item.name,
+      value: item.id
+    }))
   }
 </script>
 
@@ -190,6 +256,12 @@
       .item-label {
         font-weight: bold;
       }
+
+      .cover-image {
+        width: 8rem;
+        height: 10rem;
+      }
+
       .images {
         display: grid;
         grid-template-columns: repeat(auto-fill, 8rem);
@@ -232,6 +304,11 @@
         width: 20rem;
         height: 12rem;
       }
+
+      .collection-select {
+        width: 50%;
+      }
+
       .form-btn-group {
         height: 100%;
         display: flex;

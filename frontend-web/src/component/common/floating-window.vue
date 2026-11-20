@@ -1,6 +1,6 @@
 <template>
     <div 
-        class="floating-panel"
+        class="floating-window"
         ref="divRef"
         @click.stop=""
     >
@@ -32,7 +32,7 @@
 </script>
 
 <style scoped lang="css">
-    .floating-panel {
+    .floating-window {
         width: auto;
         height: auto;
         white-space: nowrap;

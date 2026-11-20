@@ -223,8 +223,6 @@ export interface paths {
                                 followingCount: number;
                                 followerCount: number;
                                 workCount: number;
-                                likeCount: number;
-                                collectCount: number;
                             };
                         };
                     };
@@ -479,8 +477,8 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     title: string;
-                                    permission: number;
                                     user_id: string;
+                                    permission: number;
                                     type: number;
                                     content: string;
                                 };
@@ -490,7 +488,6 @@ export interface paths {
                                     updated_at: string;
                                     work_id: string;
                                     path: string;
-                                    priority: number;
                                     type: number;
                                 }[];
                                 likeCount: number;
@@ -509,7 +506,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/get/works": {
+    "/get/public/works": {
         parameters: {
             query?: never;
             header?: never;
@@ -531,7 +528,6 @@ export interface paths {
                     "application/json": {
                         page: number;
                         pageSize: number;
-                        type: string;
                         targetUserId: string;
                     };
                 };
@@ -544,7 +540,7 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
-                            workList: {
+                            works: {
                                 user: {
                                     id: string;
                                     created_at: string;
@@ -561,21 +557,19 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     title: string;
-                                    permission: number;
                                     user_id: string;
+                                    permission: number;
                                     type: number;
+                                    content: string;
                                 };
-                                cover_image: {
+                                coverImage: {
                                     id: string;
                                     created_at: string;
                                     updated_at: string;
                                     work_id: string;
                                     path: string;
-                                    priority: number;
                                     type: number;
                                 };
-                                likeCount: number;
-                                isLiked: number;
                             }[];
                         };
                     };
@@ -588,7 +582,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/create/image/work": {
+    "/get/private/works": {
         parameters: {
             query?: never;
             header?: never;
@@ -608,10 +602,9 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        title: string;
-                        content: string;
-                        permission: number;
-                        workImageCount: number;
+                        page: number;
+                        pageSize: number;
+                        targetUserId: string;
                     };
                 };
             };
@@ -622,7 +615,342 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": {
+                            works: {
+                                user: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    name: string;
+                                    desc: string;
+                                    birthday: string;
+                                    gender: number;
+                                    avatar_path: string;
+                                    is_complete_profile: number;
+                                };
+                                work: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    title: string;
+                                    user_id: string;
+                                    permission: number;
+                                    type: number;
+                                    content: string;
+                                };
+                                coverImage: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    work_id: string;
+                                    path: string;
+                                    type: number;
+                                };
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/get/like/works": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            /** @description 请求体参数 */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        page: number;
+                        pageSize: number;
+                        targetUserId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description 响应模型 */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            works: {
+                                user: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    name: string;
+                                    desc: string;
+                                    birthday: string;
+                                    gender: number;
+                                    avatar_path: string;
+                                    is_complete_profile: number;
+                                };
+                                work: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    title: string;
+                                    user_id: string;
+                                    permission: number;
+                                    type: number;
+                                    content: string;
+                                };
+                                coverImage: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    work_id: string;
+                                    path: string;
+                                    type: number;
+                                };
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/get/collect/works": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            /** @description 请求体参数 */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        page: number;
+                        pageSize: number;
+                        targetUserId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description 响应模型 */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            works: {
+                                user: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    name: string;
+                                    desc: string;
+                                    birthday: string;
+                                    gender: number;
+                                    avatar_path: string;
+                                    is_complete_profile: number;
+                                };
+                                work: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    title: string;
+                                    user_id: string;
+                                    permission: number;
+                                    type: number;
+                                    content: string;
+                                };
+                                coverImage: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    work_id: string;
+                                    path: string;
+                                    type: number;
+                                };
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/get/recommend/works": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            /** @description 请求体参数 */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        page: number;
+                        pageSize: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description 响应模型 */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            works: {
+                                user: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    name: string;
+                                    desc: string;
+                                    birthday: string;
+                                    gender: number;
+                                    avatar_path: string;
+                                    is_complete_profile: number;
+                                };
+                                work: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    title: string;
+                                    user_id: string;
+                                    permission: number;
+                                    type: number;
+                                    content: string;
+                                };
+                                coverImage: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    work_id: string;
+                                    path: string;
+                                    type: number;
+                                };
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/get/collection/works": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            /** @description 请求体参数 */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        page: number;
+                        pageSize: number;
+                        collectionId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description 响应模型 */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            works: {
+                                user: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    name: string;
+                                    desc: string;
+                                    birthday: string;
+                                    gender: number;
+                                    avatar_path: string;
+                                    is_complete_profile: number;
+                                };
+                                work: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    title: string;
+                                    user_id: string;
+                                    permission: number;
+                                    type: number;
+                                    content: string;
+                                };
+                                coverImage: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    work_id: string;
+                                    path: string;
+                                    type: number;
+                                };
+                            }[];
+                        };
                     };
                 };
             };
@@ -656,6 +984,53 @@ export interface paths {
                         title: string;
                         content: string;
                         permission: number;
+                        collectionIds: string[];
+                    };
+                };
+            };
+            responses: {
+                /** @description 响应模型 */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": unknown;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/create/image/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            /** @description 请求体参数 */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        title: string;
+                        content: string;
+                        permission: number;
+                        collectionIds: string[];
+                        attachmentCount: number;
                     };
                 };
             };
@@ -1108,6 +1483,103 @@ export interface paths {
                     };
                     content: {
                         "application/json": unknown;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/create/work/collection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            /** @description 请求体参数 */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        intro: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description 响应模型 */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": unknown;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/get/user/work/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            /** @description 请求体参数 */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        userId: string;
+                        page: number;
+                        pageSize: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description 响应模型 */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            collections: {
+                                id: string;
+                                created_at: string;
+                                updated_at: string;
+                                type: number;
+                                name: string;
+                                intro: string;
+                                user_id: string;
+                            }[];
+                        };
                     };
                 };
             };

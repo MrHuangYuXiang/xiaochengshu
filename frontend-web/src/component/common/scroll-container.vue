@@ -8,21 +8,23 @@
     @scroll="scrollToBottom"
   >
     <slot></slot>
-    <div :class="['tip', {'tip-show': isEnd}]">没有更多了^^</div>
-    <div :class="['tip', {'tip-show': isLoading}]">加载中...</div>
+    <div :class="['tip']" v-if="isEnd">没有更多了^^</div>
+    <div :class="['tip']" v-if="isLoading">加载中...</div>
   </div>
 </template>
 
 <script setup lang="ts">
   import { nextTick, onMounted, ref } from 'vue';
 
-  const props = defineProps<{
+  const props = withDefaults(defineProps<{
     // 触发类型 bottom: 底部触发 reverse-top: 逆顶部触发
-    triggerType: 'bottom' | 'reverse-top',
+    triggerType?: 'bottom' | 'reverse-top',
 
     // 触发回调函数, 返回值为是否还有更多数据布尔值
     loadMoreCallback: () => Promise<boolean>
-  }>()
+  }>(), {
+    triggerType: 'bottom',
+  })
 
   // 加载中标志位
   const isLoading = ref(false)
@@ -99,14 +101,10 @@
     overflow: auto;
     display: flex;
     .tip {
-      opacity: 0;
       font-size: 0.9rem;
       color: var(--root-gray);
       padding: 1rem 0;
       text-align: center;
-    }
-    .tip-show {
-      opacity: 1;
     }
   }
 </style>
