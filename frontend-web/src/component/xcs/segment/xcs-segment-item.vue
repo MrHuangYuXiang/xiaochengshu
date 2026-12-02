@@ -19,7 +19,8 @@
 
 <script lang="ts" setup>
     import { computed } from 'vue';
-    import type { SegmentItemType } from './type'
+    import type { SegmentItem } from './type'
+import { getActiveItem } from './share';
 
     // 导出组件名称实现递归调用
     defineOptions({
@@ -30,7 +31,7 @@
         (e: 'changeItem', key: string): void
     }>()
 
-    const items = defineModel<SegmentItemType[]>("items")
+    const items = defineModel<SegmentItem[]>("items")
 
     const activeChildren = computed(() => {
         if (!items.value) return []
@@ -42,25 +43,12 @@
         return []
     })
 
-    const clickItem = (item: SegmentItemType) => {
+    const clickItem = (item: SegmentItem) => {
         if (!items.value) return
 
         // 查询新活跃项子树的叶节点
-        let current = item
-        while (current.children.length > 0) {
-            let activeChild = undefined
-            for (const child of current.children) {
-                if (child.active) {
-                    activeChild = child
-                }
-            }
-            if (activeChild) {
-                current = activeChild
-            } else {
-                throw new Error("不存在的活跃节点")
-            }
-        }
-        emits('changeItem', current.key)
+        let activeItem = getActiveItem(item)
+        emits('changeItem', activeItem.key)
 
         // 选中活跃项
         for (const i of items.value) {
@@ -75,17 +63,60 @@
     }
 </script>
 
-<style lang="css" scoped>
+<style lang="scss" scoped>
     .segment-items {
         display: flex;
-        gap: 0.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+
         .segment-item {
-            padding: 0.3rem;
+            position: relative;
+            padding: 0.3rem 0.6rem 0.45rem;
+            color: black;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            white-space: nowrap;
+            user-select: none;
             cursor: pointer;
-            transition: padding 0.3s ease-in-out;
-        }
-        .segment-item.active {
-            border-bottom: 0.2rem solid var(--root-orange);
+            transition: color 0.25s ease-in-out;
+
+            /* 底边用伪元素绘制, 避免改动 DOM 结构 */
+            &::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: 2px;
+                background-color: var(--root-orange);
+                border-radius: 1px;
+                transform: scaleX(0);
+                transform-origin: center center;
+                opacity: 0;
+                transition:
+                    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                    opacity 0.25s ease-in-out;
+            }
+
+            &:hover {
+                color: var(--root-orange-light);
+
+                &::after {
+                    transform: scaleX(0.6);
+                    opacity: 0.4;
+                }
+            }
+
+            &.active {
+                color: var(--root-orange);
+                font-weight: bold;
+
+                &::after {
+                    transform: scaleX(1);
+                    opacity: 1;
+                }
+            }
         }
     }
 </style>

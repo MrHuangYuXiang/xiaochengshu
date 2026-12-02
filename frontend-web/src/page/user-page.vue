@@ -39,7 +39,7 @@
 
     <XcsSegment
       v-model:items="segmentItems"
-      @changeItem=""
+      @changeItem="(key) => console.log(key)"
     />
     <WorkMasonryLayout
       class="works"

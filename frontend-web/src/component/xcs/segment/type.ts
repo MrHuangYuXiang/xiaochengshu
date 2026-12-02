@@ -1,6 +1,6 @@
-export type SegmentItemType = {
+export type SegmentItem = {
     label: string
     key: string
-    children: SegmentItemType[]
+    children: SegmentItem[]
     active: boolean
 }
