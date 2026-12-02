@@ -45,6 +45,9 @@
     import { storage } from '@/storage.ts';
     import { globalWorkModal, globalWorkReportModal } from '../global.ts';
     import { computed, ref } from 'vue';
+import { axiosProxy } from '@/api/axios.ts';
+import type { paths } from '@/api/gen.ts';
+import { ElMessage } from 'element-plus';
 
     const props = defineProps<{
         workId: string
@@ -84,7 +87,7 @@
             
             // 删除作品
             case 2:
-                emits('deleteWork')
+                deleteWork(props.workId)
                 break;
 
             // 关闭浮动框
@@ -92,6 +95,24 @@
                 isShowFloating.value = false
                 break;
         }
+    }
+
+    // 删除作品
+    const deleteWork = async (workId: string) => {
+        await axiosProxy.post<
+            paths["/delete/work"]["post"]["requestBody"]["content"]["application/json"],
+            paths["/delete/work"]["post"]["responses"]["200"]["content"]["application/json"]
+        >(
+            "/delete/work",
+            {
+            workId: workId
+            },
+            {
+            showLoading: 'circle'
+            }
+        )
+        ElMessage("删除成功")
+        emits('deleteWork')
     }
 </script>
 

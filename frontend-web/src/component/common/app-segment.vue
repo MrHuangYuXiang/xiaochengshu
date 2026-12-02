@@ -16,9 +16,14 @@
 
 <script setup lang="ts">
   import { ref, watch } from 'vue'
+  
+  type FieldType = {
+    text: string
+    key: string
+  }
 
   const props = withDefaults(defineProps<{
-    fields: {text: string, key: string}[]
+    fields: FieldType[]
     // underline: 下划线 background: 背景色
     type?: "underline" | "background"
   }>(), {

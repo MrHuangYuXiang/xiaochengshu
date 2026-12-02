@@ -1,81 +1,113 @@
 <template>
-  <WorkMasonryLayout 
-    :fields="[
-      {text: '作品', key: 'self'}, 
-      {text: '点赞', key: 'like'},
-      {text: '收藏', key: 'collect'}
-    ]"
-    v-if="user"
-    :targetUserId="user.user.id"
-    class="user-page"
-  >
-    <template #header>
-      <div class="user-info">
-        <UserAvatar 
-          class="avatar"
-          type="upload"
-          width="10rem" 
-          :userId="user.user.id" 
-          :imgUrl="user.user.avatar_path"
-        />
-        <div class="info">
-          <div class="name">
-            <div class="text">{{ user.user.name }}</div>
-            <div class="btn-group" v-if="user.user.id !== storage.initData.value?.user.id">
-              <FormButton color="default" text="私信" @click="redirectToChatPage" />
-            </div>
+  <div class="user-page">
+    <div class="user-info" v-if="user">
+      <UserAvatar 
+        class="avatar"
+        type="upload"
+        width="10rem" 
+        :userId="user.user.id" 
+        :imgUrl="user.user.avatar_path"
+      />
+      <div class="info">
+        <div class="name">
+          <div class="text">{{ user.user.name }}</div>
+          <div class="btn-group" v-if="user.user.id !== storage.initData.value?.user.id">
+            <FormButton color="default" text="私信" @click="redirectToChatPage" />
           </div>
-          <div class="tag">
-            <div>{{ user.user.gender === 1 ? "男" : "女" }}</div>
-            <div>{{ formatBirthday(user.user.birthday || "") }}</div>
+        </div>
+        <div class="tag">
+          <div>{{ user.user.gender === 1 ? "男" : "女" }}</div>
+          <div>{{ formatBirthday(user.user.birthday || "") }}</div>
+        </div>
+        <div style="opacity: 0.5;font-size: 0.95rem;">{{ user?.user.desc }}</div>
+        <div class="follow">
+          <div
+            v-if="user"
+            @click="globalFollowModal.show('following', user.user.id)"
+          >
+            关注 {{ user.followingCount }}
           </div>
-          <div style="opacity: 0.5;font-size: 0.95rem;">{{ user?.user.desc }}</div>
-          <div class="follow">
-            <div
-              v-if="user"
-              @click="globalFollowModal.show('following', user.user.id)"
-            >
-              关注 {{ user.followingCount }}
-            </div>
-            <div
-              v-if="user"
-              @click="globalFollowModal.show('follower', user.user.id)"
-            >
-              粉丝 {{ user.followerCount }}
-            </div>
+          <div
+            v-if="user"
+            @click="globalFollowModal.show('follower', user.user.id)"
+          >
+            粉丝 {{ user.followerCount }}
           </div>
         </div>
       </div>
-    </template>
-  </WorkMasonryLayout>
+    </div>
+
+    <XcsSegment
+      v-model:items="segmentItems"
+      @changeItem=""
+    />
+    <WorkMasonryLayout
+      class="works"
+      v-model:works="works"
+      :getWorks="getWorks"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
   import UserAvatar from '@/component/user/user-avatar.vue'
   import FormButton from '@/component/form/form-button.vue';
   import WorkMasonryLayout from '@/component/work/work-masonry-layout.vue';
-  import { ref } from 'vue'
+  import XcsSegment from '@/component/xcs/segment/xcs-segment.vue';
+  import { onMounted, ref } from 'vue'
   import { useRoute } from 'vue-router';
-  import { onMounted } from 'vue';
   import { axiosProxy } from '@/api/axios';
   import { formatBirthday } from '@/helper/format'
   import type { paths } from '@/api/gen'
   import { storage } from '@/storage';
   import router from '@/router';
   import { globalFollowModal } from '@/component/global'; 
+  import { EnhancedList } from '@/lib/structure.ts';
+  import type { WorksSchema } from '@/api/type.ext';
 
   const route = useRoute();
+  // 分段器字段
+  const segmentItems = ref([
+    { label: '作品', key: 'self', active: true, children: [
+      { label: '作品', key: 'public', active: true, children: [] },
+      { label: '私密作品', key: 'private', active: false, children: [] },
+      { label: '合集', key: 'collection', active: false, children: [] }
+    ] }, 
+    { label: '点赞', key: 'like', active: false, children: [] }, 
+    { label: '收藏', key: 'collect', active: false, children: [
+      { label: '作品', key: 'collect-works', active: true, children: [] },
+      { label: '收藏夹', key: 'collect-folder', active: false, children: [] }
+    ]}
+  ])
   const user = ref<paths["/get/user"]["post"]["responses"]["200"]["content"]["application/json"]["user"]>()
+  const works = ref<EnhancedList<WorksSchema>>(new EnhancedList((item) => {
+    return item.work.id
+  }, 10))
+
+  // 获取作品
+  const getWorks = async () => {
+    await works.value.pagePush(async (currentPage: number, pageSize: number) => {
+      const res = await axiosProxy.post<
+        paths["/get/public/works"]["post"]["requestBody"]["content"]["application/json"],
+        paths["/get/public/works"]["post"]["responses"]["200"]["content"]["application/json"]
+      >(`/get/public/works`, {
+        page: currentPage,
+        pageSize: pageSize,
+        targetUserId: route.params.userId as string,
+      })
+      return res.works
+    })
+    return works.value.isEnd
+  }
 
   // 挂载钩子
   onMounted(async () => {
     // 获取用户数据
-    const currentUserId = ref(route.params.userId as string);
     user.value = (await axiosProxy.post<
       paths["/get/user"]["post"]["requestBody"]["content"]["application/json"],
       paths["/get/user"]["post"]["responses"]["200"]["content"]["application/json"]
     >(`/get/user`, {
-      userId: currentUserId.value,
+      userId: route.params.userId as string,
     })).user
   })
 
@@ -102,8 +134,10 @@
   .user-page {
     height: 100%;
     width: 100%;
-    padding: 0 10rem;
-    padding-top: 5rem;
+    padding: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
     .user-info {
       justify-self: start;
       display: flex;
@@ -154,32 +188,8 @@
         }
       }
     }
-    .category {
-      margin-top: 6rem;
+    .works {
       width: 100%;
-    }
-  }
-
-  .follow-modal {
-    padding: 30px 50px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .edit-user-modal {
-    padding: 50px;
-    .avatar {
-      width: 120px;
-      margin: 0 auto
-    }
-    .avatar:hover {
-      cursor: pointer;
-    }
-    .form {
-      width: 50%;
-      margin: 0 auto;
-      margin-top: 30px;
     }
   }
 </style>
