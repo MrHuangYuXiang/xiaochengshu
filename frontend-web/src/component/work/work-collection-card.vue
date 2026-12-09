@@ -26,9 +26,22 @@
 <style lang="scss" scoped>
     .collection-card {
         background-color: var(--root-bg-gray);
-        border-radius: 0.5rem;
+        border-radius: 0.7rem;
+        overflow: hidden;
         display: grid;
         grid-template-columns: auto 1fr;
+        cursor: pointer;
+        transition:
+            transform 0.25s ease,
+            background-color 0.25s ease;
+        &:hover {
+            background-color: var(--root-bg-gray-dark);
+            .collection-image {
+                :deep(img) {
+                    transform: scale(1.06);
+                }
+            }
+        }
         .collection-image {
             width:10rem;
             height: 8rem;

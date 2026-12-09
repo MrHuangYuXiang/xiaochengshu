@@ -118,6 +118,7 @@ import { ElMessage } from 'element-plus';
 
 <style scoped lang="scss">
     .card {
+        overflow: hidden;
         position: relative;
         display: grid;
         grid-template-columns: 100%;

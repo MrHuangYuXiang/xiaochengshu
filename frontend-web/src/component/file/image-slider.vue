@@ -110,14 +110,11 @@
         width: auto;
         position: relative;
         background-color: var(--root-bg-gray);
-        border-radius: 1rem;
         overflow: hidden;
         img {
             width: 100%;
             height: 100%;
             transition: all 0.3s ease-in-out;
-            display: block;
-            border-radius: 15px;
         }
         .hoverable {
             cursor: pointer;
