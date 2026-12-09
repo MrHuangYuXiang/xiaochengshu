@@ -1,15 +1,15 @@
 <!-- 
   必看!!!
-  基于BaseModel的组件,如果想实现setup逻辑随enableShow变化而重新执行,
+  基于BaseModel的组件,如果想实现setup逻辑随isShow变化而重新执行,
   必须由父组件在对应组件中添加v-if,因为BaseModel中的v-if不会影响他们
   的setup执行 
 -->
 
 <template>
-  <div @click.self="close"  class="modal-background" v-if="enableShow">
+  <div @click.self="close"  class="modal-background" v-if="isShow">
     <div
-    class='modal'
-    :style="{ width: props.width, height: props.height }"
+      class='modal'
+      :style="{ width: props.width, height: props.height }"
     >
       <slot></slot>
       <div class="step" v-if="stepTotal > 0">
@@ -46,11 +46,11 @@
     }
   })
 
-  const enableShow = defineModel<boolean>("show")
+  const isShow = defineModel<boolean>("show")
 
   // 点击弹窗外部关闭弹窗
   const close = () => {
-    if (props.canClose) enableShow.value = false
+    if (props.canClose) isShow.value = false
   }
 </script>
 

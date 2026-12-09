@@ -45,9 +45,9 @@
     import { storage } from '@/storage.ts';
     import { globalWorkModal, globalWorkReportModal } from '../global.ts';
     import { computed, ref } from 'vue';
-import { axiosProxy } from '@/api/axios.ts';
-import type { paths } from '@/api/gen.ts';
-import { ElMessage } from 'element-plus';
+    import { axiosProxy } from '@/api/axios.ts';
+    import type { paths } from '@/api/gen.ts';
+    import { ElMessage } from 'element-plus';
 
     const props = defineProps<{
         workId: string

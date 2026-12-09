@@ -1,7 +1,8 @@
-<!--
-  所有弹窗相关组件使用v-if控制渲染,提供close事件,
-  通过setup直接重置初始数据,防止手动控制各种复杂字
-  段状态导致的问题
+<!-- 
+  该组件中对于grid布局有一个重要的坑:
+  1fr解析为minmax(auto,1fr),如果内层不是滚动容器(overflow: none),那么轨道最小高度等于内层元素实际高度,如果
+  内层实际高度大于剩余空间高度,那么轨道高度等于内层实际高度,导致更内层的元素无法正常去滚动;如果内层是滚动元素
+  auto默认为0,这种情况不会出现问题.所以最好不要用1fr而是minmax(0, 1fr)
 -->
 
 <template>
@@ -13,7 +14,6 @@
     <div class="work-modal" v-if="work">
       <ImageSlider
         v-if="work.work.type === 1"
-        class="image"
         type="upload"
         :object-fit="'contain'"
         :src="work.attachments[currentImageIndex]?.path || ''"
@@ -27,141 +27,149 @@
         v-else-if="work.work.type === 2"
         :src="getVideoAttachment()?.path || ''"
       />
-      <div class="right">
-        <!-- 用户信息 -->
-        <UserFollowCard
-          class="user"
-          :user-id="work.user.id"
-          :user-name="work.user.name"
-          :user-avatar-url="work.user.avatar_path"
-          :is-follow="work.user.is_follow"
-          :is-followed="work.user.is_followed"
-          :follow-callback="followCallback"
+
+      <div class="right-bar">
+        <XcsSegment
+          v-model:items="segmentItems"
+          @change-item="changeSegment"
         />
-
-        <!-- 作品内容以及评论 -->
-        <ScrollContainer
-          ref="scrollContainerRef"
-          :loadMoreCallback="getTopComments"
-          trigger-type="bottom"
-          class="work"
+        <div 
+          v-if="segmentActiveKey === 'detail'"
+          class="work-detail"
         >
-          <div class="work-body">
-            <div class="title">{{ work?.work.title }}</div>
-            <div class="content">{{ work?.work.content }}</div>
-            <div class="info">{{ formatTime(work?.work.created_at || '') }}</div>
-            <div style="border-top: 1px solid #d4d3d3;margin: 8px 0;" ></div>
-            <div class="comment-list">
-              <CommentCard
-                v-for="comment in comments" :key="comment.comment.id"
-                :userId="comment.user.id"
-                :userName="comment.user.name"
-                :userAvatarUrl="comment.user.avatar_path"
-                :commentId="comment.comment.id"
-                :commentContent="comment.comment.content"
-                :commentCreatedAt="comment.comment.created_at"
-                :parentUserName="''"
-                :isLiked="comment.isLiked"
-                :likeCount="comment.likeCount"
-                class="item"
-                v-show="comments.list.length() > 0"
-                @clickReply="triggerFocus({
-                  parentId: comment.comment.id,
-                  rootCommentId: comment.comment.id,
-                  replyContent: comment.comment.content,
-                  replyUserName: comment.user.name
-                })"
-                @click-like="likeComment('comment', comment.comment.id, '')"
-              >
-                <template #bottom>
-                  <div class="reply" v-show="repliesMap.get(comment.comment.id)!.count() > 0">
-                    <CommentCard
-                    v-for="reply in repliesMap.get(comment.comment.id)"
-                    :key="reply.data.comment.id"
-                    class="reply-item"
-                    :parentUserName="reply.data.comment.parent_id === comment.comment.id ? '' : reply.parent!.data.user.name"
-                    :userName="reply.data.user.name"
-                    :userAvatarUrl="reply.data.user.avatar_path"
-                    :commentId="reply.data.comment.id"
-                    :commentContent="reply.data.comment.content"
-                    :commentCreatedAt="reply.data.comment.created_at"
-                    :isLiked="reply.data.isLiked"
-                    :likeCount="reply.data.likeCount"
-                    @clickReply="triggerFocus({
-                      parentId: reply.data.comment.id,
-                      rootCommentId: comment.comment.id,
-                      replyContent: reply.data.comment.content,
-                      replyUserName: reply.data.user.name
-                    })"
-                    @click-like="likeComment('reply', comment.comment.id, reply.data.comment.id)"
-                    />
-                  </div>
-                  <div class="more" v-show="comment.replyCount > 0">
-                    <div style="border-bottom: 1.5px solid #d4d3d3;width: 25px;margin-right: 6px;"></div>
-                    <div class="more-item" @click="getReplies(comment.comment.id)" v-show="!repliesMap.get(comment.comment.id)!.isEnd">
-                      <div v-show="repliesMap.get(comment.comment.id)!.count() === 0">展开 {{ comment.replyCount }} 条回复</div>
-                      <div v-show="repliesMap.get(comment.comment.id)!.count() > 0">展开更多</div>
-                      <div style="width: 0.8rem; height: 0.8rem;"><AppIcon type="arrow-down-outline" /></div>
-                    </div>
-                    <div class="more-item" @click="clearReplies(comment.comment.id)" v-show="repliesMap.get(comment.comment.id)!.count() > 0">
-                      <div>收起</div>
-                      <div style="width: 0.8rem; height: 0.8rem;"><AppIcon type="arrow-up-outline" /></div>
-                    </div>
-                  </div>
-                </template>
-              </CommentCard>
-            </div>
-          </div>
-        </ScrollContainer>
-
-        <!-- 评论表单 -->
-        <div class="publish-form">
-          <WorkShareFloating
-            v-if="work && getCoverAttachment()"
-            v-model:show="isShowShareFloating"
-            :workId="work.work.id"
-            :workTitle="work.work.title"
-            :workCoverUrl="getCoverAttachment().path"
-            :userId="work.user.id"
-            :userName="work.user.name"
-            :userAvatarUrl="work.user.avatar_path"
-          />
-          <div :class="{'reply-content': true, 'focus': isInputFocus && replyTarget !== undefined}">
-            回复{{ replyTarget?.replyUserName }} {{ replyTarget?.replyContent }} : 
-          </div>
-          <div class="publish-input">
-            <FormInput 
-              class="textarea"
-              :class="{'focus': isInputFocus}"
-              type="textarea"
-              :rows="1"
-              placeholder="请输入评论内容"
-              ref="textareaRef"
-              @click="triggerFocus()"
-              v-model="inputContent"
-              :rule="rule"
+            <UserFollowCard
+              class="user"
+              :user-id="work.user.id"
+              :user-name="work.user.name"
+              :user-avatar-url="work.user.avatar_path"
+              :is-follow="work.user.is_follow"
+              :is-followed="work.user.is_followed"
+              :follow-callback="followCallback"
             />
-            <div :class="{'focus': isInputFocus, 'interaction': true}">
-              <div class="item" @click="likeWork">
-                <AppIcon v-if="work?.isLiked === 0" type="heart" />
-                <AppIcon v-else type="heart-fill" fill="red" />
-                <div>{{ work?.likeCount }}</div>
+
+            <ScrollContainer
+              ref="scrollContainerRef"
+              :loadMoreCallback="getTopComments"
+              trigger-type="bottom"
+              class="work"
+            >
+              <div class="work-body">
+                <div class="title">{{ work?.work.title }}</div>
+                <div class="content">{{ work?.work.content }}</div>
+                <div class="info">{{ formatTime(work?.work.created_at || '') }}</div>
+                <div style="border-top: 1px solid #d4d3d3;margin: 8px 0;" ></div>
+                <div class="comment-list">
+                  <CommentCard
+                    v-for="comment in comments" :key="comment.comment.id"
+                    :userId="comment.user.id"
+                    :userName="comment.user.name"
+                    :userAvatarUrl="comment.user.avatar_path"
+                    :commentId="comment.comment.id"
+                    :commentContent="comment.comment.content"
+                    :commentCreatedAt="comment.comment.created_at"
+                    :parentUserName="''"
+                    :isLiked="comment.isLiked"
+                    :likeCount="comment.likeCount"
+                    class="item"
+                    v-show="comments.list.length() > 0"
+                    @clickReply="triggerFocus({
+                      parentId: comment.comment.id,
+                      rootCommentId: comment.comment.id,
+                      replyContent: comment.comment.content,
+                      replyUserName: comment.user.name
+                    })"
+                    @click-like="likeComment('comment', comment.comment.id, '')"
+                  >
+                    <template #bottom>
+                      <div class="reply" v-show="repliesMap.get(comment.comment.id)!.count() > 0">
+                        <CommentCard
+                          v-for="reply in repliesMap.get(comment.comment.id)"
+                          :key="reply.data.comment.id"
+                          class="reply-item"
+                          :parentUserName="reply.data.comment.parent_id === comment.comment.id ? '' : reply.parent!.data.user.name"
+                          :userName="reply.data.user.name"
+                          :userAvatarUrl="reply.data.user.avatar_path"
+                          :commentId="reply.data.comment.id"
+                          :commentContent="reply.data.comment.content"
+                          :commentCreatedAt="reply.data.comment.created_at"
+                          :isLiked="reply.data.isLiked"
+                          :likeCount="reply.data.likeCount"
+                          @clickReply="triggerFocus({
+                            parentId: reply.data.comment.id,
+                            rootCommentId: comment.comment.id,
+                            replyContent: reply.data.comment.content,
+                            replyUserName: reply.data.user.name
+                          })"
+                          @click-like="likeComment('reply', comment.comment.id, reply.data.comment.id)"
+                        />
+                      </div>
+                      <div class="more" v-show="comment.replyCount > 0">
+                        <div style="border-bottom: 1.5px solid #d4d3d3;width: 25px;margin-right: 6px;"></div>
+                        <div class="more-item" @click="getReplies(comment.comment.id)" v-show="!repliesMap.get(comment.comment.id)!.isEnd">
+                          <div v-show="repliesMap.get(comment.comment.id)!.count() === 0">展开 {{ comment.replyCount }} 条回复</div>
+                          <div v-show="repliesMap.get(comment.comment.id)!.count() > 0">展开更多</div>
+                          <div style="width: 0.8rem; height: 0.8rem;"><AppIcon type="arrow-down-outline" /></div>
+                        </div>
+                        <div class="more-item" @click="clearReplies(comment.comment.id)" v-show="repliesMap.get(comment.comment.id)!.count() > 0">
+                          <div>收起</div>
+                          <div style="width: 0.8rem; height: 0.8rem;"><AppIcon type="arrow-up-outline" /></div>
+                        </div>
+                      </div>
+                    </template>
+                  </CommentCard>
+                </div>
               </div>
-              <div class="item" @click="collectWork">
-                <AppIcon v-if="work?.isCollected === 0" type="star" />
-                <AppIcon v-else type="star-fill" fill="yellow" />
-                <div>{{ work?.collectCount }}</div>
+            </ScrollContainer>
+
+            <div class="publish-form">
+              <WorkShareFloating
+                v-if="work && getCoverAttachment()"
+                v-model:show="isShowShareFloating"
+                :workId="work.work.id"
+                :workTitle="work.work.title"
+                :workCoverUrl="getCoverAttachment().path"
+                :userId="work.user.id"
+                :userName="work.user.name"
+                :userAvatarUrl="work.user.avatar_path"
+              />
+              <div :class="{'reply-content': true, 'focus': isInputFocus && replyTarget !== undefined}">
+                回复{{ replyTarget?.replyUserName }} {{ replyTarget?.replyContent }} : 
               </div>
-              <div class="item">
-                <AppIcon type="share" @click="isShowShareFloating = true" />
+              <div class="publish-input">
+                <FormInput 
+                  class="textarea"
+                  :class="{'focus': isInputFocus}"
+                  type="textarea"
+                  :rows="1"
+                  placeholder="请输入评论内容"
+                  ref="textareaRef"
+                  @click="triggerFocus()"
+                  v-model="inputContent"
+                  :rule="rule"
+                />
+                <div :class="{'focus': isInputFocus, 'interaction': true}">
+                  <div class="item" @click="likeWork">
+                    <AppIcon v-if="work?.isLiked === 0" type="heart" />
+                    <AppIcon v-else type="heart-fill" fill="red" />
+                    <div>{{ work?.likeCount }}</div>
+                  </div>
+                  <div class="item" @click="collectWork">
+                    <AppIcon v-if="work?.isCollected === 0" type="star" />
+                    <AppIcon v-else type="star-fill" fill="yellow" />
+                    <div>{{ work?.collectCount }}</div>
+                  </div>
+                  <div class="item">
+                    <AppIcon type="share" @click="isShowShareFloating = true" />
+                  </div>
+                </div>
+              </div>
+              <div :class="{'bottom-btns': true, 'focus': isInputFocus}">
+                <div><FormButton text="取消" @click="isInputFocus = false" color="default" /></div>
+                <div><FormButton text="发布" @click="publish" color="orange" /></div>
               </div>
             </div>
-          </div>
-          <div :class="{'bottom-btns': true, 'focus': isInputFocus}">
-            <div><FormButton text="取消" @click="isInputFocus = false" color="default" /></div>
-            <div><FormButton text="发布" @click="publish" color="orange" /></div>
-          </div>
         </div>
+        <div v-else>作品合集</div>
       </div>
     </div>
 
@@ -182,6 +190,7 @@
   import ImageSlider from '../file/image-slider.vue';
   import VideoPlayer from '../file/video-player.vue';
   import WorkShareFloating from './work-share-floating.vue';
+  import XcsSegment from '../xcs/segment/xcs-segment.vue';
   import { formatTime } from '@/helper/format';
   import { onMounted, ref, useTemplateRef } from 'vue';
   import type { paths } from '@/api/gen';
@@ -220,6 +229,13 @@
 
   // 显示分享浮动框
   const isShowShareFloating = ref(false)
+
+  // 右侧栏分段器相关变量
+  const segmentItems = ref([
+    { label: '详情', key: 'detail', children: [], active: true },
+    { label: '合集', key: 'collection', children: [], active: false },
+  ])  
+  const segmentActiveKey = ref('detail')
 
   // 获取作品封面附件
   const getCoverAttachment = () => {
@@ -435,6 +451,11 @@
     return 0
   }
 
+  // 分段器切换
+  const changeSegment = (key: string) => {
+    segmentActiveKey.value = key
+  }
+
   // 挂载后加载作品
   onMounted(async () => {
     if (!globalWorkModal.isShow.value) return
@@ -454,150 +475,159 @@
     width: 100%;
     height: 100%;
     display: grid;
-    grid-template-columns: 60% 40%;
+    grid-template-columns: 3fr 2fr;
     grid-template-rows: 100%;
-    }
-    .right {
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      grid-template-columns: 100%;
-      .user {
-        padding: 1rem;
-        border-bottom: 1px solid #e5e5e5;
-      }
 
-      .work {
-        padding: 1rem;
+    .right-bar {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-columns: 100%;
+      padding: 1.5rem;
+      row-gap: 1rem;
+      .work-detail {
+        display: grid;
         height: 100%;
-        overflow-y: auto;
-        .work-body {
-          width: 100%;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          .title {
-            font-size: 1.2rem;
-            font-weight: bold;
-          }
-          .content {
-            font-size: 1rem;
-            line-height: 1.5;
-          }
-          .info {
-            margin-top: 20px;
-            font-size: 0.9rem;
-            opacity: 0.5;
-          }
-          .comment-list {
-            margin-top: 20px;
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 100%;
+        row-gap: 1rem;
+        .user {
+          padding-bottom: 1rem;
+          border-bottom: 1px solid #e5e5e5;
+        }
+
+        .work {
+          height: 100%;
+          overflow-y: auto;
+          .work-body {
+            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            .reply {
+            gap: 10px;
+            .title {
+              font-size: 1.2rem;
+              font-weight: bold;
+            }
+            .content {
+              font-size: 1rem;
+              line-height: 1.5;
+            }
+            .info {
+              margin-top: 20px;
+              font-size: 0.9rem;
+              opacity: 0.5;
+            }
+            .comment-list {
+              margin-top: 20px;
               display: flex;
               flex-direction: column;
-              gap: 10px;
-              padding-top: 20px;
-            }
-            .more {
-              display: flex;
-              align-items: center;
-              margin-top: 10px;
-              font-size: 0.8rem;
-              color: var(--root-gray);
-              .more-item {
+              gap: 20px;
+              .reply {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding-top: 20px;
+              }
+              .more {
                 display: flex;
                 align-items: center;
-                margin-right: 5px;
-              }
-              .more-item:hover {
-                cursor: pointer;
-                color: var(--root-gray-light);
-              }
-              .more-item:active {
-                color: var(--root-gray-dark);
+                margin-top: 10px;
+                font-size: 0.8rem;
+                color: var(--root-gray);
+                .more-item {
+                  display: flex;
+                  align-items: center;
+                  margin-right: 5px;
+                }
+                .more-item:hover {
+                  cursor: pointer;
+                  color: var(--root-gray-light);
+                }
+                .more-item:active {
+                  color: var(--root-gray-dark);
+                }
               }
             }
           }
         }
-      }
 
-      .publish-form {
-        position: relative;
-        border-top: 1px solid #e5e5e5;
-        background-color: white;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        padding: 1rem;
-        .reply-content {
-          margin: 0;
-          font-size: 12px;
-          color: var(--root-gray);
-          height: 0px;
-          transition: all 0.2s ease-in-out;
-          visibility: hidden;
-          opacity: 0;
-        }
-        .reply-content.focus {
-          height: 20px;
-          visibility: visible;
-          opacity: 1;
-          margin-bottom: 5px;
-        }
-        .publish-input {
-          transition: all 0.2s ease-in-out;
-          width: 100%;
+        .publish-form {
+          position: relative;
+          border-top: 1px solid #e5e5e5;
+          background-color: white;
           display: flex;
-          gap: 1rem;
-          .interaction {
-            flex: 0 0 auto;
-            min-width: 0;
-            display: flex;
-            align-items: center;
-            gap: 15px;
+          flex-direction: column;
+          justify-content: center;
+          gap: 5px;
+          .reply-content {
+            margin: 0;
+            font-size: 12px;
+            color: var(--root-gray);
+            height: 0px;
             transition: all 0.2s ease-in-out;
+            visibility: hidden;
+            opacity: 0;
+          }
+          .reply-content.focus {
+            height: 20px;
+            visibility: visible;
             opacity: 1;
-            .item {
-              transition: all 0.15s ease-in-out;
-              cursor: pointer;
+            margin-bottom: 5px;
+          }
+          .publish-input {
+            transition: all 0.2s ease-in-out;
+            width: 100%;
+            display: flex;
+            gap: 1rem;
+            .interaction {
+              flex: 0 0 auto;
+              min-width: 0;
               display: flex;
               align-items: center;
-              gap: 4px;
+              gap: 15px;
+              transition: all 0.2s ease-in-out;
+              opacity: 1;
+              .item {
+                transition: all 0.15s ease-in-out;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+              }
+              .item:hover {
+                transform: scale(1.2);
+              }
+              .item:active {
+                transform: scale(0.8);
+              }
             }
-            .item:hover {
-              transform: scale(1.2);
+            .interaction.focus {
+              flex-basis: 0;
+              opacity: 0;
+              transform: translateX(200%);
             }
-            .item:active {
-              transform: scale(0.8);
+            .textarea {
+              transition: all 0.2s ease-in-out;
+              flex: 1 1 auto;
             }
           }
-          .interaction.focus {
-            flex-basis: 0;
-            opacity: 0;
-            transform: translateX(200%);
-          }
-          .textarea {
+          .bottom-btns {
             transition: all 0.2s ease-in-out;
-            flex: 1 1 auto;
+            display: flex;
+            justify-content: end;
+            align-items: center;
+            gap: 10px;
+            height: 0px;
+            visibility: hidden;
+            overflow: hidden;
           }
-        }
-        .bottom-btns {
-          transition: all 0.2s ease-in-out;
-          display: flex;
-          justify-content: end;
-          align-items: center;
-          gap: 10px;
-          height: 0px;
-          visibility: hidden;
-          overflow: hidden;
-        }
-        .bottom-btns.focus {
-          height: 40px;
-          visibility: visible;
-          margin-bottom: 5px;
+          .bottom-btns.focus {
+            height: 40px;
+            visibility: visible;
+            margin-bottom: 5px;
+          }
         }
       }
     }
+  }
 </style>
