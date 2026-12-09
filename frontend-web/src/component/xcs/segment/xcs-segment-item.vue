@@ -20,7 +20,7 @@
 <script lang="ts" setup>
     import { computed } from 'vue';
     import type { SegmentItem } from './type'
-import { getActiveItem } from './share';
+    import { getActiveItem } from './share';
 
     // 导出组件名称实现递归调用
     defineOptions({
@@ -44,7 +44,8 @@ import { getActiveItem } from './share';
     })
 
     const clickItem = (item: SegmentItem) => {
-        if (!items.value) return
+        // 如果点击项已选中或有子项,则不处理
+        if (!items.value || item.active) return
 
         // 查询新活跃项子树的叶节点
         let activeItem = getActiveItem(item)

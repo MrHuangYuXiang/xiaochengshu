@@ -41,12 +41,33 @@
       v-model:items="segmentItems"
       @changeItem="changeSegment"
     />
+
     <WorkMasonryLayout
+      v-if="isRenderWorkMasonry"
       class="works"
       v-model:works="works"
       :getWorks="getWorks"
       ref="workMasonryLayoutRef"
     />
+
+    <ScrollContainer
+      v-if="currentSegmentKey === 'self-collections'"
+      ref="workCollectionsRef"
+      :loadMoreCallback="getWorkCollections"
+    >
+      <div
+        class="work-collections"
+        v-if="currentSegmentKey === 'self-collections'"
+      >
+        <WorkCollectionCard
+          v-for="collection in workCollections"
+          :key="collection.id"
+          :collectionId="collection.id"
+          :collectionName="collection.name"
+          :collectionCreatedAt="collection.created_at"
+        />
+      </div>
+    </ScrollContainer>
   </div>
 </template>
 
@@ -55,7 +76,9 @@
   import FormButton from '@/component/form/form-button.vue';
   import WorkMasonryLayout from '@/component/work/work-masonry-layout.vue';
   import XcsSegment from '@/component/xcs/segment/xcs-segment.vue';
-  import { onMounted, ref, useTemplateRef } from 'vue'
+  import WorkCollectionCard from '@/component/work/work-collection-card.vue';
+  import ScrollContainer from '@/component/common/scroll-container.vue';
+  import { computed, onMounted, ref, useTemplateRef } from 'vue'
   import { useRoute } from 'vue-router';
   import { axiosProxy } from '@/api/axios';
   import { formatBirthday } from '@/helper/format'
@@ -64,16 +87,17 @@
   import router from '@/router';
   import { globalFollowModal } from '@/component/global'; 
   import { EnhancedList } from '@/lib/structure.ts';
-  import type { WorksSchema } from '@/api/type.ext';
+  import type { WorksSchema, WorkCollectionsSchema } from '@/api/type.ext';
 
   const workMasonryLayoutRef = useTemplateRef('workMasonryLayoutRef')
+  const workCollectionsRef = useTemplateRef('workCollectionsRef')
   const route = useRoute();
   // 分段器字段
   const segmentItems = ref([
     { label: '作品', key: 'self', active: true, children: [
       { label: '作品', key: 'self-public', active: true, children: [] },
       { label: '私密作品', key: 'self-private', active: false, children: [] },
-      { label: '合集', key: 'self-collection', active: false, children: [] }
+      { label: '合集', key: 'self-collections', active: false, children: [] }
     ] }, 
     { label: '点赞', key: 'like', active: false, children: [] }, 
     { label: '收藏', key: 'collect', active: false, children: [
@@ -82,10 +106,13 @@
     ]}
   ])
   // 当前分段器选中项
-  let currentSegmentKey: string = 'self-public'
+  let currentSegmentKey = ref('self-public')
   const user = ref<paths["/get/user"]["post"]["responses"]["200"]["content"]["application/json"]["user"]>()
   const works = ref<EnhancedList<WorksSchema>>(new EnhancedList((item) => {
     return item.work.id
+  }, 10))
+  const workCollections = ref<EnhancedList<WorkCollectionsSchema>>(new EnhancedList((item) => {
+    return item.id
   }, 10))
 
   // 获取作品
@@ -94,7 +121,7 @@
       const userId = route.params.userId
       if (typeof userId !== "string") return []
       let res: WorksSchema[] = []
-      switch (currentSegmentKey) {
+      switch (currentSegmentKey.value) {
         // 用户公开作品
         case "self-public":
           res = (await axiosProxy.post<
@@ -119,6 +146,30 @@
           })).works
           break
 
+        // 用户点赞作品
+        case "like":
+          res = (await axiosProxy.post<
+            paths["/get/like/works"]["post"]["requestBody"]["content"]["application/json"],
+            paths["/get/like/works"]["post"]["responses"]["200"]["content"]["application/json"]
+          >(`/get/like/works`, {
+            page: currentPage,
+            pageSize: pageSize,
+            targetUserId: userId,
+          })).works
+          break
+
+        // 用户收藏作品
+        case "collect-works":
+          res = (await axiosProxy.post<
+            paths["/get/collect/works"]["post"]["requestBody"]["content"]["application/json"],
+            paths["/get/collect/works"]["post"]["responses"]["200"]["content"]["application/json"]
+          >(`/get/collect/works`, {
+            page: currentPage,
+            pageSize: pageSize,
+            targetUserId: userId,
+          })).works
+          break
+
         // 未知键值,返回空数组
         default:
           res = []
@@ -127,11 +178,61 @@
     })
   }
 
-  // 分段器切换
-  const changeSegment = async (key: string) => {
-    currentSegmentKey = key
-    await workMasonryLayoutRef.value?.reset()
+  // 获取作品合集
+  const getWorkCollections = async () => {
+    return await workCollections.value.pagePush(async (currentPage: number, pageSize: number) => {
+      const userId = route.params.userId
+      if (typeof userId !== "string") return []
+      let res: WorkCollectionsSchema[] = []
+      res = (await axiosProxy.post<
+        paths["/get/user/work/collections"]["post"]["requestBody"]["content"]["application/json"],
+        paths["/get/user/work/collections"]["post"]["responses"]["200"]["content"]["application/json"]
+      >(`/get/user/work/collections`, {
+        page: currentPage,
+        pageSize: pageSize,
+        userId: userId,
+      })).collections
+      return res
+    })
   }
+
+  /**
+   * 分段器切换
+   * 作品合集组件通过条件重新挂载自动触发加载函数,不需要手动触发reset
+   * 其他情况需要判断后手动触发组件的reset函数
+   */
+  const changeSegment = async (key: string) => {
+    let isResetWorks = false
+
+    switch (currentSegmentKey.value) {
+      case "self-public":
+      case "self-private":
+      case "like":
+      case "collect-works":
+        works.value.clear()
+        if (key !== "self-collections") {
+          isResetWorks = true
+        }
+        break
+      case "self-collections":
+        workCollections.value.clear()
+        break
+    }
+
+    currentSegmentKey.value = key
+
+    if (isResetWorks) {
+      await workMasonryLayoutRef.value?.reset()
+    }
+  }
+
+  // 是否渲染作品瀑布流组件
+  const isRenderWorkMasonry = computed(() => {
+    return currentSegmentKey.value === "self-public" ||
+     currentSegmentKey.value === "self-private" ||
+     currentSegmentKey.value === "like" ||
+     currentSegmentKey.value === "collect-works"
+  })
 
   // 挂载钩子
   onMounted(async () => {
@@ -221,8 +322,16 @@
         }
       }
     }
+    
     .works {
       width: 100%;
+    }
+
+    .work-collections {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
   }
 </style>

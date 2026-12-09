@@ -1,18 +1,20 @@
 <template>
     <div class="collection-card">
         <ImageSlider
-            type="noUpload"  
-            :src="''"
+            class="collection-image"
+            type="noUpload"
+            :src="'/images/image-not-found.png'"
         />
         <div class="collection-info">
-            <div>{{ collectionName }}</div>
-            <div>{{ collectionCreatedAt }}</div>
+            <div class="collection-name">{{ collectionName }}</div>
+            <div class="collection-created-at">创建于{{ formatTime(collectionCreatedAt) }}</div>
         </div>
     </div>
 </template>
 
 <script lang="ts" setup>
     import ImageSlider from '@/component/file/image-slider.vue'
+    import { formatTime } from '@/helper/format'
 
     const props = defineProps<{
         collectionId: string
@@ -23,10 +25,26 @@
 
 <style lang="scss" scoped>
     .collection-card {
-        display: flex;
+        background-color: var(--root-bg-gray);
+        border-radius: 0.5rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        .collection-image {
+            width:10rem;
+            height: 8rem;
+        }
         .collection-info {
-            display: flex;
-            flex-direction: column;
+            height:100%;
+            padding: 1rem;
+            display: grid;
+            grid-template-rows: 1fr auto;
+            .collection-name {
+                font-weight: 500;
+            }
+            .collection-created-at {
+                font-size: 0.8rem;
+                color: var(--root-gray);
+            }
         }
     }
 </style>
