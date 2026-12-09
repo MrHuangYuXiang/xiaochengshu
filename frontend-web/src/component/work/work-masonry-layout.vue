@@ -26,9 +26,11 @@
 <script setup lang="ts">
   import WorkCard from './work-card.vue';
   import ScrollContainer from '../common/scroll-container.vue';
+  import { useTemplateRef } from 'vue';
   import { EnhancedList } from '@/lib/structure.ts';
   import type { WorksSchema } from '@/api/type.ext';
 
+  const scrollRef = useTemplateRef('scrollRef')
   const props = withDefaults(defineProps<{
     getWorks: () => Promise<boolean>
   }>(), {
@@ -40,6 +42,16 @@
   const deleteWork = async (workId: string) => {
     works.value?.delete(workId)
   }
+
+  // 重置
+  const reset = async () => {
+    works.value?.clear()
+    await scrollRef.value?.reset()
+  }
+
+  defineExpose({
+    reset
+  })
 </script>
 
 <style scoped lang="scss">

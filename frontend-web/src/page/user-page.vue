@@ -39,12 +39,13 @@
 
     <XcsSegment
       v-model:items="segmentItems"
-      @changeItem="(key) => console.log(key)"
+      @changeItem="changeSegment"
     />
     <WorkMasonryLayout
       class="works"
       v-model:works="works"
       :getWorks="getWorks"
+      ref="workMasonryLayoutRef"
     />
   </div>
 </template>
@@ -54,7 +55,7 @@
   import FormButton from '@/component/form/form-button.vue';
   import WorkMasonryLayout from '@/component/work/work-masonry-layout.vue';
   import XcsSegment from '@/component/xcs/segment/xcs-segment.vue';
-  import { onMounted, ref } from 'vue'
+  import { onMounted, ref, useTemplateRef } from 'vue'
   import { useRoute } from 'vue-router';
   import { axiosProxy } from '@/api/axios';
   import { formatBirthday } from '@/helper/format'
@@ -65,13 +66,14 @@
   import { EnhancedList } from '@/lib/structure.ts';
   import type { WorksSchema } from '@/api/type.ext';
 
+  const workMasonryLayoutRef = useTemplateRef('workMasonryLayoutRef')
   const route = useRoute();
   // 分段器字段
   const segmentItems = ref([
     { label: '作品', key: 'self', active: true, children: [
-      { label: '作品', key: 'public', active: true, children: [] },
-      { label: '私密作品', key: 'private', active: false, children: [] },
-      { label: '合集', key: 'collection', active: false, children: [] }
+      { label: '作品', key: 'self-public', active: true, children: [] },
+      { label: '私密作品', key: 'self-private', active: false, children: [] },
+      { label: '合集', key: 'self-collection', active: false, children: [] }
     ] }, 
     { label: '点赞', key: 'like', active: false, children: [] }, 
     { label: '收藏', key: 'collect', active: false, children: [
@@ -79,6 +81,8 @@
       { label: '收藏夹', key: 'collect-folder', active: false, children: [] }
     ]}
   ])
+  // 当前分段器选中项
+  let currentSegmentKey: string = 'self-public'
   const user = ref<paths["/get/user"]["post"]["responses"]["200"]["content"]["application/json"]["user"]>()
   const works = ref<EnhancedList<WorksSchema>>(new EnhancedList((item) => {
     return item.work.id
@@ -86,18 +90,47 @@
 
   // 获取作品
   const getWorks = async () => {
-    await works.value.pagePush(async (currentPage: number, pageSize: number) => {
-      const res = await axiosProxy.post<
-        paths["/get/public/works"]["post"]["requestBody"]["content"]["application/json"],
-        paths["/get/public/works"]["post"]["responses"]["200"]["content"]["application/json"]
-      >(`/get/public/works`, {
-        page: currentPage,
-        pageSize: pageSize,
-        targetUserId: route.params.userId as string,
-      })
-      return res.works
+    return await works.value.pagePush(async (currentPage: number, pageSize: number) => {
+      const userId = route.params.userId
+      if (typeof userId !== "string") return []
+      let res: WorksSchema[] = []
+      switch (currentSegmentKey) {
+        // 用户公开作品
+        case "self-public":
+          res = (await axiosProxy.post<
+            paths["/get/public/works"]["post"]["requestBody"]["content"]["application/json"],
+            paths["/get/public/works"]["post"]["responses"]["200"]["content"]["application/json"]
+          >(`/get/public/works`, {
+            page: currentPage,
+            pageSize: pageSize,
+            targetUserId: userId,
+          })).works
+          break
+
+        // 用户私密作品
+        case "self-private":
+          res = (await axiosProxy.post<
+            paths["/get/private/works"]["post"]["requestBody"]["content"]["application/json"],
+            paths["/get/private/works"]["post"]["responses"]["200"]["content"]["application/json"]
+          >(`/get/private/works`, {
+            page: currentPage,
+            pageSize: pageSize,
+            targetUserId: userId,
+          })).works
+          break
+
+        // 未知键值,返回空数组
+        default:
+          res = []
+      }
+      return res
     })
-    return works.value.isEnd
+  }
+
+  // 分段器切换
+  const changeSegment = async (key: string) => {
+    currentSegmentKey = key
+    await workMasonryLayoutRef.value?.reset()
   }
 
   // 挂载钩子

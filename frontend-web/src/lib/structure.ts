@@ -183,12 +183,13 @@ export class EnhancedList<T> extends EnhancedBase<T> {
     this.list = new List(getId)
   }
 
-  async pagePush(cb: (currentPage: number, pageSize: number) => Promise<T[]>) {
+  async pagePush(cb: (currentPage: number, pageSize: number) => Promise<T[]>): Promise<boolean> {
     await this.exec(async () => {
       const items = await cb(this.currentPage, this.pageSize)
       this.list.push(...items)
       return items
     })
+    return this.isEnd
   }
 
   // 链表头插入元素

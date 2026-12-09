@@ -2,9 +2,12 @@
     <div class="collection-card">
         <ImageSlider
             type="noUpload"  
-            src=""
+            :src="''"
         />
-        <div>{{ collectionName }}</div>
+        <div class="collection-info">
+            <div>{{ collectionName }}</div>
+            <div>{{ collectionCreatedAt }}</div>
+        </div>
     </div>
 </template>
 
@@ -12,16 +15,18 @@
     import ImageSlider from '@/component/file/image-slider.vue'
 
     const props = defineProps<{
+        collectionId: string
         collectionName: string
+        collectionCreatedAt: string
     }>()
 </script>
 
 <style lang="scss" scoped>
     .collection-card {
         display: flex;
-        flex-direction: column;
-        * {
-            flex: 0 0 auto;
+        .collection-info {
+            display: flex;
+            flex-direction: column;
         }
     }
 </style>
