@@ -98,7 +98,8 @@
 
 <style scoped lang="scss">
   .scroll-container {
-    overflow: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
     display: flex;
     .tip {
       font-size: 0.9rem;

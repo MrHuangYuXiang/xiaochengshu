@@ -25,7 +25,7 @@
       />
       <VideoPlayer
         v-else-if="work.work.type === 2"
-        :src="getVideoAttachment()?.path || ''"
+        :src="work.attachments[0]?.path || ''"
       />
 
       <div class="right-bar">
@@ -123,11 +123,11 @@
 
             <div class="publish-form">
               <WorkShareFloating
-                v-if="work && getCoverAttachment()"
+                v-if="work"
                 v-model:show="isShowShareFloating"
                 :workId="work.work.id"
                 :workTitle="work.work.title"
-                :workCoverUrl="getCoverAttachment().path"
+                :workCoverUrl="''"
                 :userId="work.user.id"
                 :userName="work.user.name"
                 :userAvatarUrl="work.user.avatar_path"
@@ -169,7 +169,24 @@
               </div>
             </div>
         </div>
-        <div v-else>作品合集</div>
+        <ScrollContainer 
+          class="work-collection"
+          :loadMoreCallback="getCollectionWorks"
+          v-else
+        >
+          <div class="collection-works">
+            <WorkHorizontalCard 
+              v-for="work in collectionWorks" 
+              :key="work.work.id" 
+              :readingWorkId="readingCollectionWorkId"
+              :workId="work.work.id"
+              :work-title="work.work.title"
+              :work-cover-image="work.coverImage.path"
+              :work-created-at="work.work.created_at"
+              @click="clickCollectionWork(work.work.id)"
+            />
+          </div>
+        </ScrollContainer>
       </div>
     </div>
 
@@ -191,10 +208,11 @@
   import VideoPlayer from '../file/video-player.vue';
   import WorkShareFloating from './work-share-floating.vue';
   import XcsSegment from '../xcs/segment/xcs-segment.vue';
+  import WorkHorizontalCard from './work-horizontal-card.vue';
   import { formatTime } from '@/helper/format';
   import { onMounted, ref, useTemplateRef } from 'vue';
   import type { paths } from '@/api/gen';
-  import type { workCommentSchema, WorkSchema } from '@/api/type.ext'
+  import type { workCommentSchema, WorkSchema, WorksSchema } from '@/api/type.ext'
   import { Forest } from '@/lib/structure.ts';
   import { axiosProxy } from '@/api/axios.ts';
   import { EnhancedList } from '@/lib/structure.ts';
@@ -204,6 +222,14 @@
 
   const textareaRef = useTemplateRef('textareaRef')
   const work = ref<WorkSchema>()
+  // 合集作品
+  const collectionWorks = ref(
+    new EnhancedList<WorksSchema>((item: WorksSchema) => {
+      return item.work.id
+    }, 10)
+  )
+  // 当前浏览中的合集作品id
+  const readingCollectionWorkId = ref('')
   const comments = ref(
     new EnhancedList<workCommentSchema>((item: workCommentSchema) => {
       return item.comment.id
@@ -237,26 +263,18 @@
   ])  
   const segmentActiveKey = ref('detail')
 
-  // 获取作品封面附件
-  const getCoverAttachment = () => {
-    if (!work.value) return undefined
-    for (const attachment of work.value.attachments) {
-      if (attachment.type === 1 && attachment.priority === 1) {
-        return attachment
-      }
-    }
-    return undefined
-  }
-
-  // 获取作品视频附件
-  const getVideoAttachment = () => {
-    if (!work.value) return undefined
-    for (const attachment of work.value.attachments) {
-      if (attachment.type === 2) {
-        return attachment
-      }
-    }
-    return undefined
+  // 获取更多合集作品
+  const getCollectionWorks = async () => {
+    return await collectionWorks.value.pagePush(async (currentPage: number, pageSize: number) => {
+      return (await axiosProxy.post<
+        paths["/get/collection/works"]["post"]["requestBody"]["content"]["application/json"],
+        paths["/get/collection/works"]["post"]["responses"]["200"]["content"]["application/json"]
+        >(`/get/collection/works`, {
+          pageSize: pageSize,
+          page: currentPage,
+          collectionId: 'caabffa8-4c50-4915-aa87-4a2f0ec31911',
+        })).works
+    })
   }
 
   // 初始化评论回复映射表
@@ -376,50 +394,48 @@
 
   // 点赞作品
   const likeWork = async () => {
-    const coverAttachment = getCoverAttachment()
-    if (!coverAttachment) return
-    if (!work.value) return
+    // if (!coverAttachment) return
+    // if (!work.value) return
 
-    // 更新点赞状态
-    work.value.isLiked = work.value.isLiked === 1 ? 0 : 1
-    work.value.likeCount = work.value.isLiked === 1 ? work.value.likeCount + 1 : work.value.likeCount - 1
+    // // 更新点赞状态
+    // work.value.isLiked = work.value.isLiked === 1 ? 0 : 1
+    // work.value.likeCount = work.value.isLiked === 1 ? work.value.likeCount + 1 : work.value.likeCount - 1
 
-    await axiosProxy.post<
-      paths["/like/work"]["post"]["requestBody"]["content"]["application/json"],
-      paths["/like/work"]["post"]["responses"]["200"]["content"]["application/json"]
-    >("/like/work", {
-      workId: work.value.work.id,
-      workTitle: work.value.work.title,
-      workCoverImagePath: coverAttachment.path,
-      workUserId: work.value.work.user_id,
-      isLike: work.value.isLiked,
-    })
+    // await axiosProxy.post<
+    //   paths["/like/work"]["post"]["requestBody"]["content"]["application/json"],
+    //   paths["/like/work"]["post"]["responses"]["200"]["content"]["application/json"]
+    // >("/like/work", {
+    //   workId: work.value.work.id,
+    //   workTitle: work.value.work.title,
+    //   workCoverImagePath: coverAttachment.path,
+    //   workUserId: work.value.work.user_id,
+    //   isLike: work.value.isLiked,
+    // })
 
-    ElMessage(work.value.isLiked === 1 ? "点赞成功" : "取消点赞成功")
+    // ElMessage(work.value.isLiked === 1 ? "点赞成功" : "取消点赞成功")
   }
 
   // 收藏作品
   const collectWork = async () => {
-    const coverAttachment = getCoverAttachment()
-    if (!coverAttachment) return
-    if (!work.value) return
+    // if (!coverAttachment) return
+    // if (!work.value) return
 
-    // 更新收藏状态
-    work.value.isCollected = work.value.isCollected === 1 ? 0 : 1
-    work.value.collectCount = work.value.isCollected === 1 ? work.value.collectCount + 1 : work.value.collectCount - 1
+    // // 更新收藏状态
+    // work.value.isCollected = work.value.isCollected === 1 ? 0 : 1
+    // work.value.collectCount = work.value.isCollected === 1 ? work.value.collectCount + 1 : work.value.collectCount - 1
 
-    await axiosProxy.post<
-      paths["/collect/work"]["post"]["requestBody"]["content"]["application/json"],
-      paths["/collect/work"]["post"]["responses"]["200"]["content"]["application/json"]
-    >("/collect/work", {
-      workId: work.value.work.id,
-      workTitle: work.value.work.title,
-      workCoverImagePath: coverAttachment.path,
-      workUserId: work.value.work.user_id,
-      isCollect: work.value.isCollected,
-    })
+    // await axiosProxy.post<
+    //   paths["/collect/work"]["post"]["requestBody"]["content"]["application/json"],
+    //   paths["/collect/work"]["post"]["responses"]["200"]["content"]["application/json"]
+    // >("/collect/work", {
+    //   workId: work.value.work.id,
+    //   workTitle: work.value.work.title,
+    //   workCoverImagePath: coverAttachment.path,
+    //   workUserId: work.value.work.user_id,
+    //   isCollect: work.value.isCollected,
+    // })
 
-    ElMessage(work.value.isCollected === 1 ? "收藏成功" : "取消收藏成功")
+    // ElMessage(work.value.isCollected === 1 ? "收藏成功" : "取消收藏成功")
   }
 
   // 点赞评论
@@ -456,6 +472,11 @@
     segmentActiveKey.value = key
   }
 
+  // 点击合集作品
+  const clickCollectionWork = (workId: string) => {
+    readingCollectionWorkId.value = workId
+  }
+
   // 挂载后加载作品
   onMounted(async () => {
     if (!globalWorkModal.isShow.value) return
@@ -485,6 +506,8 @@
       grid-template-columns: 100%;
       padding: 1.5rem;
       row-gap: 1rem;
+
+      // 作品详情
       .work-detail {
         display: grid;
         height: 100%;
@@ -626,6 +649,15 @@
             visibility: visible;
             margin-bottom: 5px;
           }
+        }
+      }
+
+      // 作品合集 
+      .work-collection {
+        height: 100%;
+        .collection-works {
+          display: flex;
+          flex-direction: column;
         }
       }
     }
