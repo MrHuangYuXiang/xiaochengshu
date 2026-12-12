@@ -15,6 +15,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -72,18 +73,18 @@
                           "type": "string"
                         },
                         "gender": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "avatar_path": {
                           "type": "string"
                         },
                         "is_complete_profile": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     },
                     "unreadMessageCount": {
-                      "type": "integer"
+                      "type": "number"
                     }
                   }
                 }
@@ -102,6 +103,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -234,30 +236,30 @@
                               "type": "string"
                             },
                             "gender": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "avatar_path": {
                               "type": "string"
                             },
                             "is_complete_profile": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "is_follow": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "is_followed": {
-                              "type": "integer"
+                              "type": "number"
                             }
                           }
                         },
                         "followingCount": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "followerCount": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "workCount": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     }
@@ -297,6 +299,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -329,7 +332,7 @@
                     "type": "string"
                   },
                   "gender": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "isUploadAvatar": {
                     "type": "boolean"
@@ -393,25 +396,25 @@
                             "type": "string"
                           },
                           "gender": {
-                            "type": "integer"
+                            "type": "number"
                           },
                           "avatar_path": {
                             "type": "string"
                           },
                           "is_complete_profile": {
-                            "type": "integer"
+                            "type": "number"
                           },
                           "is_follow": {
-                            "type": "integer"
+                            "type": "number"
                           },
                           "is_followed": {
-                            "type": "integer"
+                            "type": "number"
                           }
                         }
                       }
                     },
                     "count": {
-                      "type": "integer"
+                      "type": "number"
                     }
                   }
                 }
@@ -434,10 +437,10 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "pageSize": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "type": {
                     "type": "string"
@@ -461,6 +464,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -484,7 +488,7 @@
                     "type": "string"
                   },
                   "isFollow": {
-                    "type": "integer"
+                    "type": "number"
                   }
                 }
               }
@@ -502,6 +506,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -589,19 +594,19 @@
                               "type": "string"
                             },
                             "gender": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "avatar_path": {
                               "type": "string"
                             },
                             "is_complete_profile": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "is_follow": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "is_followed": {
-                              "type": "integer"
+                              "type": "number"
                             }
                           }
                         },
@@ -612,10 +617,10 @@
                             "created_at",
                             "updated_at",
                             "title",
+                            "content",
                             "user_id",
-                            "permission",
                             "type",
-                            "content"
+                            "permission"
                           ],
                           "properties": {
                             "id": {
@@ -630,17 +635,17 @@
                             "title": {
                               "type": "string"
                             },
+                            "content": {
+                              "type": "string"
+                            },
                             "user_id": {
                               "type": "string"
                             },
-                            "permission": {
-                              "type": "integer"
-                            },
                             "type": {
-                              "type": "integer"
+                              "type": "number"
                             },
-                            "content": {
-                              "type": "string"
+                            "permission": {
+                              "type": "number"
                             }
                           }
                         },
@@ -652,9 +657,9 @@
                               "id",
                               "created_at",
                               "updated_at",
+                              "type",
                               "work_id",
-                              "path",
-                              "type"
+                              "path"
                             ],
                             "properties": {
                               "id": {
@@ -666,29 +671,29 @@
                               "updated_at": {
                                 "type": "string"
                               },
+                              "type": {
+                                "type": "number"
+                              },
                               "work_id": {
                                 "type": "string"
                               },
                               "path": {
                                 "type": "string"
-                              },
-                              "type": {
-                                "type": "integer"
                               }
                             }
                           }
                         },
                         "likeCount": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "collectCount": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "isLiked": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "isCollected": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     }
@@ -776,13 +781,13 @@
                                 "type": "string"
                               },
                               "gender": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "avatar_path": {
                                 "type": "string"
                               },
                               "is_complete_profile": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           },
@@ -793,10 +798,10 @@
                               "created_at",
                               "updated_at",
                               "title",
+                              "content",
                               "user_id",
-                              "permission",
                               "type",
-                              "content"
+                              "permission"
                             ],
                             "properties": {
                               "id": {
@@ -811,17 +816,17 @@
                               "title": {
                                 "type": "string"
                               },
+                              "content": {
+                                "type": "string"
+                              },
                               "user_id": {
                                 "type": "string"
                               },
-                              "permission": {
-                                "type": "integer"
-                              },
                               "type": {
-                                "type": "integer"
+                                "type": "number"
                               },
-                              "content": {
-                                "type": "string"
+                              "permission": {
+                                "type": "number"
                               }
                             }
                           },
@@ -831,9 +836,9 @@
                               "id",
                               "created_at",
                               "updated_at",
+                              "type",
                               "work_id",
-                              "path",
-                              "type"
+                              "path"
                             ],
                             "properties": {
                               "id": {
@@ -845,14 +850,14 @@
                               "updated_at": {
                                 "type": "string"
                               },
+                              "type": {
+                                "type": "number"
+                              },
                               "work_id": {
                                 "type": "string"
                               },
                               "path": {
                                 "type": "string"
-                              },
-                              "type": {
-                                "type": "integer"
                               }
                             }
                           }
@@ -879,10 +884,10 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "pageSize": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "targetUserId": {
                     "type": "string"
@@ -951,13 +956,13 @@
                                 "type": "string"
                               },
                               "gender": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "avatar_path": {
                                 "type": "string"
                               },
                               "is_complete_profile": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           },
@@ -968,10 +973,10 @@
                               "created_at",
                               "updated_at",
                               "title",
+                              "content",
                               "user_id",
-                              "permission",
                               "type",
-                              "content"
+                              "permission"
                             ],
                             "properties": {
                               "id": {
@@ -986,17 +991,17 @@
                               "title": {
                                 "type": "string"
                               },
+                              "content": {
+                                "type": "string"
+                              },
                               "user_id": {
                                 "type": "string"
                               },
-                              "permission": {
-                                "type": "integer"
-                              },
                               "type": {
-                                "type": "integer"
+                                "type": "number"
                               },
-                              "content": {
-                                "type": "string"
+                              "permission": {
+                                "type": "number"
                               }
                             }
                           },
@@ -1006,9 +1011,9 @@
                               "id",
                               "created_at",
                               "updated_at",
+                              "type",
                               "work_id",
-                              "path",
-                              "type"
+                              "path"
                             ],
                             "properties": {
                               "id": {
@@ -1020,14 +1025,14 @@
                               "updated_at": {
                                 "type": "string"
                               },
+                              "type": {
+                                "type": "number"
+                              },
                               "work_id": {
                                 "type": "string"
                               },
                               "path": {
                                 "type": "string"
-                              },
-                              "type": {
-                                "type": "integer"
                               }
                             }
                           }
@@ -1054,10 +1059,10 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "pageSize": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "targetUserId": {
                     "type": "string"
@@ -1126,13 +1131,13 @@
                                 "type": "string"
                               },
                               "gender": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "avatar_path": {
                                 "type": "string"
                               },
                               "is_complete_profile": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           },
@@ -1143,10 +1148,10 @@
                               "created_at",
                               "updated_at",
                               "title",
+                              "content",
                               "user_id",
-                              "permission",
                               "type",
-                              "content"
+                              "permission"
                             ],
                             "properties": {
                               "id": {
@@ -1161,17 +1166,17 @@
                               "title": {
                                 "type": "string"
                               },
+                              "content": {
+                                "type": "string"
+                              },
                               "user_id": {
                                 "type": "string"
                               },
-                              "permission": {
-                                "type": "integer"
-                              },
                               "type": {
-                                "type": "integer"
+                                "type": "number"
                               },
-                              "content": {
-                                "type": "string"
+                              "permission": {
+                                "type": "number"
                               }
                             }
                           },
@@ -1181,9 +1186,9 @@
                               "id",
                               "created_at",
                               "updated_at",
+                              "type",
                               "work_id",
-                              "path",
-                              "type"
+                              "path"
                             ],
                             "properties": {
                               "id": {
@@ -1195,14 +1200,14 @@
                               "updated_at": {
                                 "type": "string"
                               },
+                              "type": {
+                                "type": "number"
+                              },
                               "work_id": {
                                 "type": "string"
                               },
                               "path": {
                                 "type": "string"
-                              },
-                              "type": {
-                                "type": "integer"
                               }
                             }
                           }
@@ -1229,10 +1234,10 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "pageSize": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "targetUserId": {
                     "type": "string"
@@ -1301,13 +1306,13 @@
                                 "type": "string"
                               },
                               "gender": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "avatar_path": {
                                 "type": "string"
                               },
                               "is_complete_profile": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           },
@@ -1318,10 +1323,10 @@
                               "created_at",
                               "updated_at",
                               "title",
+                              "content",
                               "user_id",
-                              "permission",
                               "type",
-                              "content"
+                              "permission"
                             ],
                             "properties": {
                               "id": {
@@ -1336,17 +1341,17 @@
                               "title": {
                                 "type": "string"
                               },
+                              "content": {
+                                "type": "string"
+                              },
                               "user_id": {
                                 "type": "string"
                               },
-                              "permission": {
-                                "type": "integer"
-                              },
                               "type": {
-                                "type": "integer"
+                                "type": "number"
                               },
-                              "content": {
-                                "type": "string"
+                              "permission": {
+                                "type": "number"
                               }
                             }
                           },
@@ -1356,9 +1361,9 @@
                               "id",
                               "created_at",
                               "updated_at",
+                              "type",
                               "work_id",
-                              "path",
-                              "type"
+                              "path"
                             ],
                             "properties": {
                               "id": {
@@ -1370,14 +1375,14 @@
                               "updated_at": {
                                 "type": "string"
                               },
+                              "type": {
+                                "type": "number"
+                              },
                               "work_id": {
                                 "type": "string"
                               },
                               "path": {
                                 "type": "string"
-                              },
-                              "type": {
-                                "type": "integer"
                               }
                             }
                           }
@@ -1404,10 +1409,10 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "pageSize": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "targetUserId": {
                     "type": "string"
@@ -1476,13 +1481,13 @@
                                 "type": "string"
                               },
                               "gender": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "avatar_path": {
                                 "type": "string"
                               },
                               "is_complete_profile": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           },
@@ -1493,10 +1498,10 @@
                               "created_at",
                               "updated_at",
                               "title",
+                              "content",
                               "user_id",
-                              "permission",
                               "type",
-                              "content"
+                              "permission"
                             ],
                             "properties": {
                               "id": {
@@ -1511,17 +1516,17 @@
                               "title": {
                                 "type": "string"
                               },
+                              "content": {
+                                "type": "string"
+                              },
                               "user_id": {
                                 "type": "string"
                               },
-                              "permission": {
-                                "type": "integer"
-                              },
                               "type": {
-                                "type": "integer"
+                                "type": "number"
                               },
-                              "content": {
-                                "type": "string"
+                              "permission": {
+                                "type": "number"
                               }
                             }
                           },
@@ -1531,9 +1536,9 @@
                               "id",
                               "created_at",
                               "updated_at",
+                              "type",
                               "work_id",
-                              "path",
-                              "type"
+                              "path"
                             ],
                             "properties": {
                               "id": {
@@ -1545,14 +1550,14 @@
                               "updated_at": {
                                 "type": "string"
                               },
+                              "type": {
+                                "type": "number"
+                              },
                               "work_id": {
                                 "type": "string"
                               },
                               "path": {
                                 "type": "string"
-                              },
-                              "type": {
-                                "type": "integer"
                               }
                             }
                           }
@@ -1578,10 +1583,10 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "pageSize": {
-                    "type": "integer"
+                    "type": "number"
                   }
                 }
               }
@@ -1647,13 +1652,13 @@
                                 "type": "string"
                               },
                               "gender": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "avatar_path": {
                                 "type": "string"
                               },
                               "is_complete_profile": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           },
@@ -1664,10 +1669,10 @@
                               "created_at",
                               "updated_at",
                               "title",
+                              "content",
                               "user_id",
-                              "permission",
                               "type",
-                              "content"
+                              "permission"
                             ],
                             "properties": {
                               "id": {
@@ -1682,17 +1687,17 @@
                               "title": {
                                 "type": "string"
                               },
+                              "content": {
+                                "type": "string"
+                              },
                               "user_id": {
                                 "type": "string"
                               },
-                              "permission": {
-                                "type": "integer"
-                              },
                               "type": {
-                                "type": "integer"
+                                "type": "number"
                               },
-                              "content": {
-                                "type": "string"
+                              "permission": {
+                                "type": "number"
                               }
                             }
                           },
@@ -1702,9 +1707,9 @@
                               "id",
                               "created_at",
                               "updated_at",
+                              "type",
                               "work_id",
-                              "path",
-                              "type"
+                              "path"
                             ],
                             "properties": {
                               "id": {
@@ -1716,14 +1721,14 @@
                               "updated_at": {
                                 "type": "string"
                               },
+                              "type": {
+                                "type": "number"
+                              },
                               "work_id": {
                                 "type": "string"
                               },
                               "path": {
                                 "type": "string"
-                              },
-                              "type": {
-                                "type": "integer"
                               }
                             }
                           }
@@ -1750,10 +1755,10 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "pageSize": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "collectionId": {
                     "type": "string"
@@ -1774,6 +1779,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -1802,7 +1808,7 @@
                     "type": "string"
                   },
                   "permission": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "collectionIds": {
                     "type": "array",
@@ -1826,6 +1832,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -1855,7 +1862,7 @@
                     "type": "string"
                   },
                   "permission": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "collectionIds": {
                     "type": "array",
@@ -1864,7 +1871,7 @@
                     }
                   },
                   "attachmentCount": {
-                    "type": "integer"
+                    "type": "number"
                   }
                 }
               }
@@ -1882,6 +1889,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -1919,6 +1927,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -1954,7 +1963,7 @@
                     "type": "string"
                   },
                   "isLike": {
-                    "type": "integer"
+                    "type": "number"
                   }
                 }
               }
@@ -1972,6 +1981,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -2007,7 +2017,7 @@
                     "type": "string"
                   },
                   "isCollect": {
-                    "type": "integer"
+                    "type": "number"
                   }
                 }
               }
@@ -2025,6 +2035,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -2136,13 +2147,13 @@
                                 "type": "string"
                               },
                               "gender": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "avatar_path": {
                                 "type": "string"
                               },
                               "is_complete_profile": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           },
@@ -2154,9 +2165,9 @@
                               "updated_at",
                               "content",
                               "work_id",
-                              "user_id",
                               "parent_id",
-                              "root_comment_id"
+                              "root_comment_id",
+                              "user_id"
                             ],
                             "properties": {
                               "id": {
@@ -2174,25 +2185,25 @@
                               "work_id": {
                                 "type": "string"
                               },
-                              "user_id": {
-                                "type": "string"
-                              },
                               "parent_id": {
                                 "type": "string"
                               },
                               "root_comment_id": {
                                 "type": "string"
+                              },
+                              "user_id": {
+                                "type": "string"
                               }
                             }
                           },
                           "isLiked": {
-                            "type": "integer"
+                            "type": "number"
                           },
                           "likeCount": {
-                            "type": "integer"
+                            "type": "number"
                           },
                           "replyCount": {
-                            "type": "integer"
+                            "type": "number"
                           }
                         }
                       }
@@ -2219,10 +2230,10 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "pageSize": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "type": {
                     "type": "string"
@@ -2295,13 +2306,13 @@
                               "type": "string"
                             },
                             "gender": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "avatar_path": {
                               "type": "string"
                             },
                             "is_complete_profile": {
-                              "type": "integer"
+                              "type": "number"
                             }
                           }
                         },
@@ -2313,9 +2324,9 @@
                             "updated_at",
                             "content",
                             "work_id",
-                            "user_id",
                             "parent_id",
-                            "root_comment_id"
+                            "root_comment_id",
+                            "user_id"
                           ],
                           "properties": {
                             "id": {
@@ -2333,25 +2344,25 @@
                             "work_id": {
                               "type": "string"
                             },
-                            "user_id": {
-                              "type": "string"
-                            },
                             "parent_id": {
                               "type": "string"
                             },
                             "root_comment_id": {
                               "type": "string"
+                            },
+                            "user_id": {
+                              "type": "string"
                             }
                           }
                         },
                         "isLiked": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "likeCount": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "replyCount": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     }
@@ -2441,13 +2452,13 @@
                               "type": "string"
                             },
                             "gender": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "avatar_path": {
                               "type": "string"
                             },
                             "is_complete_profile": {
-                              "type": "integer"
+                              "type": "number"
                             }
                           }
                         },
@@ -2459,9 +2470,9 @@
                             "updated_at",
                             "content",
                             "work_id",
-                            "user_id",
                             "parent_id",
-                            "root_comment_id"
+                            "root_comment_id",
+                            "user_id"
                           ],
                           "properties": {
                             "id": {
@@ -2479,25 +2490,25 @@
                             "work_id": {
                               "type": "string"
                             },
-                            "user_id": {
-                              "type": "string"
-                            },
                             "parent_id": {
                               "type": "string"
                             },
                             "root_comment_id": {
                               "type": "string"
+                            },
+                            "user_id": {
+                              "type": "string"
                             }
                           }
                         },
                         "isLiked": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "likeCount": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "replyCount": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     }
@@ -2549,6 +2560,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -2576,7 +2588,7 @@
                     "type": "string"
                   },
                   "isLike": {
-                    "type": "integer"
+                    "type": "number"
                   }
                 }
               }
@@ -2594,6 +2606,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -2664,7 +2677,7 @@
                             "type": "string"
                           },
                           "type": {
-                            "type": "integer"
+                            "type": "number"
                           },
                           "name": {
                             "type": "string"
@@ -2701,10 +2714,10 @@
                     "type": "string"
                   },
                   "page": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "pageSize": {
-                    "type": "integer"
+                    "type": "number"
                   }
                 }
               }
@@ -2750,7 +2763,7 @@
                           "type": "string"
                         },
                         "type": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     },
@@ -2783,10 +2796,10 @@
                           "type": "string"
                         },
                         "last_read_seq": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "is_pin": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "other_user_id": {
                           "type": "string"
@@ -2826,13 +2839,13 @@
                           "type": "string"
                         },
                         "gender": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "avatar_path": {
                           "type": "string"
                         },
                         "is_complete_profile": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     },
@@ -2860,153 +2873,10 @@
                           "type": "string"
                         },
                         "type": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "payload": {
-                          "type": "object",
-                          "required": [],
-                          "properties": {
-                            "1": {
-                              "type": "object",
-                              "required": [],
-                              "properties": {}
-                            },
-                            "2": {
-                              "type": "object",
-                              "required": [
-                                "report_id"
-                              ],
-                              "properties": {
-                                "report_id": {
-                                  "type": "string"
-                                }
-                              }
-                            },
-                            "3": {
-                              "type": "object",
-                              "required": [
-                                "work_id",
-                                "work_title",
-                                "work_cover_image_path",
-                                "work_user_id",
-                                "work_user_name",
-                                "work_user_avatar_path"
-                              ],
-                              "properties": {
-                                "work_id": {
-                                  "type": "string"
-                                },
-                                "work_title": {
-                                  "type": "string"
-                                },
-                                "work_cover_image_path": {
-                                  "type": "string"
-                                },
-                                "work_user_id": {
-                                  "type": "string"
-                                },
-                                "work_user_name": {
-                                  "type": "string"
-                                },
-                                "work_user_avatar_path": {
-                                  "type": "string"
-                                }
-                              }
-                            },
-                            "4": {
-                              "type": "object",
-                              "required": [
-                                "work_id",
-                                "work_title",
-                                "work_cover_image_path",
-                                "user_id",
-                                "user_name",
-                                "user_avatar_path"
-                              ],
-                              "properties": {
-                                "work_id": {
-                                  "type": "string"
-                                },
-                                "work_title": {
-                                  "type": "string"
-                                },
-                                "work_cover_image_path": {
-                                  "type": "string"
-                                },
-                                "user_id": {
-                                  "type": "string"
-                                },
-                                "user_name": {
-                                  "type": "string"
-                                },
-                                "user_avatar_path": {
-                                  "type": "string"
-                                }
-                              }
-                            },
-                            "5": {
-                              "type": "object",
-                              "required": [
-                                "work_id",
-                                "work_title",
-                                "work_cover_image_path",
-                                "user_id",
-                                "user_name",
-                                "user_avatar_path"
-                              ],
-                              "properties": {
-                                "work_id": {
-                                  "type": "string"
-                                },
-                                "work_title": {
-                                  "type": "string"
-                                },
-                                "work_cover_image_path": {
-                                  "type": "string"
-                                },
-                                "user_id": {
-                                  "type": "string"
-                                },
-                                "user_name": {
-                                  "type": "string"
-                                },
-                                "user_avatar_path": {
-                                  "type": "string"
-                                }
-                              }
-                            },
-                            "6": {
-                              "type": "object",
-                              "required": [
-                                "work_id",
-                                "work_title",
-                                "work_cover_image_path",
-                                "user_id",
-                                "user_name",
-                                "user_avatar_path"
-                              ],
-                              "properties": {
-                                "work_id": {
-                                  "type": "string"
-                                },
-                                "work_title": {
-                                  "type": "string"
-                                },
-                                "work_cover_image_path": {
-                                  "type": "string"
-                                },
-                                "user_id": {
-                                  "type": "string"
-                                },
-                                "user_name": {
-                                  "type": "string"
-                                },
-                                "user_avatar_path": {
-                                  "type": "string"
-                                }
-                              }
-                            }
-                          }
+                          "type": "string"
                         },
                         "session_id": {
                           "type": "string"
@@ -3018,12 +2888,12 @@
                           "type": "string"
                         },
                         "inc_seq": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     },
                     "unreadCount": {
-                      "type": "integer"
+                      "type": "number"
                     }
                   }
                 }
@@ -3097,7 +2967,7 @@
                                 "type": "string"
                               },
                               "type": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           },
@@ -3130,10 +3000,10 @@
                                 "type": "string"
                               },
                               "last_read_seq": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "is_pin": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "other_user_id": {
                                 "type": "string"
@@ -3173,13 +3043,13 @@
                                 "type": "string"
                               },
                               "gender": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "avatar_path": {
                                 "type": "string"
                               },
                               "is_complete_profile": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           },
@@ -3207,153 +3077,10 @@
                                 "type": "string"
                               },
                               "type": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "payload": {
-                                "type": "object",
-                                "required": [],
-                                "properties": {
-                                  "1": {
-                                    "type": "object",
-                                    "required": [],
-                                    "properties": {}
-                                  },
-                                  "2": {
-                                    "type": "object",
-                                    "required": [
-                                      "report_id"
-                                    ],
-                                    "properties": {
-                                      "report_id": {
-                                        "type": "string"
-                                      }
-                                    }
-                                  },
-                                  "3": {
-                                    "type": "object",
-                                    "required": [
-                                      "work_id",
-                                      "work_title",
-                                      "work_cover_image_path",
-                                      "work_user_id",
-                                      "work_user_name",
-                                      "work_user_avatar_path"
-                                    ],
-                                    "properties": {
-                                      "work_id": {
-                                        "type": "string"
-                                      },
-                                      "work_title": {
-                                        "type": "string"
-                                      },
-                                      "work_cover_image_path": {
-                                        "type": "string"
-                                      },
-                                      "work_user_id": {
-                                        "type": "string"
-                                      },
-                                      "work_user_name": {
-                                        "type": "string"
-                                      },
-                                      "work_user_avatar_path": {
-                                        "type": "string"
-                                      }
-                                    }
-                                  },
-                                  "4": {
-                                    "type": "object",
-                                    "required": [
-                                      "work_id",
-                                      "work_title",
-                                      "work_cover_image_path",
-                                      "user_id",
-                                      "user_name",
-                                      "user_avatar_path"
-                                    ],
-                                    "properties": {
-                                      "work_id": {
-                                        "type": "string"
-                                      },
-                                      "work_title": {
-                                        "type": "string"
-                                      },
-                                      "work_cover_image_path": {
-                                        "type": "string"
-                                      },
-                                      "user_id": {
-                                        "type": "string"
-                                      },
-                                      "user_name": {
-                                        "type": "string"
-                                      },
-                                      "user_avatar_path": {
-                                        "type": "string"
-                                      }
-                                    }
-                                  },
-                                  "5": {
-                                    "type": "object",
-                                    "required": [
-                                      "work_id",
-                                      "work_title",
-                                      "work_cover_image_path",
-                                      "user_id",
-                                      "user_name",
-                                      "user_avatar_path"
-                                    ],
-                                    "properties": {
-                                      "work_id": {
-                                        "type": "string"
-                                      },
-                                      "work_title": {
-                                        "type": "string"
-                                      },
-                                      "work_cover_image_path": {
-                                        "type": "string"
-                                      },
-                                      "user_id": {
-                                        "type": "string"
-                                      },
-                                      "user_name": {
-                                        "type": "string"
-                                      },
-                                      "user_avatar_path": {
-                                        "type": "string"
-                                      }
-                                    }
-                                  },
-                                  "6": {
-                                    "type": "object",
-                                    "required": [
-                                      "work_id",
-                                      "work_title",
-                                      "work_cover_image_path",
-                                      "user_id",
-                                      "user_name",
-                                      "user_avatar_path"
-                                    ],
-                                    "properties": {
-                                      "work_id": {
-                                        "type": "string"
-                                      },
-                                      "work_title": {
-                                        "type": "string"
-                                      },
-                                      "work_cover_image_path": {
-                                        "type": "string"
-                                      },
-                                      "user_id": {
-                                        "type": "string"
-                                      },
-                                      "user_name": {
-                                        "type": "string"
-                                      },
-                                      "user_avatar_path": {
-                                        "type": "string"
-                                      }
-                                    }
-                                  }
-                                }
+                                "type": "string"
                               },
                               "session_id": {
                                 "type": "string"
@@ -3365,12 +3092,12 @@
                                 "type": "string"
                               },
                               "inc_seq": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           },
                           "unreadCount": {
-                            "type": "integer"
+                            "type": "number"
                           }
                         }
                       }
@@ -3394,10 +3121,10 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "pageSize": {
-                    "type": "integer"
+                    "type": "number"
                   }
                 }
               }
@@ -3447,7 +3174,7 @@
                               "type": "string"
                             },
                             "type": {
-                              "type": "integer"
+                              "type": "number"
                             }
                           }
                         },
@@ -3480,10 +3207,10 @@
                               "type": "string"
                             },
                             "last_read_seq": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "is_pin": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "other_user_id": {
                               "type": "string"
@@ -3523,13 +3250,13 @@
                               "type": "string"
                             },
                             "gender": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "avatar_path": {
                               "type": "string"
                             },
                             "is_complete_profile": {
-                              "type": "integer"
+                              "type": "number"
                             }
                           }
                         },
@@ -3557,153 +3284,10 @@
                               "type": "string"
                             },
                             "type": {
-                              "type": "integer"
+                              "type": "number"
                             },
                             "payload": {
-                              "type": "object",
-                              "required": [],
-                              "properties": {
-                                "1": {
-                                  "type": "object",
-                                  "required": [],
-                                  "properties": {}
-                                },
-                                "2": {
-                                  "type": "object",
-                                  "required": [
-                                    "report_id"
-                                  ],
-                                  "properties": {
-                                    "report_id": {
-                                      "type": "string"
-                                    }
-                                  }
-                                },
-                                "3": {
-                                  "type": "object",
-                                  "required": [
-                                    "work_id",
-                                    "work_title",
-                                    "work_cover_image_path",
-                                    "work_user_id",
-                                    "work_user_name",
-                                    "work_user_avatar_path"
-                                  ],
-                                  "properties": {
-                                    "work_id": {
-                                      "type": "string"
-                                    },
-                                    "work_title": {
-                                      "type": "string"
-                                    },
-                                    "work_cover_image_path": {
-                                      "type": "string"
-                                    },
-                                    "work_user_id": {
-                                      "type": "string"
-                                    },
-                                    "work_user_name": {
-                                      "type": "string"
-                                    },
-                                    "work_user_avatar_path": {
-                                      "type": "string"
-                                    }
-                                  }
-                                },
-                                "4": {
-                                  "type": "object",
-                                  "required": [
-                                    "work_id",
-                                    "work_title",
-                                    "work_cover_image_path",
-                                    "user_id",
-                                    "user_name",
-                                    "user_avatar_path"
-                                  ],
-                                  "properties": {
-                                    "work_id": {
-                                      "type": "string"
-                                    },
-                                    "work_title": {
-                                      "type": "string"
-                                    },
-                                    "work_cover_image_path": {
-                                      "type": "string"
-                                    },
-                                    "user_id": {
-                                      "type": "string"
-                                    },
-                                    "user_name": {
-                                      "type": "string"
-                                    },
-                                    "user_avatar_path": {
-                                      "type": "string"
-                                    }
-                                  }
-                                },
-                                "5": {
-                                  "type": "object",
-                                  "required": [
-                                    "work_id",
-                                    "work_title",
-                                    "work_cover_image_path",
-                                    "user_id",
-                                    "user_name",
-                                    "user_avatar_path"
-                                  ],
-                                  "properties": {
-                                    "work_id": {
-                                      "type": "string"
-                                    },
-                                    "work_title": {
-                                      "type": "string"
-                                    },
-                                    "work_cover_image_path": {
-                                      "type": "string"
-                                    },
-                                    "user_id": {
-                                      "type": "string"
-                                    },
-                                    "user_name": {
-                                      "type": "string"
-                                    },
-                                    "user_avatar_path": {
-                                      "type": "string"
-                                    }
-                                  }
-                                },
-                                "6": {
-                                  "type": "object",
-                                  "required": [
-                                    "work_id",
-                                    "work_title",
-                                    "work_cover_image_path",
-                                    "user_id",
-                                    "user_name",
-                                    "user_avatar_path"
-                                  ],
-                                  "properties": {
-                                    "work_id": {
-                                      "type": "string"
-                                    },
-                                    "work_title": {
-                                      "type": "string"
-                                    },
-                                    "work_cover_image_path": {
-                                      "type": "string"
-                                    },
-                                    "user_id": {
-                                      "type": "string"
-                                    },
-                                    "user_name": {
-                                      "type": "string"
-                                    },
-                                    "user_avatar_path": {
-                                      "type": "string"
-                                    }
-                                  }
-                                }
-                              }
+                              "type": "string"
                             },
                             "session_id": {
                               "type": "string"
@@ -3715,12 +3299,12 @@
                               "type": "string"
                             },
                             "inc_seq": {
-                              "type": "integer"
+                              "type": "number"
                             }
                           }
                         },
                         "unreadCount": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     }
@@ -3760,6 +3344,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -3783,7 +3368,7 @@
                     "type": "string"
                   },
                   "isPin": {
-                    "type": "integer"
+                    "type": "number"
                   }
                 }
               }
@@ -3831,153 +3416,10 @@
                           "type": "string"
                         },
                         "type": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "payload": {
-                          "type": "object",
-                          "required": [],
-                          "properties": {
-                            "1": {
-                              "type": "object",
-                              "required": [],
-                              "properties": {}
-                            },
-                            "2": {
-                              "type": "object",
-                              "required": [
-                                "report_id"
-                              ],
-                              "properties": {
-                                "report_id": {
-                                  "type": "string"
-                                }
-                              }
-                            },
-                            "3": {
-                              "type": "object",
-                              "required": [
-                                "work_id",
-                                "work_title",
-                                "work_cover_image_path",
-                                "work_user_id",
-                                "work_user_name",
-                                "work_user_avatar_path"
-                              ],
-                              "properties": {
-                                "work_id": {
-                                  "type": "string"
-                                },
-                                "work_title": {
-                                  "type": "string"
-                                },
-                                "work_cover_image_path": {
-                                  "type": "string"
-                                },
-                                "work_user_id": {
-                                  "type": "string"
-                                },
-                                "work_user_name": {
-                                  "type": "string"
-                                },
-                                "work_user_avatar_path": {
-                                  "type": "string"
-                                }
-                              }
-                            },
-                            "4": {
-                              "type": "object",
-                              "required": [
-                                "work_id",
-                                "work_title",
-                                "work_cover_image_path",
-                                "user_id",
-                                "user_name",
-                                "user_avatar_path"
-                              ],
-                              "properties": {
-                                "work_id": {
-                                  "type": "string"
-                                },
-                                "work_title": {
-                                  "type": "string"
-                                },
-                                "work_cover_image_path": {
-                                  "type": "string"
-                                },
-                                "user_id": {
-                                  "type": "string"
-                                },
-                                "user_name": {
-                                  "type": "string"
-                                },
-                                "user_avatar_path": {
-                                  "type": "string"
-                                }
-                              }
-                            },
-                            "5": {
-                              "type": "object",
-                              "required": [
-                                "work_id",
-                                "work_title",
-                                "work_cover_image_path",
-                                "user_id",
-                                "user_name",
-                                "user_avatar_path"
-                              ],
-                              "properties": {
-                                "work_id": {
-                                  "type": "string"
-                                },
-                                "work_title": {
-                                  "type": "string"
-                                },
-                                "work_cover_image_path": {
-                                  "type": "string"
-                                },
-                                "user_id": {
-                                  "type": "string"
-                                },
-                                "user_name": {
-                                  "type": "string"
-                                },
-                                "user_avatar_path": {
-                                  "type": "string"
-                                }
-                              }
-                            },
-                            "6": {
-                              "type": "object",
-                              "required": [
-                                "work_id",
-                                "work_title",
-                                "work_cover_image_path",
-                                "user_id",
-                                "user_name",
-                                "user_avatar_path"
-                              ],
-                              "properties": {
-                                "work_id": {
-                                  "type": "string"
-                                },
-                                "work_title": {
-                                  "type": "string"
-                                },
-                                "work_cover_image_path": {
-                                  "type": "string"
-                                },
-                                "user_id": {
-                                  "type": "string"
-                                },
-                                "user_name": {
-                                  "type": "string"
-                                },
-                                "user_avatar_path": {
-                                  "type": "string"
-                                }
-                              }
-                            }
-                          }
+                          "type": "string"
                         },
                         "session_id": {
                           "type": "string"
@@ -3989,7 +3431,7 @@
                           "type": "string"
                         },
                         "inc_seq": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     },
@@ -4026,13 +3468,13 @@
                           "type": "string"
                         },
                         "gender": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "avatar_path": {
                           "type": "string"
                         },
                         "is_complete_profile": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     }
@@ -4063,7 +3505,7 @@
                     "type": "string"
                   },
                   "type": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "payload": {
                     "type": "object",
@@ -4265,153 +3707,10 @@
                                 "type": "string"
                               },
                               "type": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "payload": {
-                                "type": "object",
-                                "required": [],
-                                "properties": {
-                                  "1": {
-                                    "type": "object",
-                                    "required": [],
-                                    "properties": {}
-                                  },
-                                  "2": {
-                                    "type": "object",
-                                    "required": [
-                                      "report_id"
-                                    ],
-                                    "properties": {
-                                      "report_id": {
-                                        "type": "string"
-                                      }
-                                    }
-                                  },
-                                  "3": {
-                                    "type": "object",
-                                    "required": [
-                                      "work_id",
-                                      "work_title",
-                                      "work_cover_image_path",
-                                      "work_user_id",
-                                      "work_user_name",
-                                      "work_user_avatar_path"
-                                    ],
-                                    "properties": {
-                                      "work_id": {
-                                        "type": "string"
-                                      },
-                                      "work_title": {
-                                        "type": "string"
-                                      },
-                                      "work_cover_image_path": {
-                                        "type": "string"
-                                      },
-                                      "work_user_id": {
-                                        "type": "string"
-                                      },
-                                      "work_user_name": {
-                                        "type": "string"
-                                      },
-                                      "work_user_avatar_path": {
-                                        "type": "string"
-                                      }
-                                    }
-                                  },
-                                  "4": {
-                                    "type": "object",
-                                    "required": [
-                                      "work_id",
-                                      "work_title",
-                                      "work_cover_image_path",
-                                      "user_id",
-                                      "user_name",
-                                      "user_avatar_path"
-                                    ],
-                                    "properties": {
-                                      "work_id": {
-                                        "type": "string"
-                                      },
-                                      "work_title": {
-                                        "type": "string"
-                                      },
-                                      "work_cover_image_path": {
-                                        "type": "string"
-                                      },
-                                      "user_id": {
-                                        "type": "string"
-                                      },
-                                      "user_name": {
-                                        "type": "string"
-                                      },
-                                      "user_avatar_path": {
-                                        "type": "string"
-                                      }
-                                    }
-                                  },
-                                  "5": {
-                                    "type": "object",
-                                    "required": [
-                                      "work_id",
-                                      "work_title",
-                                      "work_cover_image_path",
-                                      "user_id",
-                                      "user_name",
-                                      "user_avatar_path"
-                                    ],
-                                    "properties": {
-                                      "work_id": {
-                                        "type": "string"
-                                      },
-                                      "work_title": {
-                                        "type": "string"
-                                      },
-                                      "work_cover_image_path": {
-                                        "type": "string"
-                                      },
-                                      "user_id": {
-                                        "type": "string"
-                                      },
-                                      "user_name": {
-                                        "type": "string"
-                                      },
-                                      "user_avatar_path": {
-                                        "type": "string"
-                                      }
-                                    }
-                                  },
-                                  "6": {
-                                    "type": "object",
-                                    "required": [
-                                      "work_id",
-                                      "work_title",
-                                      "work_cover_image_path",
-                                      "user_id",
-                                      "user_name",
-                                      "user_avatar_path"
-                                    ],
-                                    "properties": {
-                                      "work_id": {
-                                        "type": "string"
-                                      },
-                                      "work_title": {
-                                        "type": "string"
-                                      },
-                                      "work_cover_image_path": {
-                                        "type": "string"
-                                      },
-                                      "user_id": {
-                                        "type": "string"
-                                      },
-                                      "user_name": {
-                                        "type": "string"
-                                      },
-                                      "user_avatar_path": {
-                                        "type": "string"
-                                      }
-                                    }
-                                  }
-                                }
+                                "type": "string"
                               },
                               "session_id": {
                                 "type": "string"
@@ -4423,7 +3722,7 @@
                                 "type": "string"
                               },
                               "inc_seq": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           },
@@ -4460,13 +3759,13 @@
                                 "type": "string"
                               },
                               "gender": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "avatar_path": {
                                 "type": "string"
                               },
                               "is_complete_profile": {
-                                "type": "integer"
+                                "type": "number"
                               }
                             }
                           }
@@ -4493,10 +3792,10 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "pageSize": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "sessionId": {
                     "type": "string"
@@ -4517,6 +3816,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -4535,6 +3835,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "required": [],
                   "properties": {}
                 }
@@ -4559,7 +3860,7 @@
                     "type": "string"
                   },
                   "reportType": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "reason": {
                     "type": "string"
@@ -4598,7 +3899,7 @@
                             "type": "string"
                           },
                           "id": {
-                            "type": "integer"
+                            "type": "number"
                           }
                         }
                       }
@@ -4654,13 +3955,13 @@
                           "type": "string"
                         },
                         "report_type": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "reason": {
                           "type": "string"
                         },
                         "status": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       }
                     }
@@ -4747,153 +4048,10 @@
                 "type": "string"
               },
               "type": {
-                "type": "integer"
+                "type": "number"
               },
               "payload": {
-                "type": "object",
-                "required": [],
-                "properties": {
-                  "1": {
-                    "type": "object",
-                    "required": [],
-                    "properties": {}
-                  },
-                  "2": {
-                    "type": "object",
-                    "required": [
-                      "report_id"
-                    ],
-                    "properties": {
-                      "report_id": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "3": {
-                    "type": "object",
-                    "required": [
-                      "work_id",
-                      "work_title",
-                      "work_cover_image_path",
-                      "work_user_id",
-                      "work_user_name",
-                      "work_user_avatar_path"
-                    ],
-                    "properties": {
-                      "work_id": {
-                        "type": "string"
-                      },
-                      "work_title": {
-                        "type": "string"
-                      },
-                      "work_cover_image_path": {
-                        "type": "string"
-                      },
-                      "work_user_id": {
-                        "type": "string"
-                      },
-                      "work_user_name": {
-                        "type": "string"
-                      },
-                      "work_user_avatar_path": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "4": {
-                    "type": "object",
-                    "required": [
-                      "work_id",
-                      "work_title",
-                      "work_cover_image_path",
-                      "user_id",
-                      "user_name",
-                      "user_avatar_path"
-                    ],
-                    "properties": {
-                      "work_id": {
-                        "type": "string"
-                      },
-                      "work_title": {
-                        "type": "string"
-                      },
-                      "work_cover_image_path": {
-                        "type": "string"
-                      },
-                      "user_id": {
-                        "type": "string"
-                      },
-                      "user_name": {
-                        "type": "string"
-                      },
-                      "user_avatar_path": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "5": {
-                    "type": "object",
-                    "required": [
-                      "work_id",
-                      "work_title",
-                      "work_cover_image_path",
-                      "user_id",
-                      "user_name",
-                      "user_avatar_path"
-                    ],
-                    "properties": {
-                      "work_id": {
-                        "type": "string"
-                      },
-                      "work_title": {
-                        "type": "string"
-                      },
-                      "work_cover_image_path": {
-                        "type": "string"
-                      },
-                      "user_id": {
-                        "type": "string"
-                      },
-                      "user_name": {
-                        "type": "string"
-                      },
-                      "user_avatar_path": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "6": {
-                    "type": "object",
-                    "required": [
-                      "work_id",
-                      "work_title",
-                      "work_cover_image_path",
-                      "user_id",
-                      "user_name",
-                      "user_avatar_path"
-                    ],
-                    "properties": {
-                      "work_id": {
-                        "type": "string"
-                      },
-                      "work_title": {
-                        "type": "string"
-                      },
-                      "work_cover_image_path": {
-                        "type": "string"
-                      },
-                      "user_id": {
-                        "type": "string"
-                      },
-                      "user_name": {
-                        "type": "string"
-                      },
-                      "user_avatar_path": {
-                        "type": "string"
-                      }
-                    }
-                  }
-                }
+                "type": "string"
               },
               "session_id": {
                 "type": "string"
@@ -4905,7 +4063,7 @@
                 "type": "string"
               },
               "inc_seq": {
-                "type": "integer"
+                "type": "number"
               }
             }
           },
@@ -4942,13 +4100,13 @@
                 "type": "string"
               },
               "gender": {
-                "type": "integer"
+                "type": "number"
               },
               "avatar_path": {
                 "type": "string"
               },
               "is_complete_profile": {
-                "type": "integer"
+                "type": "number"
               }
             }
           }

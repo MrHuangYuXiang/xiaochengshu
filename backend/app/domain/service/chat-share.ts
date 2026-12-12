@@ -10,6 +10,7 @@ import { ClientEventType, pushChatMessageClientEvent } from "../model/dto/event.
 import type { workInteractInputFields } from "../model/dto/work.js";
 import { ServerError } from "../../lib/app-error.js";
 import { BaseShareService } from "./base.js";
+import { json } from "zod";
 
 export class ChatShareService extends BaseShareService {
     // 更新消息最新阅读时间
@@ -40,7 +41,7 @@ export class ChatShareService extends BaseShareService {
             id: msgId,
             session_id: message.session_id,
             user_id: message.user_id,
-            payload: payload,
+            payload: JSON.stringify(payload),
             content: message.content,
             type: message.type,
         })
@@ -125,6 +126,7 @@ export class ChatShareService extends BaseShareService {
             user_id: reqParams.workUserId,
             type: messageType,
             content: "",
+            payload: "",
           }, {
             [messageType]: {
               work_id: reqParams.workId,

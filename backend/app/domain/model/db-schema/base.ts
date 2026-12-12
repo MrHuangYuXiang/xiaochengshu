@@ -16,3 +16,8 @@ export const idType = () => {
 export const filePathType = () => {
     return varchar({ length: 200 }).notNull()
 }
+
+// json字段
+export const jsonType = () => {
+    return varchar({ length: 2000 }).notNull()
+}

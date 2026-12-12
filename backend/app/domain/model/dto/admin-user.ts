@@ -1,4 +1,4 @@
-import { numberType, objectType, stringType } from "./index.js";
+import z from "zod/v4";
 import { AdminUserRole } from "../enum/admin-user.js";
 
 const adminUserRoleRefine = (value: number) => {
@@ -7,28 +7,28 @@ const adminUserRoleRefine = (value: number) => {
 }
 
 // 登录输入
-export const adminLoginInput = objectType({
-    employee_id: stringType,
-    password: stringType,
+export const adminLoginInput = z.object({
+    employee_id: z.string(),
+    password: z.string(),   
 })
 
 // 登录输出
-export const adminLoginOutput = objectType({
-    token: stringType,
+export const adminLoginOutput = z.object({
+    token: z.string(),
 })
 
 // 添加新用户输入
-export const adminAddUserInput = objectType({
-    employee_id: stringType,
-    role: numberType.refine(adminUserRoleRefine, { message: "不存在的角色" }),
-    name: stringType,
-    password: stringType,
+export const adminAddUserInput = z.object({
+    employee_id: z.string(),
+    role: z.number().refine(adminUserRoleRefine, { message: "不存在的角色" }),
+    name: z.string(),
+    password: z.string(),
 })
 
 // 修改员工信息输入
-export const adminUpdateUserInput = objectType({
-    user_id: stringType,
-    name: stringType,
-    role: numberType.refine(adminUserRoleRefine, { message: "不存在的角色" }),
-    password: stringType,
+export const adminUpdateUserInput = z.object({
+    user_id: z.string(),
+    name: z.string(),
+    role: z.number().refine(adminUserRoleRefine, { message: "不存在的角色" }),
+    password: z.string(),
 })

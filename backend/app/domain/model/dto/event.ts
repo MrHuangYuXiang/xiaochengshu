@@ -1,18 +1,9 @@
-
 /**
  * 该文件用来定义客户端事件推送模型
  * 所有相关模型需要添加meta: { openapiName: "事件名称" }元数据支持openapi文档生成
  */
-import { chatMessageSchema, chatSessionMemberSchema, chatSessionSchema, userSchema } from "./common.js";
-import {
-    booleanType,
-    stringType,
-    numberType,
-    dateType,
-    arrayType,
-    objectType,
-} from "./index.js";
-import { chatMessageAggregate, sessionAggregate } from "./chat.js";
+import { chatMessageAggregate } from "./chat.js";
+import z from "zod/v4";
 
 // 事件枚举定义
 export const ClientEventType = {
@@ -24,19 +15,19 @@ export const ClientEventType = {
     pushChatMessage: "pushChatMessage",
 }
 
-export const heartbeatClientEvent = objectType({
-    jwt: stringType,
+export const heartbeatClientEvent = z.object({
+    jwt: z.string(),
 }).meta({
     openapiName: "heartbeatClientEvent",
 })
 
-export const errorClientEvent = objectType({
-    msg: stringType,
+export const errorClientEvent = z.object({
+    msg: z.string(),
 }).meta({
     openapiName: "errorClientEvent",
 })
 
-export const pushChatMessageClientEvent = objectType(chatMessageAggregate).meta({
+export const pushChatMessageClientEvent = z.object(chatMessageAggregate).meta({
     openapiName: "pushChatMessageEvent",
 })
 

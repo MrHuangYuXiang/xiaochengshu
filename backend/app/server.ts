@@ -81,6 +81,8 @@ import { ChatShareService } from "./domain/service/chat-share.js"
 import type { FileStoragePort } from "./port/file-storage-port.js"
 import { ShareService } from "./domain/service/share.js"
 
+import { chatMessageSchema } from "./domain/model/dto/share.js"
+
 export interface ServerPort {
     Run(): void
 }

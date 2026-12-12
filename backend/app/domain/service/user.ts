@@ -85,6 +85,7 @@ export class UserService extends BaseService {
                 user_id: userId,
                 session_id: ids.sessionId,
                 content: "小橙书欢迎你的加入!",
+                payload: "",
             }, { [ClientChatMessageTypeEnum.TEXT]: {} })
         }
         else {

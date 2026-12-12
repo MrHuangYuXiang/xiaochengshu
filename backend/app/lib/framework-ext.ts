@@ -1,4 +1,3 @@
-import z from 'zod';
 import type { Request } from "express"
 import { sscanf } from "scanf"
 import { AppError } from "./app-error.js"
@@ -330,6 +329,9 @@ export async function getFormJsonData<T extends z.ZodObject>(parser: FormParser,
 
 //////////////////////////////////////////////////////////////////////////////
 
+import z from 'zod/v4';
+import type { ZodInt } from 'zod/v4';
+
 /** openapi文档生成类 */
 class DocGen {
     private doc: {
@@ -345,6 +347,8 @@ class DocGen {
         }
     }
 
+    private currentPath: string
+
     constructor() {
         this.doc = {
             openapi: "3.0.0",
@@ -358,6 +362,7 @@ class DocGen {
                 schemas: {},
             },
         }
+        this.currentPath = ""
     }
 
     // 创建openapi对象
@@ -376,7 +381,7 @@ class DocGen {
         // 对象类型处理逻辑
         if (originObj instanceof z.ZodObject) {
             current[key] = {
-                type: originObj.meta()?.openapiType,
+                type: "object",
                 required: [],
                 properties: {},
             }
@@ -387,20 +392,26 @@ class DocGen {
                     current[key].required.push(propKey)
                 }
             }
-        }
-        // 数组类型处理逻辑
-        else if (originObj instanceof z.ZodArray) {
+        } else if (originObj instanceof z.ZodArray) {
             current[key] = {
-                type: originObj.meta()?.openapiType,
+                type: "array",
             }
             // 对于Array类型需要通过unwrap拿到内部类型
             this.createOpenApiObjectMain("items", originObj.unwrap(), current[key])
-        }
-        // 基础类型处理逻辑
-        else {
+        } else if (originObj instanceof z.ZodString || originObj instanceof z.ZodDate) {
             current[key] = {
-                type: originObj.meta()?.openapiType,
+                type: "string",
             }
+        } else if (originObj instanceof z.ZodNumber) {
+            current[key] = {
+                type: "number",
+            }
+        } else if (originObj instanceof z.ZodBoolean) {
+            current[key] = {
+                type: "boolean",
+            }
+        } else {
+            throw new Error(`未知类型: ${typeof originObj} url路径: ${this.currentPath}`)
         }
 
         return { isRequired }
@@ -436,6 +447,8 @@ class DocGen {
     }
 
     registerPath(path: string, inputSchema: z.ZodObject | undefined, outputSchema: z.ZodObject | undefined) {
+        this.currentPath = path
+
         // FIX: 重复路径的不同方法时防止覆盖
         this.doc.paths[path] ||= {}
         this.doc.paths[path]["post"] = {

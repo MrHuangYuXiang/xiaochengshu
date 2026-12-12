@@ -418,6 +418,7 @@ export class WorkService extends BaseService {
       user_id: current.payload.userId,
       type: ClientChatMessageTypeEnum.WORK_SHARE,
       content: "",
+      payload: "",
     }, {
       [ClientChatMessageTypeEnum.WORK_SHARE]: {
         work_id: body.workId,

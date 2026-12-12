@@ -120,6 +120,7 @@ export class ChatService extends BaseService {
             user_id: current.payload.userId,
             session_id: body.sessionId,
             content: body.content,
+            payload: "",
         }, body.payload)
 
         // 更新最后阅读时间

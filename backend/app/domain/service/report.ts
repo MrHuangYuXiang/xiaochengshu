@@ -42,6 +42,7 @@ export class ReportService extends BaseService {
                 user_id: sessionId[0].chat_session_member.other_user_id,
                 session_id: sessionId[0].chat_session.id,
                 content: "你的举报已受理,预计将在3个工作日内处理完毕,谢谢你对维护社区环境做出的贡献!",
+                payload: "",
             }, {
                 [ClientChatMessageTypeEnum.REPORT_NOTICE]: {
                     report_id: reportId,
