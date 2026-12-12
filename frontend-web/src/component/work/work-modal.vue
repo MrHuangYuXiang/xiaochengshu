@@ -47,11 +47,11 @@
               :follow-callback="followCallback"
             />
 
-            <ScrollContainer
-              ref="scrollContainerRef"
-              :loadMoreCallback="getTopComments"
-              trigger-type="bottom"
+            <XcsScroller
               class="work"
+              :loadMoreCallback="getMoreTopComments"
+              :clearCallback="clearTopComments"
+              trigger-type="bottom"
             >
               <div class="work-body">
                 <div class="title">{{ work?.work.title }}</div>
@@ -119,7 +119,7 @@
                   </CommentCard>
                 </div>
               </div>
-            </ScrollContainer>
+            </XcsScroller>
 
             <div class="publish-form">
               <WorkShareFloating
@@ -169,24 +169,28 @@
               </div>
             </div>
         </div>
-        <ScrollContainer 
+
+        <XcsScroller
           class="work-collection"
-          :loadMoreCallback="getCollectionWorks"
-          v-else
+          :loadMoreCallback="getMoreCollectionWorks"
+          :clearCallback="clearCollectionWorks"
+          v-else-if="segmentActiveKey === 'collection' && globalWorkModal.collection.value"
         >
           <div class="collection-works">
-            <WorkHorizontalCard 
-              v-for="work in collectionWorks" 
-              :key="work.work.id" 
-              :readingWorkId="readingCollectionWorkId"
-              :workId="work.work.id"
-              :work-title="work.work.title"
-              :work-cover-image="work.coverImage.path"
-              :work-created-at="work.work.created_at"
-              @click="clickCollectionWork(work.work.id)"
+            <div class="collection-name">{{ globalWorkModal.collection.value?.name }}</div>
+            <div class="collection-created-at">创建于{{ formatTime(globalWorkModal.collection.value?.created_at) }}</div>
+            <WorkHorizontalCard
+              v-for="collectionWork in collectionWorks" 
+              :key="collectionWork.work.id"
+              :readingWorkId="work.work.id"
+              :workId="collectionWork.work.id"
+              :work-title="collectionWork.work.title"
+              :work-cover-image="collectionWork.coverImage.path"
+              :work-created-at="collectionWork.work.created_at"
+              @click="clickCollectionWork(collectionWork.work.id)"
             />
           </div>
-        </ScrollContainer>
+        </XcsScroller>
       </div>
     </div>
 
@@ -203,14 +207,14 @@
   import FormButton from '../form/form-button.vue';
   import CommentCard from './comment-card.vue';
   import FormInput from '../form/form-input.vue';
-  import ScrollContainer from '../common/scroll-container.vue';
   import ImageSlider from '../file/image-slider.vue';
   import VideoPlayer from '../file/video-player.vue';
   import WorkShareFloating from './work-share-floating.vue';
   import XcsSegment from '../xcs/segment/xcs-segment.vue';
+  import XcsScroller from '../xcs/scroller/xcs-scroller.vue';
   import WorkHorizontalCard from './work-horizontal-card.vue';
   import { formatTime } from '@/helper/format';
-  import { onMounted, ref, useTemplateRef } from 'vue';
+  import { computed, onMounted, ref, useTemplateRef } from 'vue';
   import type { paths } from '@/api/gen';
   import type { workCommentSchema, WorkSchema, WorksSchema } from '@/api/type.ext'
   import { Forest } from '@/lib/structure.ts';
@@ -228,8 +232,6 @@
       return item.work.id
     }, 10)
   )
-  // 当前浏览中的合集作品id
-  const readingCollectionWorkId = ref('')
   const comments = ref(
     new EnhancedList<workCommentSchema>((item: workCommentSchema) => {
       return item.comment.id
@@ -257,24 +259,33 @@
   const isShowShareFloating = ref(false)
 
   // 右侧栏分段器相关变量
-  const segmentItems = ref([
-    { label: '详情', key: 'detail', children: [], active: true },
-    { label: '合集', key: 'collection', children: [], active: false },
-  ])  
-  const segmentActiveKey = ref('detail')
+  let segmentItems = ref([
+      { label: '详情', key: 'detail', children: [], active: true },
+    ])
+  if (globalWorkModal.collection.value) {
+    segmentItems.value.push({ label: '合集', key: 'collection', children: [], active: true })
+    segmentItems.value[0]!.active = false
+  }
+  const segmentActiveKey = ref(globalWorkModal.collection.value ? 'collection' : 'detail')
 
-  // 获取更多合集作品
-  const getCollectionWorks = async () => {
+  // 获取合集作品
+  const getMoreCollectionWorks = async () => {
     return await collectionWorks.value.pagePush(async (currentPage: number, pageSize: number) => {
-      return (await axiosProxy.post<
+      if (!globalWorkModal.collection.value) return []
+      else return (await axiosProxy.post<
         paths["/get/collection/works"]["post"]["requestBody"]["content"]["application/json"],
         paths["/get/collection/works"]["post"]["responses"]["200"]["content"]["application/json"]
         >(`/get/collection/works`, {
           pageSize: pageSize,
           page: currentPage,
-          collectionId: 'caabffa8-4c50-4915-aa87-4a2f0ec31911',
+          collectionId: globalWorkModal.collection.value.id,
         })).works
     })
+  }
+
+  // 清理合集作品
+  const clearCollectionWorks = async () => {
+    collectionWorks.value.clear()
   }
 
   // 初始化评论回复映射表
@@ -286,16 +297,17 @@
     ))
   }
 
-  // 封装获取顶层评论逻辑
-  const getTopComments = async () => {
-    await comments.value.pagePush(async (currentPage: number, pageSize: number) => {
+  // 获取更多顶层评论
+  const getMoreTopComments = async () => {
+    return await comments.value.pagePush(async (currentPage: number, pageSize: number) => {
+      if (!work.value) return []
       const res = await axiosProxy.post<
-      paths["/get/work/comments"]["post"]["requestBody"]["content"]["application/json"],
-      paths["/get/work/comments"]["post"]["responses"]["200"]["content"]["application/json"]
+        paths["/get/work/comments"]["post"]["requestBody"]["content"]["application/json"],
+        paths["/get/work/comments"]["post"]["responses"]["200"]["content"]["application/json"]
       >(`/get/work/comments`, {
         page: currentPage,
         pageSize: pageSize,
-        workId: globalWorkModal.workId.value,
+        workId: work.value.work.id,
         type: "top",
         rootCommentId: '',
       })
@@ -307,8 +319,11 @@
 
       return res.comments
     })
+  }
 
-    return comments.value.isEnd
+  const clearTopComments = async () => {
+    comments.value.clear()
+    repliesMap.value.clear ()
   }
 
   // 点击评论下方回复按钮或评论作品时触发,设置相关变量
@@ -473,21 +488,39 @@
   }
 
   // 点击合集作品
-  const clickCollectionWork = (workId: string) => {
-    readingCollectionWorkId.value = workId
+  const clickCollectionWork = async (workId: string) => {
+    globalWorkModal.workId.value = workId
+    await initData()
   }
 
-  // 挂载后加载作品
-  onMounted(async () => {
-    if (!globalWorkModal.isShow.value) return
+  // 初始化数据
+  const initData = async () => {
+    if (!globalWorkModal.workId.value) throw new Error("未知workId")
 
-    // 获取作品详情
+    // 获取作品信息
     work.value = (await axiosProxy.post<
       paths["/get/work"]["post"]["requestBody"]["content"]["application/json"],
       paths["/get/work"]["post"]["responses"]["200"]["content"]["application/json"]
     >(`/get/work`, {
       workId: globalWorkModal.workId.value
     })).work
+  }
+
+  // 挂载后加载作品
+  onMounted(async () => {
+    if (globalWorkModal.collection.value) {
+      const works = await axiosProxy.post<
+        paths["/get/collection/works"]["post"]["requestBody"]["content"]["application/json"],
+        paths["/get/collection/works"]["post"]["responses"]["200"]["content"]["application/json"]
+      >(`/get/collection/works`, {
+        page: 1,
+        pageSize: 1,
+        collectionId: globalWorkModal.collection.value.id
+      })
+      globalWorkModal.workId.value = works.works[0]?.work.id
+    }
+
+    await initData()
   })
 </script>
 
@@ -658,6 +691,15 @@
         .collection-works {
           display: flex;
           flex-direction: column;
+          gap: 0.5rem;
+          .collection-name {
+            font-weight: 500;
+          }
+          .collection-created-at {
+            font-size: 0.8rem;
+            color: var(--root-gray);
+            margin-bottom: 1rem;
+          }
         }
       }
     }

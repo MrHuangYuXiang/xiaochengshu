@@ -219,6 +219,10 @@ export class EnhancedList<T> extends EnhancedBase<T> {
     return this.list.get(id)
   }
 
+  getIndex(index: number) {
+    return this.list.getIndex(index)
+  }
+
   update(id: string, el: T) {
     const node = this.list.map.get(id)
     if (node) {

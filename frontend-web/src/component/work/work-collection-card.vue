@@ -1,13 +1,13 @@
 <template>
-    <div class="collection-card">
+    <div class="collection-card" @click="clickCollection">
         <ImageSlider
             class="collection-image"
             type="noUpload"
             :src="'/images/image-not-found.png'"
         />
         <div class="collection-info">
-            <div class="collection-name">{{ collectionName }}</div>
-            <div class="collection-created-at">创建于{{ formatTime(collectionCreatedAt) }}</div>
+            <div class="collection-name">{{ props.collection.name }}</div>
+            <div class="collection-created-at">创建于{{ formatTime(props.collection.created_at) }}</div>
         </div>
     </div>
 </template>
@@ -15,12 +15,16 @@
 <script lang="ts" setup>
     import ImageSlider from '@/component/file/image-slider.vue'
     import { formatTime } from '@/helper/format'
+    import { globalWorkModal } from '../global';
+    import type { WorkCollectionsSchema } from '@/api/type.ext';
 
     const props = defineProps<{
-        collectionId: string
-        collectionName: string
-        collectionCreatedAt: string
+        collection: WorkCollectionsSchema
     }>()
+
+    const clickCollection = () => {
+        globalWorkModal.show(undefined, props.collection)
+    }
 </script>
 
 <style lang="scss" scoped>

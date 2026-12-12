@@ -1,4 +1,5 @@
 import { type Ref, ref } from "vue"
+import { type WorkCollectionsSchema } from "@/api/type.ext"
 
 /**
  * 该文件定义全局组件类,导出唯一实例,全局组件类用于
@@ -50,15 +51,21 @@ class GlobalErrorDialog extends GlobalBase {
 }
 
 class GlobalWorkModal extends GlobalBase {
-  public workId: Ref<string>
+  public workId: Ref<string | undefined>
+  // 作品所属合集,undefined时弹窗不显示合集相关信息
+  public collection: Ref<WorkCollectionsSchema | undefined>
 
   constructor() {
     super()
+    this.collection = ref(undefined)
     this.workId = ref("")
   }
 
-  show(workId: string) {
+  show(workId?: string, collection?: WorkCollectionsSchema) {
+    if (!workId && !collection) throw new Error("workId或collection至少提供一个")
+
     this.workId.value = workId
+    this.collection.value = collection
     this.isShow.value = true
   }
 }

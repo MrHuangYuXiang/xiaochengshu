@@ -62,10 +62,8 @@
         <WorkCollectionCard
           v-for="collection in workCollections"
           :key="collection.id"
-          :collectionId="collection.id"
-          :collectionName="collection.name"
-          :collectionCreatedAt="collection.created_at"
-        />
+          :collection="collection"
+          />
       </div>
     </ScrollContainer>
   </div>
@@ -90,7 +88,6 @@
   import type { WorksSchema, WorkCollectionsSchema } from '@/api/type.ext';
 
   const workMasonryLayoutRef = useTemplateRef('workMasonryLayoutRef')
-  const workCollectionsRef = useTemplateRef('workCollectionsRef')
   const route = useRoute();
   // 分段器字段
   const segmentItems = ref([
