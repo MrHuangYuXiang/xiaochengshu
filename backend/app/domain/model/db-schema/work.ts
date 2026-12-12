@@ -24,7 +24,6 @@ export const WorkCollectionTable = mysqlTable('work_collection', {
     ...baseTable,
     type: tinyint().notNull(),
     name: varchar({ length: 20 }).notNull(),
-    intro: varchar({ length: 200 }).notNull(),
     user_id: idType(),
 });
 

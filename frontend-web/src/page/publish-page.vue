@@ -226,8 +226,8 @@
     })).collections
 
     return collections.map((item) => ({
-      label: item.name,
-      value: item.id
+      label: item.collection.name,
+      value: item.collection.id
     }))
   }
 </script>

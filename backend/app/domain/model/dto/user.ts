@@ -24,7 +24,7 @@ export const getUserDetailOutput = z.object({
 export const updateUserInput = z.object({
     name: z.string().min(1, "昵称至少为1个字符").max(20, "昵称最多为20个字符"),
     desc: z.string().max(200, "个人介绍最多为200个字符"),
-    birthday: z.date(),
+    birthday: z.coerce.date(),
     gender: z.number().refine((val) => UserGender.MALE === val || val === UserGender.FEMALE, { message: "未知的性别类型" }),
     // 是否上传头像
     isUploadAvatar: z.boolean(),

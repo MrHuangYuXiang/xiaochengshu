@@ -197,7 +197,6 @@ export class WorkService extends BaseService {
 
   /** 获取指定合集作品 */
   async getWorksByCollection(req: Request, res: Response) {
-    const current = getCurrent()
     const body = getRequestBody<typeof getWorksByCollectionInput>(res)
     const { offset, limit } = getPage(body)
 
@@ -445,22 +444,37 @@ export class WorkService extends BaseService {
     await current.tx.insert(WorkCollectionTable).values({
       type: WorkCollectionTypeEnum.CUSTOM,
       name: body.name,
-      intro: body.intro,
       user_id: current.payload.userId,
     })
   }
 
-  /** 获取用户合集作品 */
+  /** 获取用户的作品合集 */
   async getUserWorkCollections(req: Request, res: Response) {
     const current = getCurrent()
     const body = getRequestBody<typeof getUserWorkCollectionsInput>(res)
     const { offset, limit } = getPage(body)
 
+    // TODO: 当前合集id不是按时间自增排序
+    const relatedWorkIds = await current.tx.
+      select({
+        workId: sql<string>`MIN(${WorkCollectionRelationTable.work_id})`.as("workId"),
+        collectionId: WorkCollectionRelationTable.collection_id,
+        workCount: sql<number>`COUNT(${WorkCollectionRelationTable.work_id})`.as("workCount"),
+      }).
+      from(WorkCollectionRelationTable).
+      groupBy(WorkCollectionRelationTable.collection_id).
+      as("relatedWorkIds")
+
+    // 查询用户的作品合集
     const collections = await current.tx.
       select({
-        ...getTableColumns(WorkCollectionTable),
+        collection: WorkCollectionTable,
+        work: WorkTable,
+        workCount: sql<number>`COALESCE(${relatedWorkIds.workCount}, 0)`,
       }).
       from(WorkCollectionTable).
+      leftJoin(relatedWorkIds, eq(WorkCollectionTable.id, relatedWorkIds.collectionId)).
+      leftJoin(WorkTable, eq(relatedWorkIds.workId, WorkTable.id)).
       where(eq(WorkCollectionTable.user_id, body.userId)).
       offset(offset).
       limit(limit)

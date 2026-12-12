@@ -6,8 +6,8 @@
             :src="'/images/image-not-found.png'"
         />
         <div class="collection-info">
-            <div class="collection-name">{{ props.collection.name }}</div>
-            <div class="collection-created-at">创建于{{ formatTime(props.collection.created_at) }}</div>
+            <div class="collection-name">{{ props.collection.collection.name }}</div>
+            <div class="collection-created-at">创建于{{ formatTime(props.collection.collection.created_at) }}</div>
         </div>
     </div>
 </template>
@@ -23,7 +23,7 @@
     }>()
 
     const clickCollection = () => {
-        globalWorkModal.show(undefined, props.collection)
+        globalWorkModal.show(props.collection.work?.id || "", props.collection)
     }
 </script>
 

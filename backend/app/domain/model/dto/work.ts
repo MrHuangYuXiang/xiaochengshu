@@ -114,7 +114,6 @@ export const deleteWorkInput = z.object({
 // 创建作品合集输入
 export const createWorkCollectionInput = z.object({
     name: z.string().min(1, "合集名称至少为1个字符").max(20, "合集名称最多为20个字符"),
-    intro: z.string().min(1, "合集介绍至少为1个字符").max(200, "合集介绍最多为200个字符"),
 })
 
 // 获取用户的作品合集输入
@@ -125,7 +124,11 @@ export const getUserWorkCollectionsInput = z.object({
 
 // 获取用户的作品合集输出
 export const getUserWorkCollectionsOutput = z.object({
-    collections: z.array(workCollectionSchema),
+    collections: z.array(z.object({
+        collection: workCollectionSchema,
+        work: workSimpleSchema.nullable(),
+        workCount: z.number(),
+    })),
 })
 
 // 获取作品评论输入

@@ -28,7 +28,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -118,7 +118,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -270,7 +270,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -373,7 +373,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -415,7 +415,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -477,18 +477,18 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     title: string;
-                                    user_id: string;
-                                    permission: number;
-                                    type: number;
                                     content: string;
+                                    user_id: string;
+                                    type: number;
+                                    permission: number;
                                 };
                                 attachments: {
                                     id: string;
                                     created_at: string;
                                     updated_at: string;
+                                    type: number;
                                     work_id: string;
                                     path: string;
-                                    type: number;
                                 }[];
                                 likeCount: number;
                                 collectCount: number;
@@ -557,18 +557,18 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     title: string;
-                                    user_id: string;
-                                    permission: number;
-                                    type: number;
                                     content: string;
+                                    user_id: string;
+                                    type: number;
+                                    permission: number;
                                 };
                                 coverImage: {
                                     id: string;
                                     created_at: string;
                                     updated_at: string;
+                                    type: number;
                                     work_id: string;
                                     path: string;
-                                    type: number;
                                 };
                             }[];
                         };
@@ -633,18 +633,18 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     title: string;
-                                    user_id: string;
-                                    permission: number;
-                                    type: number;
                                     content: string;
+                                    user_id: string;
+                                    type: number;
+                                    permission: number;
                                 };
                                 coverImage: {
                                     id: string;
                                     created_at: string;
                                     updated_at: string;
+                                    type: number;
                                     work_id: string;
                                     path: string;
-                                    type: number;
                                 };
                             }[];
                         };
@@ -709,18 +709,18 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     title: string;
-                                    user_id: string;
-                                    permission: number;
-                                    type: number;
                                     content: string;
+                                    user_id: string;
+                                    type: number;
+                                    permission: number;
                                 };
                                 coverImage: {
                                     id: string;
                                     created_at: string;
                                     updated_at: string;
+                                    type: number;
                                     work_id: string;
                                     path: string;
-                                    type: number;
                                 };
                             }[];
                         };
@@ -785,18 +785,18 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     title: string;
-                                    user_id: string;
-                                    permission: number;
-                                    type: number;
                                     content: string;
+                                    user_id: string;
+                                    type: number;
+                                    permission: number;
                                 };
                                 coverImage: {
                                     id: string;
                                     created_at: string;
                                     updated_at: string;
+                                    type: number;
                                     work_id: string;
                                     path: string;
-                                    type: number;
                                 };
                             }[];
                         };
@@ -860,18 +860,18 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     title: string;
-                                    user_id: string;
-                                    permission: number;
-                                    type: number;
                                     content: string;
+                                    user_id: string;
+                                    type: number;
+                                    permission: number;
                                 };
                                 coverImage: {
                                     id: string;
                                     created_at: string;
                                     updated_at: string;
+                                    type: number;
                                     work_id: string;
                                     path: string;
-                                    type: number;
                                 };
                             }[];
                         };
@@ -936,18 +936,18 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     title: string;
-                                    user_id: string;
-                                    permission: number;
-                                    type: number;
                                     content: string;
+                                    user_id: string;
+                                    type: number;
+                                    permission: number;
                                 };
                                 coverImage: {
                                     id: string;
                                     created_at: string;
                                     updated_at: string;
+                                    type: number;
                                     work_id: string;
                                     path: string;
-                                    type: number;
                                 };
                             }[];
                         };
@@ -995,7 +995,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -1041,7 +1041,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -1083,7 +1083,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -1129,7 +1129,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -1175,7 +1175,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -1223,7 +1223,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -1288,9 +1288,9 @@ export interface paths {
                                     updated_at: string;
                                     content: string;
                                     work_id: string;
-                                    user_id: string;
                                     parent_id: string;
                                     root_comment_id: string;
+                                    user_id: string;
                                 };
                                 isLiked: number;
                                 likeCount: number;
@@ -1358,9 +1358,9 @@ export interface paths {
                                     updated_at: string;
                                     content: string;
                                     work_id: string;
-                                    user_id: string;
                                     parent_id: string;
                                     root_comment_id: string;
+                                    user_id: string;
                                 };
                                 isLiked: number;
                                 likeCount: number;
@@ -1430,9 +1430,9 @@ export interface paths {
                                     updated_at: string;
                                     content: string;
                                     work_id: string;
-                                    user_id: string;
                                     parent_id: string;
                                     root_comment_id: string;
+                                    user_id: string;
                                 };
                                 isLiked: number;
                                 likeCount: number;
@@ -1482,7 +1482,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -1514,7 +1514,6 @@ export interface paths {
                 content: {
                     "application/json": {
                         name: string;
-                        intro: string;
                     };
                 };
             };
@@ -1525,7 +1524,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -1571,13 +1570,24 @@ export interface paths {
                     content: {
                         "application/json": {
                             collections: {
-                                id: string;
-                                created_at: string;
-                                updated_at: string;
-                                type: number;
-                                name: string;
-                                intro: string;
-                                user_id: string;
+                                collection: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    type: number;
+                                    name: string;
+                                    user_id: string;
+                                };
+                                work: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    title: string;
+                                    user_id: string;
+                                    type: number;
+                                    permission: number;
+                                } | null;
+                                workCount: number;
                             }[];
                         };
                     };
@@ -1654,49 +1664,12 @@ export interface paths {
                                 created_at: string;
                                 updated_at: string;
                                 type: number;
-                                payload: {
-                                    1?: Record<string, never>;
-                                    2?: {
-                                        report_id: string;
-                                    };
-                                    3?: {
-                                        work_id: string;
-                                        work_title: string;
-                                        work_cover_image_path: string;
-                                        work_user_id: string;
-                                        work_user_name: string;
-                                        work_user_avatar_path: string;
-                                    };
-                                    4?: {
-                                        work_id: string;
-                                        work_title: string;
-                                        work_cover_image_path: string;
-                                        user_id: string;
-                                        user_name: string;
-                                        user_avatar_path: string;
-                                    };
-                                    5?: {
-                                        work_id: string;
-                                        work_title: string;
-                                        work_cover_image_path: string;
-                                        user_id: string;
-                                        user_name: string;
-                                        user_avatar_path: string;
-                                    };
-                                    6?: {
-                                        work_id: string;
-                                        work_title: string;
-                                        work_cover_image_path: string;
-                                        user_id: string;
-                                        user_name: string;
-                                        user_avatar_path: string;
-                                    };
-                                };
+                                payload: string;
                                 session_id: string;
                                 user_id: string;
                                 content: string;
                                 inc_seq: number;
-                            };
+                            } | null;
                             unreadCount: number;
                         };
                     };
@@ -1775,49 +1748,12 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     type: number;
-                                    payload: {
-                                        1?: Record<string, never>;
-                                        2?: {
-                                            report_id: string;
-                                        };
-                                        3?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            work_user_id: string;
-                                            work_user_name: string;
-                                            work_user_avatar_path: string;
-                                        };
-                                        4?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            user_id: string;
-                                            user_name: string;
-                                            user_avatar_path: string;
-                                        };
-                                        5?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            user_id: string;
-                                            user_name: string;
-                                            user_avatar_path: string;
-                                        };
-                                        6?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            user_id: string;
-                                            user_name: string;
-                                            user_avatar_path: string;
-                                        };
-                                    };
+                                    payload: string;
                                     session_id: string;
                                     user_id: string;
                                     content: string;
                                     inc_seq: number;
-                                };
+                                } | null;
                                 unreadCount: number;
                             }[];
                         };
@@ -1896,49 +1832,12 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     type: number;
-                                    payload: {
-                                        1?: Record<string, never>;
-                                        2?: {
-                                            report_id: string;
-                                        };
-                                        3?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            work_user_id: string;
-                                            work_user_name: string;
-                                            work_user_avatar_path: string;
-                                        };
-                                        4?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            user_id: string;
-                                            user_name: string;
-                                            user_avatar_path: string;
-                                        };
-                                        5?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            user_id: string;
-                                            user_name: string;
-                                            user_avatar_path: string;
-                                        };
-                                        6?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            user_id: string;
-                                            user_name: string;
-                                            user_avatar_path: string;
-                                        };
-                                    };
+                                    payload: string;
                                     session_id: string;
                                     user_id: string;
                                     content: string;
                                     inc_seq: number;
-                                };
+                                } | null;
                                 unreadCount: number;
                             };
                         };
@@ -1984,7 +1883,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -2072,44 +1971,7 @@ export interface paths {
                                 created_at: string;
                                 updated_at: string;
                                 type: number;
-                                payload: {
-                                    1?: Record<string, never>;
-                                    2?: {
-                                        report_id: string;
-                                    };
-                                    3?: {
-                                        work_id: string;
-                                        work_title: string;
-                                        work_cover_image_path: string;
-                                        work_user_id: string;
-                                        work_user_name: string;
-                                        work_user_avatar_path: string;
-                                    };
-                                    4?: {
-                                        work_id: string;
-                                        work_title: string;
-                                        work_cover_image_path: string;
-                                        user_id: string;
-                                        user_name: string;
-                                        user_avatar_path: string;
-                                    };
-                                    5?: {
-                                        work_id: string;
-                                        work_title: string;
-                                        work_cover_image_path: string;
-                                        user_id: string;
-                                        user_name: string;
-                                        user_avatar_path: string;
-                                    };
-                                    6?: {
-                                        work_id: string;
-                                        work_title: string;
-                                        work_cover_image_path: string;
-                                        user_id: string;
-                                        user_name: string;
-                                        user_avatar_path: string;
-                                    };
-                                };
+                                payload: string;
                                 session_id: string;
                                 user_id: string;
                                 content: string;
@@ -2177,44 +2039,7 @@ export interface paths {
                                     created_at: string;
                                     updated_at: string;
                                     type: number;
-                                    payload: {
-                                        1?: Record<string, never>;
-                                        2?: {
-                                            report_id: string;
-                                        };
-                                        3?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            work_user_id: string;
-                                            work_user_name: string;
-                                            work_user_avatar_path: string;
-                                        };
-                                        4?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            user_id: string;
-                                            user_name: string;
-                                            user_avatar_path: string;
-                                        };
-                                        5?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            user_id: string;
-                                            user_name: string;
-                                            user_avatar_path: string;
-                                        };
-                                        6?: {
-                                            work_id: string;
-                                            work_title: string;
-                                            work_cover_image_path: string;
-                                            user_id: string;
-                                            user_name: string;
-                                            user_avatar_path: string;
-                                        };
-                                    };
+                                    payload: string;
                                     session_id: string;
                                     user_id: string;
                                     content: string;
@@ -2267,7 +2092,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -2311,7 +2136,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": unknown;
+                        "application/json": Record<string, never>;
                     };
                 };
             };
@@ -2431,44 +2256,7 @@ export interface components {
                 created_at: string;
                 updated_at: string;
                 type: number;
-                payload: {
-                    1?: Record<string, never>;
-                    2?: {
-                        report_id: string;
-                    };
-                    3?: {
-                        work_id: string;
-                        work_title: string;
-                        work_cover_image_path: string;
-                        work_user_id: string;
-                        work_user_name: string;
-                        work_user_avatar_path: string;
-                    };
-                    4?: {
-                        work_id: string;
-                        work_title: string;
-                        work_cover_image_path: string;
-                        user_id: string;
-                        user_name: string;
-                        user_avatar_path: string;
-                    };
-                    5?: {
-                        work_id: string;
-                        work_title: string;
-                        work_cover_image_path: string;
-                        user_id: string;
-                        user_name: string;
-                        user_avatar_path: string;
-                    };
-                    6?: {
-                        work_id: string;
-                        work_title: string;
-                        work_cover_image_path: string;
-                        user_id: string;
-                        user_name: string;
-                        user_avatar_path: string;
-                    };
-                };
+                payload: string;
                 session_id: string;
                 user_id: string;
                 content: string;

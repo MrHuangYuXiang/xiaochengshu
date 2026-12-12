@@ -373,10 +373,11 @@ class DocGen {
 
     // 创建openapi对象主逻辑
     private createOpenApiObjectMain(key: string, obj: any, current: any): {
-        isRequired: boolean,
+        optional: boolean,
+        nullable: boolean,
     } {
         // 获取zod原始类型
-        const { obj: originObj, isRequired } = this.getOriginalType(obj)
+        const { obj: originObj, optional, nullable } = this.getOriginalType(obj)
 
         // 对象类型处理逻辑
         if (originObj instanceof z.ZodObject) {
@@ -386,9 +387,9 @@ class DocGen {
                 properties: {},
             }
             for (const propKey in originObj.shape) {
-                const { isRequired: sonIsRequired } = this.createOpenApiObjectMain(propKey, originObj.shape[propKey], current[key].properties)
+                const { optional: sonOptional, nullable: sonNullable } = this.createOpenApiObjectMain(propKey, originObj.shape[propKey], current[key].properties)
                 // 设置对象的required属性
-                if (sonIsRequired) {
+                if (!sonOptional) {
                     current[key].required.push(propKey)
                 }
             }
@@ -413,36 +414,32 @@ class DocGen {
         } else {
             throw new Error(`未知类型: ${typeof originObj} url路径: ${this.currentPath}`)
         }
-
-        return { isRequired }
+        // 设置对象的nullable属性
+        current[key].nullable = nullable
+        return { optional, nullable }
     }
 
     /** 
      * 获取schema原始类型
      * isRequired 是否必填项
      */
-    private getOriginalType(obj: any, isRequired: boolean = true): {
+    private getOriginalType(obj: any, optional: boolean = false, nullable: boolean = false): {
         obj: any,
-        isRequired: boolean,
+        optional: boolean,
+        nullable: boolean,
     } {
-        // 对于Pipe类型,需要通过in拿到内部类型
         if (obj instanceof z.ZodPipe) {
             return this.getOriginalType(obj.in)
-        }
-        // 对于Default和Nullable类型,需要通过unwrap拿到内部类型
-        else if (
-            obj instanceof z.ZodDefault ||
-            obj instanceof z.ZodNullable
+        } else if (
+            obj instanceof z.ZodDefault
         ) {
             return this.getOriginalType(obj.unwrap())
-        }
-        // 对于Optional类型,需要通过unwrap拿到内部类型,并设置isRequired为true
-        else if (obj instanceof z.ZodOptional) {
-            return this.getOriginalType(obj.unwrap(), false)
-        }
-        // 递归到Object类型时,携带出原始类型和isRequired
-        else {
-            return { obj, isRequired }
+        } else if (obj instanceof z.ZodNullable) {
+            return this.getOriginalType(obj.unwrap(), false, true)
+        } else if (obj instanceof z.ZodOptional) {
+            return this.getOriginalType(obj.unwrap(), true)
+        } else {
+            return { obj, optional: optional, nullable: nullable }
         }
     }
 

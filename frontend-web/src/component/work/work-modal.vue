@@ -170,6 +170,7 @@
             </div>
         </div>
 
+        <!-- 合集作品列表 -->
         <XcsScroller
           class="work-collection"
           :loadMoreCallback="getMoreCollectionWorks"
@@ -177,8 +178,12 @@
           v-else-if="segmentActiveKey === 'collection' && globalWorkModal.collection.value"
         >
           <div class="collection-works">
-            <div class="collection-name">{{ globalWorkModal.collection.value?.name }}</div>
-            <div class="collection-created-at">创建于{{ formatTime(globalWorkModal.collection.value?.created_at) }}</div>
+            <div class="collection-name">{{ globalWorkModal.collection.value?.collection.name }}</div>
+            <div class="collection-info">
+              <div>创建于{{ formatTime(globalWorkModal.collection.value?.collection.created_at) }}</div>
+              <div class="dot" />
+              <div>共 {{ globalWorkModal.collection.value?.workCount }} 作品</div>
+            </div>
             <WorkHorizontalCard
               v-for="collectionWork in collectionWorks" 
               :key="collectionWork.work.id"
@@ -278,7 +283,7 @@
         >(`/get/collection/works`, {
           pageSize: pageSize,
           page: currentPage,
-          collectionId: globalWorkModal.collection.value.id,
+          collectionId: globalWorkModal.collection.value.collection.id,
         })).works
     })
   }
@@ -495,8 +500,6 @@
 
   // 初始化数据
   const initData = async () => {
-    if (!globalWorkModal.workId.value) throw new Error("未知workId")
-
     // 获取作品信息
     work.value = (await axiosProxy.post<
       paths["/get/work"]["post"]["requestBody"]["content"]["application/json"],
@@ -508,18 +511,6 @@
 
   // 挂载后加载作品
   onMounted(async () => {
-    if (globalWorkModal.collection.value) {
-      const works = await axiosProxy.post<
-        paths["/get/collection/works"]["post"]["requestBody"]["content"]["application/json"],
-        paths["/get/collection/works"]["post"]["responses"]["200"]["content"]["application/json"]
-      >(`/get/collection/works`, {
-        page: 1,
-        pageSize: 1,
-        collectionId: globalWorkModal.collection.value.id
-      })
-      globalWorkModal.workId.value = works.works[0]?.work.id
-    }
-
     await initData()
   })
 </script>
@@ -695,10 +686,19 @@
           .collection-name {
             font-weight: 500;
           }
-          .collection-created-at {
+          .collection-info {
+            display: flex;
+            gap: 0.5rem;
             font-size: 0.8rem;
             color: var(--root-gray);
             margin-bottom: 1rem;
+            align-items: center;
+            .dot {
+              width: 4px;
+              height: 4px;
+              border-radius: 50%;
+              background-color: var(--root-gray);
+            }
           }
         }
       }

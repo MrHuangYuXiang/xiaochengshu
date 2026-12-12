@@ -61,7 +61,7 @@
       >
         <WorkCollectionCard
           v-for="collection in workCollections"
-          :key="collection.id"
+          :key="collection.collection.id"
           :collection="collection"
           />
       </div>
@@ -109,7 +109,7 @@
     return item.work.id
   }, 10))
   const workCollections = ref<EnhancedList<WorkCollectionsSchema>>(new EnhancedList((item) => {
-    return item.id
+    return item.collection.id
   }, 10))
 
   // 获取作品

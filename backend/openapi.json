@@ -17,7 +17,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -55,38 +56,50 @@
                       ],
                       "properties": {
                         "id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "created_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "updated_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "name": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "desc": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "birthday": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "gender": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "avatar_path": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "is_complete_profile": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     },
                     "unreadMessageCount": {
-                      "type": "number"
+                      "type": "number",
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -105,7 +118,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -123,9 +137,11 @@
                 ],
                 "properties": {
                   "phoneNumber": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -147,9 +163,11 @@
                   ],
                   "properties": {
                     "token": {
-                      "type": "string"
+                      "type": "string",
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -168,12 +186,15 @@
                 ],
                 "properties": {
                   "phoneNumber": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "code": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -218,52 +239,69 @@
                           ],
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "created_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "updated_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "name": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "desc": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "birthday": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "gender": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "avatar_path": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "is_complete_profile": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "is_follow": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "is_followed": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             }
-                          }
+                          },
+                          "nullable": false
                         },
                         "followingCount": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "followerCount": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "workCount": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -281,9 +319,11 @@
                 ],
                 "properties": {
                   "userId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -301,7 +341,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -323,21 +364,27 @@
                 ],
                 "properties": {
                   "name": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "desc": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "birthday": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "gender": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "isUploadAvatar": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -378,45 +425,60 @@
                         ],
                         "properties": {
                           "id": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "created_at": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "updated_at": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "name": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "desc": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "birthday": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "gender": {
-                            "type": "number"
+                            "type": "number",
+                            "nullable": false
                           },
                           "avatar_path": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "is_complete_profile": {
-                            "type": "number"
+                            "type": "number",
+                            "nullable": false
                           },
                           "is_follow": {
-                            "type": "number"
+                            "type": "number",
+                            "nullable": false
                           },
                           "is_followed": {
-                            "type": "number"
+                            "type": "number",
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     },
                     "count": {
-                      "type": "number"
+                      "type": "number",
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -437,18 +499,23 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "pageSize": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "type": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "userId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -466,7 +533,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -485,12 +553,15 @@
                 ],
                 "properties": {
                   "userId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "isFollow": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -508,7 +579,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -526,9 +598,11 @@
                 ],
                 "properties": {
                   "userId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -576,39 +650,51 @@
                           ],
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "created_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "updated_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "name": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "desc": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "birthday": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "gender": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "avatar_path": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "is_complete_profile": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "is_follow": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "is_followed": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             }
-                          }
+                          },
+                          "nullable": false
                         },
                         "work": {
                           "type": "object",
@@ -624,30 +710,39 @@
                           ],
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "created_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "updated_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "title": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "content": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "user_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "type": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "permission": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             }
-                          }
+                          },
+                          "nullable": false
                         },
                         "attachments": {
                           "type": "array",
@@ -663,41 +758,55 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "work_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               }
-                            }
-                          }
+                            },
+                            "nullable": false
+                          },
+                          "nullable": false
                         },
                         "likeCount": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "collectCount": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "isLiked": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "isCollected": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -715,9 +824,11 @@
                 ],
                 "properties": {
                   "workId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -763,33 +874,43 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "name": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "desc": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "birthday": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "gender": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "avatar_path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "is_complete_profile": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "work": {
                             "type": "object",
@@ -805,30 +926,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "title": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "content": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "user_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "permission": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "coverImage": {
                             "type": "object",
@@ -842,29 +972,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "work_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -884,15 +1024,19 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "pageSize": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "targetUserId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -938,33 +1082,43 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "name": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "desc": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "birthday": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "gender": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "avatar_path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "is_complete_profile": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "work": {
                             "type": "object",
@@ -980,30 +1134,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "title": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "content": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "user_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "permission": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "coverImage": {
                             "type": "object",
@@ -1017,29 +1180,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "work_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -1059,15 +1232,19 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "pageSize": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "targetUserId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -1113,33 +1290,43 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "name": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "desc": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "birthday": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "gender": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "avatar_path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "is_complete_profile": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "work": {
                             "type": "object",
@@ -1155,30 +1342,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "title": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "content": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "user_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "permission": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "coverImage": {
                             "type": "object",
@@ -1192,29 +1388,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "work_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -1234,15 +1440,19 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "pageSize": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "targetUserId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -1288,33 +1498,43 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "name": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "desc": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "birthday": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "gender": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "avatar_path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "is_complete_profile": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "work": {
                             "type": "object",
@@ -1330,30 +1550,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "title": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "content": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "user_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "permission": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "coverImage": {
                             "type": "object",
@@ -1367,29 +1596,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "work_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -1409,15 +1648,19 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "pageSize": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "targetUserId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -1463,33 +1706,43 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "name": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "desc": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "birthday": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "gender": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "avatar_path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "is_complete_profile": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "work": {
                             "type": "object",
@@ -1505,30 +1758,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "title": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "content": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "user_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "permission": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "coverImage": {
                             "type": "object",
@@ -1542,29 +1804,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "work_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -1583,12 +1855,15 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "pageSize": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -1634,33 +1909,43 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "name": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "desc": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "birthday": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "gender": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "avatar_path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "is_complete_profile": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "work": {
                             "type": "object",
@@ -1676,30 +1961,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "title": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "content": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "user_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "permission": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "coverImage": {
                             "type": "object",
@@ -1713,29 +2007,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "work_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -1755,15 +2059,19 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "pageSize": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "collectionId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -1781,7 +2089,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -1802,21 +2111,27 @@
                 ],
                 "properties": {
                   "title": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "content": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "permission": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "collectionIds": {
                     "type": "array",
                     "items": {
-                      "type": "string"
-                    }
+                      "type": "string",
+                      "nullable": false
+                    },
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -1834,7 +2149,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -1856,24 +2172,31 @@
                 ],
                 "properties": {
                   "title": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "content": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "permission": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "collectionIds": {
                     "type": "array",
                     "items": {
-                      "type": "string"
-                    }
+                      "type": "string",
+                      "nullable": false
+                    },
+                    "nullable": false
                   },
                   "attachmentCount": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -1891,7 +2214,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -1909,9 +2233,11 @@
                 ],
                 "properties": {
                   "workId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -1929,7 +2255,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -1951,21 +2278,27 @@
                 ],
                 "properties": {
                   "workId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workTitle": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workCoverImagePath": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workUserId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "isLike": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -1983,7 +2316,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -2005,21 +2339,27 @@
                 ],
                 "properties": {
                   "workId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workTitle": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workCoverImagePath": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workUserId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "isCollect": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -2037,7 +2377,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -2061,27 +2402,35 @@
                 ],
                 "properties": {
                   "workId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workTitle": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workCoverImagePath": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workUserId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workUserName": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workUserAvatarPath": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "sessionId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -2129,33 +2478,43 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "name": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "desc": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "birthday": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "gender": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "avatar_path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "is_complete_profile": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "comment": {
                             "type": "object",
@@ -2171,44 +2530,59 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "content": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "work_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "parent_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "root_comment_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "user_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "isLiked": {
-                            "type": "number"
+                            "type": "number",
+                            "nullable": false
                           },
                           "likeCount": {
-                            "type": "number"
+                            "type": "number",
+                            "nullable": false
                           },
                           "replyCount": {
-                            "type": "number"
+                            "type": "number",
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -2230,21 +2604,27 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "pageSize": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "type": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "rootCommentId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -2288,33 +2668,43 @@
                           ],
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "created_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "updated_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "name": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "desc": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "birthday": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "gender": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "avatar_path": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "is_complete_profile": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             }
-                          }
+                          },
+                          "nullable": false
                         },
                         "comment": {
                           "type": "object",
@@ -2330,43 +2720,57 @@
                           ],
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "created_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "updated_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "content": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "work_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "parent_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "root_comment_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "user_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             }
-                          }
+                          },
+                          "nullable": false
                         },
                         "isLiked": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "likeCount": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "replyCount": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -2385,12 +2789,15 @@
                 ],
                 "properties": {
                   "content": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -2434,33 +2841,43 @@
                           ],
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "created_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "updated_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "name": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "desc": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "birthday": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "gender": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "avatar_path": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "is_complete_profile": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             }
-                          }
+                          },
+                          "nullable": false
                         },
                         "comment": {
                           "type": "object",
@@ -2476,43 +2893,57 @@
                           ],
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "created_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "updated_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "content": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "work_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "parent_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "root_comment_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "user_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             }
-                          }
+                          },
+                          "nullable": false
                         },
                         "isLiked": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "likeCount": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "replyCount": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -2533,18 +2964,23 @@
                 ],
                 "properties": {
                   "content": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "rootCommentId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "parentId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -2562,7 +2998,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -2582,15 +3019,19 @@
                 ],
                 "properties": {
                   "commentId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "workId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "isLike": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -2608,7 +3049,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -2622,17 +3064,15 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "name",
-                  "intro"
+                  "name"
                 ],
                 "properties": {
                   "name": {
-                    "type": "string"
-                  },
-                  "intro": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -2658,40 +3098,103 @@
                       "items": {
                         "type": "object",
                         "required": [
-                          "id",
-                          "created_at",
-                          "updated_at",
-                          "type",
-                          "name",
-                          "intro",
-                          "user_id"
+                          "collection",
+                          "work",
+                          "workCount"
                         ],
                         "properties": {
-                          "id": {
-                            "type": "string"
+                          "collection": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "type",
+                              "name",
+                              "user_id"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "type": {
+                                "type": "number",
+                                "nullable": false
+                              },
+                              "name": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "user_id": {
+                                "type": "string",
+                                "nullable": false
+                              }
+                            },
+                            "nullable": false
                           },
-                          "created_at": {
-                            "type": "string"
+                          "work": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "title",
+                              "user_id",
+                              "type",
+                              "permission"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "title": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "user_id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "type": {
+                                "type": "number",
+                                "nullable": false
+                              },
+                              "permission": {
+                                "type": "number",
+                                "nullable": false
+                              }
+                            },
+                            "nullable": true
                           },
-                          "updated_at": {
-                            "type": "string"
-                          },
-                          "type": {
-                            "type": "number"
-                          },
-                          "name": {
-                            "type": "string"
-                          },
-                          "intro": {
-                            "type": "string"
-                          },
-                          "user_id": {
-                            "type": "string"
+                          "workCount": {
+                            "type": "number",
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -2711,15 +3214,19 @@
                 ],
                 "properties": {
                   "userId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "page": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "pageSize": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -2754,18 +3261,23 @@
                       ],
                       "properties": {
                         "id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "created_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "updated_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "type": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     },
                     "sessionMember": {
                       "type": "object",
@@ -2781,30 +3293,39 @@
                       ],
                       "properties": {
                         "id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "created_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "updated_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "session_id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "user_id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "last_read_seq": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "is_pin": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "other_user_id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     },
                     "user": {
                       "type": "object",
@@ -2821,33 +3342,43 @@
                       ],
                       "properties": {
                         "id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "created_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "updated_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "name": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "desc": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "birthday": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "gender": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "avatar_path": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "is_complete_profile": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     },
                     "latestMessage": {
                       "type": "object",
@@ -2864,38 +3395,50 @@
                       ],
                       "properties": {
                         "id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "created_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "updated_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "type": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "payload": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "session_id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "user_id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "content": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "inc_seq": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": true
                     },
                     "unreadCount": {
-                      "type": "number"
+                      "type": "number",
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -2913,9 +3456,11 @@
                 ],
                 "properties": {
                   "userId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -2958,18 +3503,23 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "sessionMember": {
                             "type": "object",
@@ -2985,30 +3535,39 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "session_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "user_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "last_read_seq": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "is_pin": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "other_user_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "user": {
                             "type": "object",
@@ -3025,33 +3584,43 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "name": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "desc": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "birthday": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "gender": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "avatar_path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "is_complete_profile": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "latestMessage": {
                             "type": "object",
@@ -3068,41 +3637,55 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "payload": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "session_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "user_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "content": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "inc_seq": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": true
                           },
                           "unreadCount": {
-                            "type": "number"
+                            "type": "number",
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -3121,12 +3704,15 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "pageSize": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -3165,18 +3751,23 @@
                           ],
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "created_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "updated_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "type": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             }
-                          }
+                          },
+                          "nullable": false
                         },
                         "sessionMember": {
                           "type": "object",
@@ -3192,30 +3783,39 @@
                           ],
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "created_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "updated_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "session_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "user_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "last_read_seq": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "is_pin": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "other_user_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             }
-                          }
+                          },
+                          "nullable": false
                         },
                         "user": {
                           "type": "object",
@@ -3232,33 +3832,43 @@
                           ],
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "created_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "updated_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "name": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "desc": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "birthday": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "gender": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "avatar_path": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "is_complete_profile": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             }
-                          }
+                          },
+                          "nullable": false
                         },
                         "latestMessage": {
                           "type": "object",
@@ -3275,40 +3885,53 @@
                           ],
                           "properties": {
                             "id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "created_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "updated_at": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "type": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             },
                             "payload": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "session_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "user_id": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "content": {
-                              "type": "string"
+                              "type": "string",
+                              "nullable": false
                             },
                             "inc_seq": {
-                              "type": "number"
+                              "type": "number",
+                              "nullable": false
                             }
-                          }
+                          },
+                          "nullable": true
                         },
                         "unreadCount": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -3326,9 +3949,11 @@
                 ],
                 "properties": {
                   "sessionId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -3346,7 +3971,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -3365,12 +3991,15 @@
                 ],
                 "properties": {
                   "sessionMemberId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "isPin": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -3407,33 +4036,43 @@
                       ],
                       "properties": {
                         "id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "created_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "updated_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "type": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "payload": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "session_id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "user_id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "content": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "inc_seq": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     },
                     "user": {
                       "type": "object",
@@ -3450,35 +4089,46 @@
                       ],
                       "properties": {
                         "id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "created_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "updated_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "name": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "desc": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "birthday": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "gender": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "avatar_path": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "is_complete_profile": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -3499,13 +4149,16 @@
                 ],
                 "properties": {
                   "sessionId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "content": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "type": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "payload": {
                     "type": "object",
@@ -3514,7 +4167,8 @@
                       "1": {
                         "type": "object",
                         "required": [],
-                        "properties": {}
+                        "properties": {},
+                        "nullable": false
                       },
                       "2": {
                         "type": "object",
@@ -3523,9 +4177,11 @@
                         ],
                         "properties": {
                           "report_id": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           }
-                        }
+                        },
+                        "nullable": false
                       },
                       "3": {
                         "type": "object",
@@ -3539,24 +4195,31 @@
                         ],
                         "properties": {
                           "work_id": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "work_title": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "work_cover_image_path": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "work_user_id": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "work_user_name": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "work_user_avatar_path": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           }
-                        }
+                        },
+                        "nullable": false
                       },
                       "4": {
                         "type": "object",
@@ -3570,24 +4233,31 @@
                         ],
                         "properties": {
                           "work_id": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "work_title": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "work_cover_image_path": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "user_id": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "user_name": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "user_avatar_path": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           }
-                        }
+                        },
+                        "nullable": false
                       },
                       "5": {
                         "type": "object",
@@ -3601,24 +4271,31 @@
                         ],
                         "properties": {
                           "work_id": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "work_title": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "work_cover_image_path": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "user_id": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "user_name": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "user_avatar_path": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           }
-                        }
+                        },
+                        "nullable": false
                       },
                       "6": {
                         "type": "object",
@@ -3632,28 +4309,37 @@
                         ],
                         "properties": {
                           "work_id": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "work_title": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "work_cover_image_path": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "user_id": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "user_name": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "user_avatar_path": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           }
-                        }
+                        },
+                        "nullable": false
                       }
-                    }
+                    },
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -3698,33 +4384,43 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "type": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "payload": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "session_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "user_id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "content": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "inc_seq": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           },
                           "user": {
                             "type": "object",
@@ -3741,38 +4437,51 @@
                             ],
                             "properties": {
                               "id": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "created_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "updated_at": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "name": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "desc": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "birthday": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "gender": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               },
                               "avatar_path": {
-                                "type": "string"
+                                "type": "string",
+                                "nullable": false
                               },
                               "is_complete_profile": {
-                                "type": "number"
+                                "type": "number",
+                                "nullable": false
                               }
-                            }
+                            },
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -3792,15 +4501,19 @@
                 ],
                 "properties": {
                   "page": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "pageSize": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "sessionId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -3818,7 +4531,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -3837,7 +4551,8 @@
                 "schema": {
                   "type": "object",
                   "required": [],
-                  "properties": {}
+                  "properties": {},
+                  "nullable": false
                 }
               }
             }
@@ -3857,15 +4572,19 @@
                 ],
                 "properties": {
                   "workId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   },
                   "reportType": {
-                    "type": "number"
+                    "type": "number",
+                    "nullable": false
                   },
                   "reason": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -3896,15 +4615,20 @@
                         ],
                         "properties": {
                           "text": {
-                            "type": "string"
+                            "type": "string",
+                            "nullable": false
                           },
                           "id": {
-                            "type": "number"
+                            "type": "number",
+                            "nullable": false
                           }
-                        }
-                      }
+                        },
+                        "nullable": false
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -3940,32 +4664,42 @@
                       ],
                       "properties": {
                         "id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "created_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "updated_at": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "work_id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "reporter_id": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "report_type": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         },
                         "reason": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": false
                         },
                         "status": {
-                          "type": "number"
+                          "type": "number",
+                          "nullable": false
                         }
-                      }
+                      },
+                      "nullable": false
                     }
-                  }
+                  },
+                  "nullable": false
                 }
               }
             }
@@ -3983,9 +4717,11 @@
                 ],
                 "properties": {
                   "reportId": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": false
                   }
-                }
+                },
+                "nullable": false
               }
             }
           }
@@ -4002,9 +4738,11 @@
         ],
         "properties": {
           "jwt": {
-            "type": "string"
+            "type": "string",
+            "nullable": false
           }
-        }
+        },
+        "nullable": false
       },
       "errorClientEvent": {
         "type": "object",
@@ -4013,9 +4751,11 @@
         ],
         "properties": {
           "msg": {
-            "type": "string"
+            "type": "string",
+            "nullable": false
           }
-        }
+        },
+        "nullable": false
       },
       "pushChatMessageEvent": {
         "type": "object",
@@ -4039,33 +4779,43 @@
             ],
             "properties": {
               "id": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "created_at": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "updated_at": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "type": {
-                "type": "number"
+                "type": "number",
+                "nullable": false
               },
               "payload": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "session_id": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "user_id": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "content": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "inc_seq": {
-                "type": "number"
+                "type": "number",
+                "nullable": false
               }
-            }
+            },
+            "nullable": false
           },
           "user": {
             "type": "object",
@@ -4082,35 +4832,46 @@
             ],
             "properties": {
               "id": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "created_at": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "updated_at": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "name": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "desc": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "birthday": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "gender": {
-                "type": "number"
+                "type": "number",
+                "nullable": false
               },
               "avatar_path": {
-                "type": "string"
+                "type": "string",
+                "nullable": false
               },
               "is_complete_profile": {
-                "type": "number"
+                "type": "number",
+                "nullable": false
               }
-            }
+            },
+            "nullable": false
           }
-        }
+        },
+        "nullable": false
       }
     }
   }

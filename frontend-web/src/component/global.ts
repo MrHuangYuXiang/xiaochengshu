@@ -51,7 +51,7 @@ class GlobalErrorDialog extends GlobalBase {
 }
 
 class GlobalWorkModal extends GlobalBase {
-  public workId: Ref<string | undefined>
+  public workId: Ref<string>
   // 作品所属合集,undefined时弹窗不显示合集相关信息
   public collection: Ref<WorkCollectionsSchema | undefined>
 
@@ -61,9 +61,7 @@ class GlobalWorkModal extends GlobalBase {
     this.workId = ref("")
   }
 
-  show(workId?: string, collection?: WorkCollectionsSchema) {
-    if (!workId && !collection) throw new Error("workId或collection至少提供一个")
-
+  show(workId: string, collection?: WorkCollectionsSchema) {
     this.workId.value = workId
     this.collection.value = collection
     this.isShow.value = true
