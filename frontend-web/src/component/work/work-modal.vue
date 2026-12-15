@@ -12,20 +12,26 @@
     height="90vh"
   >
     <div class="work-modal" v-if="work">
-      <ImageSlider
+      <XscCarousel
         v-if="work.work.type === 1"
-        type="upload"
-        :object-fit="'contain'"
-        :src="work.attachments[currentImageIndex]?.path || ''"
-        :canPreview="true"
-        :canSwitch="true"
-        :current-index="currentImageIndex"
-        :total-count="work?.attachments.length"
-        @switch="(index) => { currentImageIndex = index }"
-      />
+        class="image-carousel"
+        ref="carouselRef"
+        v-model:current="currentImageIndex"
+        :step-count="work.attachmentCount"
+        :load-more-callback="getMoreWorkAttachments"
+        :clear-callback="clearWorkAttachments"
+        @switch="switchWorkImage"
+      >
+        <XcsImage
+          class="work-image"
+          type="upload"
+          :src="workAttachments.getIndex(currentImageIndex)?.file.path || ''"
+          :canPreview="true"
+        />
+      </XscCarousel>
       <VideoPlayer
         v-else-if="work.work.type === 2"
-        :src="work.attachments[0]?.path || ''"
+        :src="workAttachments.getIndex(0)?.file.path || ''"
       />
 
       <div class="right-bar">
@@ -190,7 +196,7 @@
               :readingWorkId="work.work.id"
               :workId="collectionWork.work.id"
               :work-title="collectionWork.work.title"
-              :work-cover-image="collectionWork.coverImage.path"
+              :work-cover-image="collectionWork.coverImageFile.path"
               :work-created-at="collectionWork.work.created_at"
               @click="clickCollectionWork(collectionWork.work.id)"
             />
@@ -212,16 +218,17 @@
   import FormButton from '../form/form-button.vue';
   import CommentCard from './comment-card.vue';
   import FormInput from '../form/form-input.vue';
-  import ImageSlider from '../file/image-slider.vue';
   import VideoPlayer from '../file/video-player.vue';
   import WorkShareFloating from './work-share-floating.vue';
   import XcsSegment from '../xcs/segment/xcs-segment.vue';
   import XcsScroller from '../xcs/scroller/xcs-scroller.vue';
+  import XcsImage from '../xcs/file/xcs-image.vue';
+  import XscCarousel from '../xcs/carousel/xsc-carousel.vue';
   import WorkHorizontalCard from './work-horizontal-card.vue';
   import { formatTime } from '@/helper/format';
   import { computed, onMounted, ref, useTemplateRef } from 'vue';
   import type { paths } from '@/api/gen';
-  import type { workCommentSchema, WorkSchema, WorksSchema } from '@/api/type.ext'
+  import type { WorkAttachmentSchema, workCommentSchema, WorkSchema, WorksSchema } from '@/api/type.ext'
   import { Forest } from '@/lib/structure.ts';
   import { axiosProxy } from '@/api/axios.ts';
   import { EnhancedList } from '@/lib/structure.ts';
@@ -230,7 +237,14 @@
   import z from 'zod';
 
   const textareaRef = useTemplateRef('textareaRef')
+  const carouselRef = useTemplateRef('carouselRef')
   const work = ref<WorkSchema>()
+  // 作品附件
+  const workAttachments = ref(
+    new EnhancedList<WorkAttachmentSchema>((item: WorkAttachmentSchema) => {
+      return item.attachment.id
+    }, 10)
+  )
   // 合集作品
   const collectionWorks = ref(
     new EnhancedList<WorksSchema>((item: WorksSchema) => {
@@ -273,6 +287,17 @@
   }
   const segmentActiveKey = ref(globalWorkModal.collection.value ? 'collection' : 'detail')
 
+  // 获取作品详情数据
+  const getWorkDetail = async () => {
+    // 获取作品信息
+    work.value = (await axiosProxy.post<
+      paths["/get/work"]["post"]["requestBody"]["content"]["application/json"],
+      paths["/get/work"]["post"]["responses"]["200"]["content"]["application/json"]
+    >(`/get/work`, {
+      workId: globalWorkModal.workId.value
+    })).work
+  }
+
   // 获取合集作品
   const getMoreCollectionWorks = async () => {
     return await collectionWorks.value.pagePush(async (currentPage: number, pageSize: number) => {
@@ -291,6 +316,40 @@
   // 清理合集作品
   const clearCollectionWorks = async () => {
     collectionWorks.value.clear()
+  }
+
+  // 切换作品附件
+  const switchWorkImage = async (index: number) => {
+    currentImageIndex.value = index
+
+    // 如果当前图片索引大于等于已加载附件数量,则请求更多作品附件
+    if (index >= workAttachments.value.pageSize - 2) {
+      await getMoreWorkAttachments()
+    }
+  }
+
+  // 获取作品附件
+  const getMoreWorkAttachments = async () => {
+    let addCount = 0
+    await workAttachments.value.pagePush(async (currentPage: number, pageSize: number) => {
+      if (!work.value) return []
+      const res = await axiosProxy.post<
+        paths["/get/work/attachments"]["post"]["requestBody"]["content"]["application/json"],
+        paths["/get/work/attachments"]["post"]["responses"]["200"]["content"]["application/json"]
+        >(`/get/work/attachments`, {
+          page: currentPage,
+          pageSize: pageSize,
+          workId: work.value.work.id,
+        })
+      addCount += res.attachments.length
+      return res.attachments
+    })
+    return addCount
+  }
+
+  // 清理作品附件
+  const clearWorkAttachments = async () => {
+    workAttachments.value.clear()
   }
 
   // 初始化评论回复映射表
@@ -494,24 +553,19 @@
 
   // 点击合集作品
   const clickCollectionWork = async (workId: string) => {
-    globalWorkModal.workId.value = workId
-    await initData()
-  }
+    // 点击当前作品,则不处理
+    if (workId === work.value?.work.id) return
 
-  // 初始化数据
-  const initData = async () => {
-    // 获取作品信息
-    work.value = (await axiosProxy.post<
-      paths["/get/work"]["post"]["requestBody"]["content"]["application/json"],
-      paths["/get/work"]["post"]["responses"]["200"]["content"]["application/json"]
-    >(`/get/work`, {
-      workId: globalWorkModal.workId.value
-    })).work
+    globalWorkModal.workId.value = workId
+    // 获取作品详情
+    await getWorkDetail()
+    // 重置轮播组件
+    await carouselRef.value?.reset()
   }
 
   // 挂载后加载作品
   onMounted(async () => {
-    await initData()
+    await getWorkDetail()
   })
 </script>
 
@@ -522,6 +576,16 @@
     display: grid;
     grid-template-columns: 3fr 2fr;
     grid-template-rows: 100%;
+
+    .image-carousel {
+      width: 100%;
+      height: 100%;
+      .work-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
 
     .right-bar {
       height: 100%;

@@ -911,9 +911,19 @@
               "schema": {
                 "type": "object",
                 "required": [
+                  "page",
+                  "pageSize",
                   "workId"
                 ],
                 "properties": {
+                  "page": {
+                    "type": "number",
+                    "nullable": false
+                  },
+                  "pageSize": {
+                    "type": "number",
+                    "nullable": false
+                  },
                   "workId": {
                     "type": "string",
                     "nullable": false
@@ -947,7 +957,8 @@
                         "required": [
                           "user",
                           "work",
-                          "coverImage"
+                          "coverImage",
+                          "coverImageFile"
                         ],
                         "properties": {
                           "user": {
@@ -1083,6 +1094,39 @@
                                 "nullable": false
                               },
                               "file_id": {
+                                "type": "string",
+                                "nullable": false
+                              }
+                            },
+                            "nullable": false
+                          },
+                          "coverImageFile": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "type",
+                              "path"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "type": {
+                                "type": "number",
+                                "nullable": false
+                              },
+                              "path": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -1155,7 +1199,8 @@
                         "required": [
                           "user",
                           "work",
-                          "coverImage"
+                          "coverImage",
+                          "coverImageFile"
                         ],
                         "properties": {
                           "user": {
@@ -1291,6 +1336,39 @@
                                 "nullable": false
                               },
                               "file_id": {
+                                "type": "string",
+                                "nullable": false
+                              }
+                            },
+                            "nullable": false
+                          },
+                          "coverImageFile": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "type",
+                              "path"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "type": {
+                                "type": "number",
+                                "nullable": false
+                              },
+                              "path": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -1363,7 +1441,8 @@
                         "required": [
                           "user",
                           "work",
-                          "coverImage"
+                          "coverImage",
+                          "coverImageFile"
                         ],
                         "properties": {
                           "user": {
@@ -1499,6 +1578,39 @@
                                 "nullable": false
                               },
                               "file_id": {
+                                "type": "string",
+                                "nullable": false
+                              }
+                            },
+                            "nullable": false
+                          },
+                          "coverImageFile": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "type",
+                              "path"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "type": {
+                                "type": "number",
+                                "nullable": false
+                              },
+                              "path": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -1571,7 +1683,8 @@
                         "required": [
                           "user",
                           "work",
-                          "coverImage"
+                          "coverImage",
+                          "coverImageFile"
                         ],
                         "properties": {
                           "user": {
@@ -1707,6 +1820,39 @@
                                 "nullable": false
                               },
                               "file_id": {
+                                "type": "string",
+                                "nullable": false
+                              }
+                            },
+                            "nullable": false
+                          },
+                          "coverImageFile": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "type",
+                              "path"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "type": {
+                                "type": "number",
+                                "nullable": false
+                              },
+                              "path": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -1779,7 +1925,8 @@
                         "required": [
                           "user",
                           "work",
-                          "coverImage"
+                          "coverImage",
+                          "coverImageFile"
                         ],
                         "properties": {
                           "user": {
@@ -1915,6 +2062,39 @@
                                 "nullable": false
                               },
                               "file_id": {
+                                "type": "string",
+                                "nullable": false
+                              }
+                            },
+                            "nullable": false
+                          },
+                          "coverImageFile": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "type",
+                              "path"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "type": {
+                                "type": "number",
+                                "nullable": false
+                              },
+                              "path": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -1982,7 +2162,8 @@
                         "required": [
                           "user",
                           "work",
-                          "coverImage"
+                          "coverImage",
+                          "coverImageFile"
                         ],
                         "properties": {
                           "user": {
@@ -2118,6 +2299,39 @@
                                 "nullable": false
                               },
                               "file_id": {
+                                "type": "string",
+                                "nullable": false
+                              }
+                            },
+                            "nullable": false
+                          },
+                          "coverImageFile": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "type",
+                              "path"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "type": {
+                                "type": "number",
+                                "nullable": false
+                              },
+                              "path": {
                                 "type": "string",
                                 "nullable": false
                               }

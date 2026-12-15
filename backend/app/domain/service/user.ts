@@ -16,7 +16,7 @@ import {
     getUserFollowsOutput,
     removeFollowerInput,
 } from "../model/dto/user.js";
-import { getRequestBody, getRequestPage } from "../model/dto/index.js";
+import { getRequestBody, getPage } from "../model/dto/share.js";
 import type { Request, Response } from "express";
 import { getEnv } from "../../helper/env.js";
 import { genJWT } from "../../helper/jwt.js";
@@ -209,9 +209,9 @@ export class UserService extends BaseService {
 
     // 获取用户的关注/粉丝
     async getUserFollows(req: Request, res: Response) {
-        const page = getRequestPage(res)
         const current = getCurrent()
         const body = getRequestBody<typeof getUserFollowsInput>(res)
+        const { offset, limit } = getPage(body)
         const followRelationSubQuery = this.userShareService.getFollowRelationSubQuery()
 
         switch (body.type) {
@@ -231,8 +231,8 @@ export class UserService extends BaseService {
                     where(eq(FollowTable.follower_id, body.userId)).
                     innerJoin(followRelationSubQuery, eq(followRelationSubQuery.user.id, FollowTable.following_id)).
                     orderBy(desc(FollowTable.created_at)).
-                    limit(page.limit).
-                    offset(page.offset)
+                    limit(limit).
+                    offset(offset)
 
                 res.json(getUserFollowsOutput.parse({
                     users,
@@ -257,8 +257,8 @@ export class UserService extends BaseService {
                     where(eq(FollowTable.following_id, body.userId)).
                     innerJoin(followRelationSubQuery, eq(followRelationSubQuery.user.id, FollowTable.follower_id)).
                     orderBy(desc(FollowTable.created_at)).
-                    limit(page.limit).
-                    offset(page.offset)
+                    limit(limit).
+                    offset(offset)
 
                 res.json(getUserFollowsOutput.parse({
                     users,

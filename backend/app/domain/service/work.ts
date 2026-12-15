@@ -48,7 +48,7 @@ import { WorkAttachmentTypeEnum, WorkCollectionTypeEnum, WorkPermissionEnum, Wor
 import { FileTypeEnum } from "../model/enum/file.js";
 import { getTableConfig } from "drizzle-orm/mysql-core";
 import { ClientChatMessageTypeEnum } from "../model/enum/chat.js";
-import { getPage, getRequestBody, getRequestPage } from "../model/dto/index.js";
+import { getPage, getRequestBody } from "../model/dto/share.js";
 import { FileTable } from "../model/db-schema/file.js";
 
 export class WorkService extends BaseService {
@@ -116,6 +116,7 @@ export class WorkService extends BaseService {
   async getWorkAttachments(req: Request, res: Response) {
     const current = getCurrent()
     const body = getRequestBody<typeof getWorkAttachmentsInput>(res)
+    const { offset, limit } = getPage(body)
 
     const attachments = await current.tx.
       select({
@@ -124,7 +125,9 @@ export class WorkService extends BaseService {
       }).
       from(WorkAttachmentTable).
       leftJoin(FileTable, eq(WorkAttachmentTable.file_id, FileTable.id)).
-      where(eq(WorkAttachmentTable.work_id, body.workId))
+      where(eq(WorkAttachmentTable.work_id, body.workId)).
+      offset(offset).
+      limit(limit)
 
     res.json(getWorkAttachmentsOutput.parse({
       attachments: attachments,
@@ -354,7 +357,7 @@ export class WorkService extends BaseService {
   /** 删除作品(级联删除相关资源) */
   async deleteWork(req: Request, res: Response) {
     const body = getRequestBody<typeof deleteWorkInput>(res)
-    await this.workShareService.deleteWork(body.workId)
+    await this.shareService.deleteWork(body.workId)
   }
 
   // 点赞作品
@@ -539,15 +542,15 @@ export class WorkService extends BaseService {
    */
   async getWorkComments(req: Request, res: Response) {
     const body = getRequestBody<typeof getWorkCommentsInput>(res)
-    const page = getRequestPage(res)
+    const { offset, limit } = getPage(body)
     let result: any
 
     switch (body.type) {
       case "top":
-        result = await this.queryWorkComments(body.workId, page)
+        result = await this.queryWorkComments(body.workId, { offset, limit })
         break
       case "reply":
-        result = await this.queryWorkCommentReplies(body.rootCommentId, page)
+        result = await this.queryWorkCommentReplies(body.rootCommentId, { offset, limit })
         break
       default:
         throw new Error("type参数非法")

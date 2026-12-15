@@ -12,9 +12,6 @@
       :style="{ width: props.width, height: props.height }"
     >
       <slot></slot>
-      <div class="step" v-if="stepTotal > 0">
-        <div class="step-item" v-for="item in stepTotal" :key="item" :class="{'active': item <= stepIndex}"></div>
-      </div>
     </div>
   </div>
 </template>
@@ -34,16 +31,6 @@
       type: String,
       default: 'auto'
     },
-    // 步骤条索引
-    stepIndex: {
-      type: Number,
-      default: 1
-    },
-    // 总步骤数
-    stepTotal: {
-      type: Number,
-      default: 0
-    }
   })
 
   const isShow = defineModel<boolean>("show")
@@ -77,29 +64,6 @@
       max-height: 100vh;
       max-width: 100vw;
       overflow: hidden;
-      .step {
-        position: absolute;
-        bottom: 5%;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        .step-item {
-          transition: all 0.3s ease-in-out;
-          width: 20px;
-          height: 5px;
-          border-radius: 5px;
-          background-color: var(--root-gray-light);
-          opacity: 0.3;
-        }
-        .step-item.active {
-          background-color: var(--root-orange);
-          transform: scale(1.2);
-          opacity: 1;
-        }
-      }
     }
   }
 </style>

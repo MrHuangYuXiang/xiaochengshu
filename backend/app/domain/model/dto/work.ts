@@ -16,6 +16,7 @@ export const workAggregate = {
     user: userSchema,
     work: workDetailSchema,
     coverImage: workAttachmentSchema,
+    coverImageFile: fileSchema,
 }
 
 // 获取作品详情输入
@@ -38,6 +39,7 @@ export const getWorkDetailOutput = z.object({
 
 // 获取作品附件输入
 export const getWorkAttachmentsInput = z.object({
+    ...page,
     workId: z.string(),
 })
 

@@ -1,4 +1,4 @@
-import { getRequestBody, getRequestPage } from "../model/dto/index.js"
+import { getRequestBody, getPage } from "../model/dto/share.js"
 import { getReportDetailInput, getReportDetailOutput, getReportTypesOutput, reportWorkInput } from "../model/dto/report.js"
 import { getCurrent } from "../../lib/local-stroage.js"
 import { ReportStatusEnum, ReportTypeEnum } from "../model/enum/admin-report.js"

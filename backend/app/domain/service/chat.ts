@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { getRequestBody, getRequestPage } from "../model/dto/index.js";
+import { getRequestBody, getPage } from "../model/dto/share.js";
 import { ChatSessionTable, ChatSessionMemberTable, ChatMessageTable } from "../model/db-schema/chat.js";
 import { UserTable } from "../model/db-schema/user.js";
 import {
@@ -84,13 +84,14 @@ export class ChatService extends BaseService {
     // 查询会话列表
     async getSessions(req: Request, res: Response) {
         const current = getCurrent();
-        const page = getRequestPage(res);
+        const body = getRequestBody<typeof getSessionsInput>(res)
+        const { offset, limit } = getPage(body);
 
         const sessionIds = (await current.tx.select().
             from(ChatSessionMemberTable).
             where(eq(ChatSessionMemberTable.user_id, current.payload.userId)).
-            limit(page.limit).
-            offset(page.offset)).map((session) => session.session_id);
+            limit(limit).
+            offset(offset)).map((session) => session.session_id);
         const whereCond = inArray(ChatSessionTable.id, sessionIds)
         const sessions = await this.chatShareService.getSessions(whereCond);
 
@@ -143,7 +144,7 @@ export class ChatService extends BaseService {
     async getMessages(req: Request, res: Response) {
         const body = getRequestBody<typeof getMessagesInput>(res)
         const current = getCurrent();
-        const page = getRequestPage(res);
+        const { offset, limit } = getPage(body);
 
         const messages = await current.tx.select({
             user: getTableColumns(UserTable),
@@ -153,8 +154,8 @@ export class ChatService extends BaseService {
             leftJoin(UserTable, eq(UserTable.id, ChatMessageTable.user_id)).
             where(eq(ChatMessageTable.session_id, body.sessionId)).
             orderBy(desc(ChatMessageTable.inc_seq)).
-            limit(page.limit).
-            offset(page.offset);
+            limit(limit).
+            offset(offset);
 
         /** 
          * 更新最后阅读时间

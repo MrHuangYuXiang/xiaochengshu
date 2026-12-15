@@ -2,8 +2,8 @@
     <div class="collection-card" @click="clickCollection">
         <ImageSlider
             class="collection-image"
-            type="noUpload"
-            :src="'/images/image-not-found.png'"
+            type="upload"
+            :src="props.collection.imageFile?.path || ''"
         />
         <div class="collection-info">
             <div class="collection-name">{{ props.collection.collection.name }}</div>

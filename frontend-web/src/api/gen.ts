@@ -482,19 +482,74 @@ export interface paths {
                                     type: number;
                                     permission: number;
                                 };
-                                attachments: {
+                                likeCount: number;
+                                collectCount: number;
+                                isLiked: number;
+                                isCollected: number;
+                                attachmentCount: number;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/get/work/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            /** @description 请求体参数 */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        page: number;
+                        pageSize: number;
+                        workId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description 响应模型 */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            attachments: {
+                                attachment: {
                                     id: string;
                                     created_at: string;
                                     updated_at: string;
                                     type: number;
                                     work_id: string;
+                                    file_id: string;
+                                };
+                                file: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    type: number;
                                     path: string;
-                                }[];
-                                likeCount: number;
-                                collectCount: number;
-                                isLiked: number;
-                                isCollected: number;
-                            };
+                                };
+                            }[];
                         };
                     };
                 };
@@ -568,6 +623,13 @@ export interface paths {
                                     updated_at: string;
                                     type: number;
                                     work_id: string;
+                                    file_id: string;
+                                };
+                                coverImageFile: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    type: number;
                                     path: string;
                                 };
                             }[];
@@ -644,6 +706,13 @@ export interface paths {
                                     updated_at: string;
                                     type: number;
                                     work_id: string;
+                                    file_id: string;
+                                };
+                                coverImageFile: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    type: number;
                                     path: string;
                                 };
                             }[];
@@ -720,6 +789,13 @@ export interface paths {
                                     updated_at: string;
                                     type: number;
                                     work_id: string;
+                                    file_id: string;
+                                };
+                                coverImageFile: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    type: number;
                                     path: string;
                                 };
                             }[];
@@ -796,6 +872,13 @@ export interface paths {
                                     updated_at: string;
                                     type: number;
                                     work_id: string;
+                                    file_id: string;
+                                };
+                                coverImageFile: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    type: number;
                                     path: string;
                                 };
                             }[];
@@ -871,6 +954,13 @@ export interface paths {
                                     updated_at: string;
                                     type: number;
                                     work_id: string;
+                                    file_id: string;
+                                };
+                                coverImageFile: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    type: number;
                                     path: string;
                                 };
                             }[];
@@ -947,6 +1037,13 @@ export interface paths {
                                     updated_at: string;
                                     type: number;
                                     work_id: string;
+                                    file_id: string;
+                                };
+                                coverImageFile: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    type: number;
                                     path: string;
                                 };
                             }[];
@@ -1535,6 +1632,49 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/add/work/to/collection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            /** @description 请求体参数 */
+            requestBody: {
+                content: {
+                    "application/json": {
+                        collectionId: string;
+                        workIds: string[];
+                    };
+                };
+            };
+            responses: {
+                /** @description 响应模型 */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": Record<string, never>;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/get/user/work/collections": {
         parameters: {
             query?: never;
@@ -1577,6 +1717,7 @@ export interface paths {
                                     type: number;
                                     name: string;
                                     user_id: string;
+                                    image_id: string;
                                 };
                                 work: {
                                     id: string;
@@ -1586,6 +1727,13 @@ export interface paths {
                                     user_id: string;
                                     type: number;
                                     permission: number;
+                                } | null;
+                                imageFile: {
+                                    id: string;
+                                    created_at: string;
+                                    updated_at: string;
+                                    type: number;
+                                    path: string;
                                 } | null;
                                 workCount: number;
                             }[];

@@ -10,6 +10,7 @@ import { Table } from "drizzle-orm";
 import { WorkAttachmentTable, WorkCollectionTable, WorkCommentTable, WorkTable } from "../db-schema/work.js";
 import { UserTable } from "../db-schema/user.js";
 import { FileTable } from "../db-schema/file.js";
+import type { Response } from "express";
 
 // 转换drizzle表为zod对象
 const fromDrizzle = <T extends Table>(table: T) => {
@@ -68,3 +69,16 @@ export const reportSchema = fromDrizzle(ReportTable)
 
 // 文件模型
 export const fileSchema = fromDrizzle(FileTable)
+
+// 解析分页参数
+export function getPage(body: { page: number, pageSize: number }) {
+    return {
+        limit: body.pageSize,
+        offset: (body.page - 1) * body.pageSize,
+    }
+}
+
+// 获取请求体
+export const getRequestBody = <T extends z.ZodObject>(res: Response) => {
+    return res.locals.body as z.infer<T>;
+}

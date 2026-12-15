@@ -7,6 +7,7 @@ import { v4 as uuidv4 } from "uuid";
 import { UserTable } from "../model/db-schema/user.js";
 import { BaseShareService } from "./base.js";
 import { WorkAttachmentTypeEnum, WorkCollectionTypeEnum, WorkPermissionEnum, WorkTypeEnum } from "../model/enum/work.js";
+import { FileTable } from "../model/db-schema/file.js"
 
 export class WorkShareService extends BaseShareService {
     // 作品模块初始化逻辑
@@ -75,44 +76,8 @@ export class WorkShareService extends BaseShareService {
             innerJoin(UserTable, eq(WorkCommentTable.user_id, UserTable.id)).
             where(eq(WorkCommentTable.id, commentId))
     }
-
-    // 删除作品 
-    // TODO: 通过标志位去软删除提高性能
-    async deleteWork(workId: string) {
-        const current = getCurrent()
-
-        // 删除相关图片文件
-        const images = await current.tx.
-            select().
-            from(WorkAttachmentTable).
-            where(eq(WorkAttachmentTable.work_id, workId))
-
-        for (const image of images) {
-            await this.fileStorage.deleteFile(image.path)
-        }
-
-        // 删除作品数据
-        await current.tx.
-            delete(WorkTable).
-            where(eq(WorkTable.id, workId))
-
-        // 删除作品图片数据
-        await current.tx.
-            delete(WorkAttachmentTable).
-            where(eq(WorkAttachmentTable.work_id, workId))
-
-        // 删除评论数据
-        await current.tx.
-            delete(WorkCommentTable).
-            where(eq(WorkCommentTable.work_id, workId))
-
-        // 删除评论点赞数据
-        await current.tx.
-            delete(WorkCommentLikeTable).
-            where(eq(WorkCommentLikeTable.work_id, workId))
-    }
-
-        // 获取作品
+    
+    // 获取作品
     async getWorks(
         whereCond: SQL | undefined,
         offset: number,
@@ -128,6 +93,7 @@ export class WorkShareService extends BaseShareService {
                 eq(WorkTable.id, WorkAttachmentTable.work_id),
                 eq(WorkAttachmentTable.type, WorkAttachmentTypeEnum.COVER),
             ))
+            .innerJoin(FileTable, eq(WorkAttachmentTable.file_id, FileTable.id))
             .where(whereCond)
             .limit(limit)
             .offset(offset)
@@ -135,6 +101,7 @@ export class WorkShareService extends BaseShareService {
             user: item.user,
             work: item.work,
             coverImage: item.work_attachment,
+            coverImageFile: item.file,
         }))
     }
 
@@ -159,12 +126,14 @@ export class WorkShareService extends BaseShareService {
                 eq(WorkTable.id, WorkAttachmentTable.work_id),
                 eq(WorkAttachmentTable.type, WorkAttachmentTypeEnum.COVER),
             ))
+            .innerJoin(FileTable, eq(WorkAttachmentTable.file_id, FileTable.id))
             .where(whereCond)
             .limit(limit)
             .offset(offset)).map((item) => ({
                 user: item.user,
                 work: item.work,
                 coverImage: item.work_attachment,
+                coverImageFile: item.file,
             })
         )
     }

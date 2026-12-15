@@ -12,7 +12,7 @@
         :workId="work.work.id"
         :workType="work.work.type"
         :workTitle="work.work.title"
-        :workCoverUrl="work.coverImage.path"
+        :workCoverUrl="work.coverImageFile.path"
         :workPermission="work.work.permission"
         :userId="work.user.id"
         :userName="work.user.name"
