@@ -1,5 +1,5 @@
 import { int, mysqlTable, varchar, date, datetime, tinyint, unique } from 'drizzle-orm/mysql-core';
-import { baseTable, idType } from './base.js';
+import { baseTable, filePathType, idType } from './base.js';
 
 // 作品表
 export const WorkTable = mysqlTable('work', {
@@ -16,7 +16,7 @@ export const WorkAttachmentTable = mysqlTable('work_attachment', {
     ...baseTable,
     type: tinyint().notNull(),
     work_id: idType(),
-    path: varchar({ length: 255 }).notNull(),
+    file_id: idType(),
 });
 
 // 作品合集表
@@ -25,6 +25,7 @@ export const WorkCollectionTable = mysqlTable('work_collection', {
     type: tinyint().notNull(),
     name: varchar({ length: 20 }).notNull(),
     user_id: idType(),
+    image_id: idType(),
 });
 
 // 作品合集关联表

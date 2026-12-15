@@ -1,5 +1,5 @@
 import { WorkCollectionTypeEnum, WorkPermissionEnum } from "../enum/work.js";
-import { userSchema, workDetailSchema, workSimpleSchema, workCommentSchema, page, workAttachmentSchema, UserSchemaWithFollow, workCollectionSchema } from "./share.js";
+import { userSchema, workDetailSchema, workSimpleSchema, workCommentSchema, page, workAttachmentSchema, UserSchemaWithFollow, workCollectionSchema, fileSchema } from "./share.js";
 import z from "zod/v4";
 
 // 评论聚合模型
@@ -28,12 +28,25 @@ export const getWorkDetailOutput = z.object({
     work: z.object({
         user: UserSchemaWithFollow,
         work: workDetailSchema,
-        attachments: z.array(workAttachmentSchema),
         likeCount: z.number(),
         collectCount: z.number(),
         isLiked: z.number(),
         isCollected: z.number(),
+        attachmentCount: z.number(),
     }).optional(),
+})
+
+// 获取作品附件输入
+export const getWorkAttachmentsInput = z.object({
+    workId: z.string(),
+})
+
+// 获取作品附件输出
+export const getWorkAttachmentsOutput = z.object({
+    attachments: z.array(z.object({
+        attachment: workAttachmentSchema,
+        file: fileSchema,
+    })),
 })
 
 // 获取用户公共作品输入
@@ -116,6 +129,12 @@ export const createWorkCollectionInput = z.object({
     name: z.string().min(1, "合集名称至少为1个字符").max(20, "合集名称最多为20个字符"),
 })
 
+// 添加作品到合集输入
+export const addWorkToCollectionInput = z.object({
+    collectionId: z.string(),
+    workIds: z.array(z.string()),
+})
+
 // 获取用户的作品合集输入
 export const getUserWorkCollectionsInput = z.object({
     userId: z.string(),
@@ -127,6 +146,7 @@ export const getUserWorkCollectionsOutput = z.object({
     collections: z.array(z.object({
         collection: workCollectionSchema,
         work: workSimpleSchema.nullable(),
+        imageFile: fileSchema.nullable(),
         workCount: z.number(),
     })),
 })

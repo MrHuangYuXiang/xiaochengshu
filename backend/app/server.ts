@@ -34,6 +34,9 @@ import {
     getUserWorkCollectionsInput,
     getUserWorkCollectionsOutput,
     createImageWorkInput,
+    addWorkToCollectionInput,
+    getWorkAttachmentsOutput,
+    getWorkAttachmentsInput,
 } from "./domain/model/dto/work.js"
 import {
     smsSendInput,
@@ -80,8 +83,6 @@ import { UserShareService } from "./domain/service/user-share.js"
 import { ChatShareService } from "./domain/service/chat-share.js"
 import type { FileStoragePort } from "./port/file-storage-port.js"
 import { ShareService } from "./domain/service/share.js"
-
-import { chatMessageSchema } from "./domain/model/dto/share.js"
 
 export interface ServerPort {
     Run(): void
@@ -140,6 +141,7 @@ export class Server implements ServerPort {
 
         // 作品模块
         this.registerHandler('/get/work', getWorkDetailInput, getWorkDetailOutput, workService.getWorkDetail.bind(workService))
+        this.registerHandler('/get/work/attachments', getWorkAttachmentsInput, getWorkAttachmentsOutput, workService.getWorkAttachments.bind(workService))
         this.registerHandler('/get/public/works', getPublicWorksInput, getPublicWorksOutput, workService.getPublicWorks.bind(workService))
         this.registerHandler('/get/private/works', getPrivateWorksInput, getPrivateWorksOutput, workService.getPrivateWorks.bind(workService))
         this.registerHandler('/get/like/works', getLikeWorksInput, getLikeWorksOutput, workService.getLikeWorks.bind(workService))
@@ -157,6 +159,7 @@ export class Server implements ServerPort {
         this.registerHandler('/reply/work/comment', replyWorkCommentInput, replyWorkCommentOutput, workService.replyWorkComment.bind(workService))
         this.registerHandler('/like/work/comment', likeWorkCommentInput, undefined, workService.likeWorkComment.bind(workService))
         this.registerHandler('/create/work/collection', createWorkCollectionInput, undefined, workService.createWorkCollection.bind(workService))
+        this.registerHandler('/add/work/to/collection', addWorkToCollectionInput, undefined, workService.addWorkToCollection.bind(workService))
         this.registerHandler('/get/user/work/collections', getUserWorkCollectionsInput, getUserWorkCollectionsOutput, workService.getUserWorkCollections.bind(workService))
 
         // 聊天模块

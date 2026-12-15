@@ -2,7 +2,8 @@ import type { FileTypeEnum } from "../domain/model/enum/file.js"
 import type { FormParser } from "../lib/framework-ext.js"
 
 export interface FileStoragePort {
-    // 通过表单解析器写入,并返回文件路径
+    // 通过表单解析器写入文件
+    // 不要直接调用该方法,使用shareService调用
     writeFileByParser: (fileNameWithoutExt: string, parser: FormParser, accept: FileTypeEnum[]) => Promise<{
         filePath: string,
         fileType: FileTypeEnum,

@@ -5,13 +5,8 @@ import { db } from "../db.js"
 import { WorkCommentTable, WorkAttachmentTable, WorkTable, WorkCommentLikeTable, WorkCollectionTable, WorkCollectionRelationTable } from "../model/db-schema/work.js"
 import { v4 as uuidv4 } from "uuid";
 import { UserTable } from "../model/db-schema/user.js";
-import { ServerError } from "../../lib/app-error.js";
 import { BaseShareService } from "./base.js";
 import { WorkAttachmentTypeEnum, WorkCollectionTypeEnum, WorkPermissionEnum, WorkTypeEnum } from "../model/enum/work.js";
-import { FormParser, getFormJsonData } from "../../lib/framework-ext.js"
-import { createImageWorkInput } from "../model/dto/work.js"
-import type { Request } from "express"
-import { FileTypeEnum } from "../model/enum/file.js"
 
 export class WorkShareService extends BaseShareService {
     // 作品模块初始化逻辑
@@ -23,12 +18,14 @@ export class WorkShareService extends BaseShareService {
                 type : WorkCollectionTypeEnum.LIKE,
                 intro: "",
                 user_id: current.payload.userId,
+                image_id: "",
             },
             {
                 name: "",
                 type : WorkCollectionTypeEnum.COLLECT,
                 intro: "",
                 user_id: current.payload.userId,
+                image_id: "",
             },
         ]
 

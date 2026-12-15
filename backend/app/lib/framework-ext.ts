@@ -3,8 +3,9 @@ import { sscanf } from "scanf"
 import { AppError } from "./app-error.js"
 import fs from "fs"
 import { clientEvents } from "../domain/model/dto/event.js"
-import { FileTypeEnum } from '../domain/model/enum/file.js';
 import { getEnv } from '../helper/env.js';
+import z from 'zod/v4';
+import { convertFileTypeToExt, FileTypeEnum } from "../domain/model/enum/file.js"
 
 // 路由映射表
 export class RouteMap {
@@ -39,12 +40,14 @@ export class FormHeader {
 
     // 仅对文件字段有值,当字段为普通字段时以下为空字符串
     filename: string
-    contentType: FileTypeEnum
+    fileType: FileTypeEnum
+    fileExt: string
 
     constructor() {
         this.name = ""
         this.filename = ""
-        this.contentType = FileTypeEnum.JSON
+        this.fileType = FileTypeEnum.JSON
+        this.fileExt = ""
     }
 }
 
@@ -140,7 +143,7 @@ export class FormParser {
     private checkFileSize(size: number) {
         this.currentReadSize += size
         const mb = this.currentReadSize / 1024 / 1024
-        switch (this.currentFieldHeader.contentType) {
+        switch (this.currentFieldHeader.fileType) {
             case FileTypeEnum.JSON:
                 const maxJsonFileSize = Number(getEnv("MAX_JSON_FILE_SIZE"))
                 if (mb > maxJsonFileSize) {
@@ -161,7 +164,7 @@ export class FormParser {
                 }
                 break
             default:
-                throw new AppError(`未知的文件类型: ${this.currentFieldHeader.contentType}`)
+                throw new AppError(`未知的文件类型: ${this.currentFieldHeader.fileExt}`)
         }
     }
 
@@ -228,12 +231,15 @@ export class FormParser {
                         this.currentFieldHeader.filename = sscanf(ContentDispositionLines[2], " filename=\"%s\"")
                     }
                     if (headerLines[2]) {
-                        this.currentFieldHeader.contentType = this.getFileType(sscanf(headerLines[2], "Content-Type: %s"))
+                        this.currentFieldHeader.fileType = this.getFileType(sscanf(headerLines[2], "Content-Type: %s"))
+                    } else {
+                        this.currentFieldHeader.fileType = FileTypeEnum.JSON
                     }
-
+                    this.currentFieldHeader.fileExt = convertFileTypeToExt(this.currentFieldHeader.fileType)
+                    
                     // 验证文件类型是否合法
-                    if (!this.accept.includes(this.currentFieldHeader.contentType)) {
-                        throw new AppError(`不支持的文件类型: ${this.currentFieldHeader.contentType}`)
+                    if (!this.accept.includes(this.currentFieldHeader.fileType)) {
+                        throw new AppError(`不支持的文件类型: ${this.currentFieldHeader.fileExt}`)
                     }
 
                     // 执行provider回调,获取当前writer实例
@@ -289,6 +295,22 @@ export class FormParser {
             this.currentReject(error)
         }
     }
+
+    // 解析json字段
+    async parseJson<T extends z.ZodObject>(schema: T) {
+        const stream = new MemoryWritableStream<T>(schema)
+        const writer = stream.getWriter()
+
+        try {
+            await this.exec(async (fieldHeader: FormHeader) => {
+                return writer
+            }, [FileTypeEnum.JSON])
+            return stream.parse()
+        } catch (error) {
+            await writer.close()
+            throw error
+        }
+    }
 }
 
 // 内存WritableStream实现
@@ -311,26 +333,7 @@ class MemoryWritableStream<T extends z.ZodObject> extends WritableStream {
     }
 }
 
-// 仅暴露该方法,避免调用者忘记关闭writer,并自动解析表单json数据段
-export async function getFormJsonData<T extends z.ZodObject>(parser: FormParser, schema: T) {
-    const stream = new MemoryWritableStream<T>(schema)
-    const writer = stream.getWriter()
-
-    try {
-        await parser.exec(async (fieldHeader: FormHeader) => {
-            return writer
-        }, [FileTypeEnum.JSON])
-        return stream.parse()
-    } catch (error) {
-        await writer.close()
-        throw error
-    }
-}
-
 //////////////////////////////////////////////////////////////////////////////
-
-import z from 'zod/v4';
-import type { ZodInt } from 'zod/v4';
 
 /** openapi文档生成类 */
 class DocGen {

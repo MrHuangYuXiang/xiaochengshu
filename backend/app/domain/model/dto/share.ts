@@ -9,6 +9,7 @@ import { ReportTable } from "../db-schema/report.js";
 import { Table } from "drizzle-orm";
 import { WorkAttachmentTable, WorkCollectionTable, WorkCommentTable, WorkTable } from "../db-schema/work.js";
 import { UserTable } from "../db-schema/user.js";
+import { FileTable } from "../db-schema/file.js";
 
 // 转换drizzle表为zod对象
 const fromDrizzle = <T extends Table>(table: T) => {
@@ -64,3 +65,6 @@ export const chatMessageSchema = fromDrizzle(ChatMessageTable)
 
 // 举报模型
 export const reportSchema = fromDrizzle(ReportTable)
+
+// 文件模型
+export const fileSchema = fromDrizzle(FileTable)

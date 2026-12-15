@@ -36,16 +36,20 @@ import {
   getUserWorkCollectionsInput,
   getUserWorkCollectionsOutput,
   createImageWorkInput,
+  addWorkToCollectionInput,
+  getWorkAttachmentsInput,
+  getWorkAttachmentsOutput,
 } from "../model/dto/work.js";
 import { v4 as uuidv4 } from "uuid";
 import { handleRawSqlRes } from "../../helper/sql.js";
-import { FormParser, getFormJsonData } from "../../lib/framework-ext.js";
+import { FormParser } from "../../lib/framework-ext.js";
 import { AppError, ServerError, throwServerBusy } from "../../lib/app-error.js";
 import { WorkAttachmentTypeEnum, WorkCollectionTypeEnum, WorkPermissionEnum, WorkTypeEnum } from "../model/enum/work.js";
 import { FileTypeEnum } from "../model/enum/file.js";
 import { getTableConfig } from "drizzle-orm/mysql-core";
 import { ClientChatMessageTypeEnum } from "../model/enum/chat.js";
 import { getPage, getRequestBody, getRequestPage } from "../model/dto/index.js";
+import { FileTable } from "../model/db-schema/file.js";
 
 export class WorkService extends BaseService {
   /** 获取作品详情 */
@@ -56,8 +60,10 @@ export class WorkService extends BaseService {
     const workId = body.workId
     const followRelationSubQuery = this.userShareService.getFollowRelationSubQuery()
 
+    // 点赞聚合数据子查询
     const likeSubQuery = this.workShareService.getLikeSubQuery()
 
+    // 收藏聚合数据子查询
     const collectSubQuery = db
       .select({
         collectWorkId: WorkCollectionRelationTable.work_id,
@@ -73,6 +79,16 @@ export class WorkService extends BaseService {
       .groupBy(WorkCollectionRelationTable.work_id)
       .as("collectSubQuery");
 
+    // 附件聚合数据子查询
+    const attachmentSubQuery = db
+      .select({
+        workId: WorkAttachmentTable.work_id,
+        attachmentCount: sql<number>`COUNT(${WorkAttachmentTable.id})`.as("attachmentCount"),
+      })
+      .from(WorkAttachmentTable)
+      .groupBy(WorkAttachmentTable.work_id)
+      .as("attachmentSubQuery");
+
     const work = await db.select({
       user: followRelationSubQuery.user,
       work: {
@@ -82,36 +98,40 @@ export class WorkService extends BaseService {
       isLiked: sql<number>`CASE WHEN likeSubQuery.isLiked IS NULL THEN 0 ELSE likeSubQuery.isLiked END`,
       collectCount: sql<number>`CASE WHEN collectSubQuery.collectCount IS NULL THEN 0 ELSE collectSubQuery.collectCount END`,
       isCollected: sql<number>`CASE WHEN collectSubQuery.isCollected IS NULL THEN 0 ELSE collectSubQuery.isCollected END`,
+      attachmentCount: sql<number>`CASE WHEN attachmentSubQuery.attachmentCount IS NULL THEN 0 ELSE attachmentSubQuery.attachmentCount END`,
     }).
       from(WorkTable).
       where(eq(WorkTable.id, workId)).
       leftJoin(followRelationSubQuery, eq(WorkTable.user_id, followRelationSubQuery.user.id)).
       leftJoin(likeSubQuery, eq(WorkTable.id, likeSubQuery.workId)).
-      leftJoin(collectSubQuery, eq(WorkTable.id, collectSubQuery.collectWorkId))
-
-    if (!work[0]) {
-      res.json(getWorkDetailOutput.parse({
-        work: undefined,
-      }))
-      return
-    }
-
-    // 查询作品附件
-    const attachments = await db.
-      select().
-      from(WorkAttachmentTable).
-      where(and(
-        eq(WorkAttachmentTable.work_id, workId),
-        not(eq(WorkAttachmentTable.type, WorkAttachmentTypeEnum.COVER)),
-      ))
+      leftJoin(collectSubQuery, eq(WorkTable.id, collectSubQuery.collectWorkId)).
+      leftJoin(attachmentSubQuery, eq(WorkTable.id, attachmentSubQuery.workId))
 
     res.json(getWorkDetailOutput.parse({
-      work: {
-        ...work[0],
-        attachments: attachments,
-      },
+      work: work[0],
     }))
   }
+
+  // 获取作品附件
+  async getWorkAttachments(req: Request, res: Response) {
+    const current = getCurrent()
+    const body = getRequestBody<typeof getWorkAttachmentsInput>(res)
+
+    const attachments = await current.tx.
+      select({
+        attachment: WorkAttachmentTable,
+        file: FileTable,
+      }).
+      from(WorkAttachmentTable).
+      leftJoin(FileTable, eq(WorkAttachmentTable.file_id, FileTable.id)).
+      where(eq(WorkAttachmentTable.work_id, body.workId))
+
+    res.json(getWorkAttachmentsOutput.parse({
+      attachments: attachments,
+    }))
+  }
+
+
 
   /**
    * 获取用户公开作品
@@ -241,12 +261,12 @@ export class WorkService extends BaseService {
     const images: Array<typeof WorkAttachmentTable.$inferInsert> = []
 
     // 解析json数据
-    const jsonData = await getFormJsonData(formParser, createVideoWorkInput)
+    const jsonData = await formParser.parseJson(createVideoWorkInput)
     for (let i = 0; i < 2; i++) {
       const imageId = uuidv4()
       let workType: WorkAttachmentTypeEnum
       
-      const writeRes = await this.fileStorage.writeFileByParser(
+      const { fileId } = await this.shareService.writeFileByParser(
         `/work-attachments/${imageId}`,
         formParser,
         [FileTypeEnum.MP4]
@@ -256,13 +276,13 @@ export class WorkService extends BaseService {
       if (i === 0) {
         workType = WorkAttachmentTypeEnum.COVER
       } else {
-        workType = WorkAttachmentTypeEnum.VIDEO
+        workType = WorkAttachmentTypeEnum.NORMAL
       }
 
       images.push({
         id: imageId,
         work_id: workId,
-        path: writeRes.filePath,
+        file_id: fileId,
         type: workType,
       })
     }
@@ -290,12 +310,12 @@ export class WorkService extends BaseService {
     const images: Array<typeof WorkAttachmentTable.$inferInsert> = []
 
     // 解析json数据
-    const jsonData = await getFormJsonData(formParser, createImageWorkInput)
+    const jsonData = await formParser.parseJson(createImageWorkInput)
     for (let i = 0; i < jsonData.attachmentCount; i++) {
       const imageId = uuidv4()
       let workType: WorkAttachmentTypeEnum
       
-      const writeRes = await this.fileStorage.writeFileByParser(
+      const { fileId } = await this.shareService.writeFileByParser(
         `/work-attachments/${imageId}`,
         formParser,
         [FileTypeEnum.JPG, FileTypeEnum.PNG]
@@ -305,13 +325,13 @@ export class WorkService extends BaseService {
       if (i === 0) {
         workType = WorkAttachmentTypeEnum.COVER
       } else {
-        workType = WorkAttachmentTypeEnum.IMAGE
+        workType = WorkAttachmentTypeEnum.NORMAL
       }
 
       images.push({
         id: imageId,
         work_id: workId,
-        path: writeRes.filePath,
+        file_id: fileId,
         type: workType,
       })
     }
@@ -439,13 +459,36 @@ export class WorkService extends BaseService {
   /** 创建作品合集 */
   async createWorkCollection(req: Request, res: Response) {
     const current = getCurrent()
-    const body = getRequestBody<typeof createWorkCollectionInput>(res)
+    const formParser = new FormParser(req)
+    const collectionId = uuidv4()
+
+    // 解析json数据
+    const jsonData = await formParser.parseJson(createWorkCollectionInput)
+    // 解析封面文件
+    const { fileId } = await this.shareService.writeFileByParser(`/work-collection-image/${collectionId}`, formParser, [FileTypeEnum.JSON])
 
     await current.tx.insert(WorkCollectionTable).values({
+      id: collectionId,
       type: WorkCollectionTypeEnum.CUSTOM,
-      name: body.name,
+      name: jsonData.name,
       user_id: current.payload.userId,
+      image_id: fileId,
     })
+  }
+
+  // 添加作品到合集
+  async addWorkToCollection(req: Request, res: Response) {
+    const current = getCurrent()
+    const body = getRequestBody<typeof addWorkToCollectionInput>(res)
+    const relations: typeof WorkCollectionRelationTable.$inferInsert[] = []
+
+    for (const workId of body.workIds) {
+      relations.push({
+        collection_id: body.collectionId,
+        work_id: workId,
+      })
+    }
+    await current.tx.insert(WorkCollectionRelationTable).values(relations)
   }
 
   /** 获取用户的作品合集 */
@@ -471,10 +514,12 @@ export class WorkService extends BaseService {
         collection: WorkCollectionTable,
         work: WorkTable,
         workCount: sql<number>`COALESCE(${relatedWorkIds.workCount}, 0)`,
+        imageFile: FileTable,
       }).
       from(WorkCollectionTable).
       leftJoin(relatedWorkIds, eq(WorkCollectionTable.id, relatedWorkIds.collectionId)).
       leftJoin(WorkTable, eq(relatedWorkIds.workId, WorkTable.id)).
+      leftJoin(FileTable, eq(WorkCollectionTable.image_id, FileTable.id)).
       where(eq(WorkCollectionTable.user_id, body.userId)).
       offset(offset).
       limit(limit)

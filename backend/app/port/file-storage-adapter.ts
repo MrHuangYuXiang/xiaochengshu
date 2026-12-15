@@ -3,12 +3,10 @@ import fs from "fs"
 import path from "path"
 import { Writable } from "stream"
 import { getEnv } from "../helper/env.js";
-import { AppError } from "../lib/app-error.js";
-import { FileTypeEnum } from "../domain/model/enum/file.js";
 import type { FormHeader, FormParser } from "../lib/framework-ext.js";
 import { execCommandLineProgram } from "../lib/command-line.js";
 import { getCurrent } from "../lib/local-stroage.js";
-import { writer } from "repl";
+import { convertFileTypeToExt, FileTypeEnum } from "../domain/model/enum/file.js";
 
 class baseFileStorageAdapter {
     protected getFilePath(fileName: string) {
@@ -28,14 +26,14 @@ export class LocalFileStorageAdapter extends baseFileStorageAdapter implements F
     async writeFileByParser(filePathWithoutExt: string, parser: FormParser, accept: FileTypeEnum[]) {
         const current = getCurrent()
         let writer: WritableStreamDefaultWriter<Buffer> | undefined
-        let fileType: FileTypeEnum | undefined
+        let fileType: FileTypeEnum | undefined 
         let filePath = ""
         let realPath = ""
 
         try {
             await parser.exec(async (fieldHeader: FormHeader) => {
-                fileType = fieldHeader.contentType
-                filePath = `${filePathWithoutExt}${fileType}`
+                fileType = fieldHeader.fileType
+                filePath = `${filePathWithoutExt}${convertFileTypeToExt(fileType)}`
                 realPath = this.getFilePath(filePath)
 
                 // 保存本次写入的文件路径

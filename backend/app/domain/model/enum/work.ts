@@ -1,9 +1,7 @@
 // 作品附件类型枚举
 export enum WorkAttachmentTypeEnum {
-    // 图片
-    IMAGE = 1,
-    // 视频
-    VIDEO = 2,
+    // 普通
+    NORMAL = 1,
     // 封面
     COVER = 3,
 }
