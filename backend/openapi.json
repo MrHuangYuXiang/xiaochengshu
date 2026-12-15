@@ -626,11 +626,11 @@
                       "required": [
                         "user",
                         "work",
-                        "attachments",
                         "likeCount",
                         "collectCount",
                         "isLiked",
-                        "isCollected"
+                        "isCollected",
+                        "attachmentCount"
                       ],
                       "properties": {
                         "user": {
@@ -744,9 +744,83 @@
                           },
                           "nullable": false
                         },
-                        "attachments": {
-                          "type": "array",
-                          "items": {
+                        "likeCount": {
+                          "type": "number",
+                          "nullable": false
+                        },
+                        "collectCount": {
+                          "type": "number",
+                          "nullable": false
+                        },
+                        "isLiked": {
+                          "type": "number",
+                          "nullable": false
+                        },
+                        "isCollected": {
+                          "type": "number",
+                          "nullable": false
+                        },
+                        "attachmentCount": {
+                          "type": "number",
+                          "nullable": false
+                        }
+                      },
+                      "nullable": false
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "请求体参数",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "workId"
+                ],
+                "properties": {
+                  "workId": {
+                    "type": "string",
+                    "nullable": false
+                  }
+                },
+                "nullable": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/get/work/attachments": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "响应模型",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "attachments"
+                  ],
+                  "properties": {
+                    "attachments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "attachment",
+                          "file"
+                        ],
+                        "properties": {
+                          "attachment": {
                             "type": "object",
                             "required": [
                               "id",
@@ -754,7 +828,7 @@
                               "updated_at",
                               "type",
                               "work_id",
-                              "path"
+                              "file_id"
                             ],
                             "properties": {
                               "id": {
@@ -777,31 +851,48 @@
                                 "type": "string",
                                 "nullable": false
                               },
-                              "path": {
+                              "file_id": {
                                 "type": "string",
                                 "nullable": false
                               }
                             },
                             "nullable": false
                           },
-                          "nullable": false
+                          "file": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "type",
+                              "path"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "type": {
+                                "type": "number",
+                                "nullable": false
+                              },
+                              "path": {
+                                "type": "string",
+                                "nullable": false
+                              }
+                            },
+                            "nullable": false
+                          }
                         },
-                        "likeCount": {
-                          "type": "number",
-                          "nullable": false
-                        },
-                        "collectCount": {
-                          "type": "number",
-                          "nullable": false
-                        },
-                        "isLiked": {
-                          "type": "number",
-                          "nullable": false
-                        },
-                        "isCollected": {
-                          "type": "number",
-                          "nullable": false
-                        }
+                        "nullable": false
                       },
                       "nullable": false
                     }
@@ -968,7 +1059,7 @@
                               "updated_at",
                               "type",
                               "work_id",
-                              "path"
+                              "file_id"
                             ],
                             "properties": {
                               "id": {
@@ -991,7 +1082,7 @@
                                 "type": "string",
                                 "nullable": false
                               },
-                              "path": {
+                              "file_id": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -1176,7 +1267,7 @@
                               "updated_at",
                               "type",
                               "work_id",
-                              "path"
+                              "file_id"
                             ],
                             "properties": {
                               "id": {
@@ -1199,7 +1290,7 @@
                                 "type": "string",
                                 "nullable": false
                               },
-                              "path": {
+                              "file_id": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -1384,7 +1475,7 @@
                               "updated_at",
                               "type",
                               "work_id",
-                              "path"
+                              "file_id"
                             ],
                             "properties": {
                               "id": {
@@ -1407,7 +1498,7 @@
                                 "type": "string",
                                 "nullable": false
                               },
-                              "path": {
+                              "file_id": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -1592,7 +1683,7 @@
                               "updated_at",
                               "type",
                               "work_id",
-                              "path"
+                              "file_id"
                             ],
                             "properties": {
                               "id": {
@@ -1615,7 +1706,7 @@
                                 "type": "string",
                                 "nullable": false
                               },
-                              "path": {
+                              "file_id": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -1800,7 +1891,7 @@
                               "updated_at",
                               "type",
                               "work_id",
-                              "path"
+                              "file_id"
                             ],
                             "properties": {
                               "id": {
@@ -1823,7 +1914,7 @@
                                 "type": "string",
                                 "nullable": false
                               },
-                              "path": {
+                              "file_id": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -2003,7 +2094,7 @@
                               "updated_at",
                               "type",
                               "work_id",
-                              "path"
+                              "file_id"
                             ],
                             "properties": {
                               "id": {
@@ -2026,7 +2117,7 @@
                                 "type": "string",
                                 "nullable": false
                               },
-                              "path": {
+                              "file_id": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -3079,6 +3170,56 @@
         }
       }
     },
+    "/add/work/to/collection": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "响应模型",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [],
+                  "properties": {},
+                  "nullable": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "description": "请求体参数",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "collectionId",
+                  "workIds"
+                ],
+                "properties": {
+                  "collectionId": {
+                    "type": "string",
+                    "nullable": false
+                  },
+                  "workIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "nullable": false
+                    },
+                    "nullable": false
+                  }
+                },
+                "nullable": false
+              }
+            }
+          }
+        }
+      }
+    },
     "/get/user/work/collections": {
       "post": {
         "parameters": [],
@@ -3100,6 +3241,7 @@
                         "required": [
                           "collection",
                           "work",
+                          "imageFile",
                           "workCount"
                         ],
                         "properties": {
@@ -3111,7 +3253,8 @@
                               "updated_at",
                               "type",
                               "name",
-                              "user_id"
+                              "user_id",
+                              "image_id"
                             ],
                             "properties": {
                               "id": {
@@ -3135,6 +3278,10 @@
                                 "nullable": false
                               },
                               "user_id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "image_id": {
                                 "type": "string",
                                 "nullable": false
                               }
@@ -3179,6 +3326,39 @@
                               },
                               "permission": {
                                 "type": "number",
+                                "nullable": false
+                              }
+                            },
+                            "nullable": true
+                          },
+                          "imageFile": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "created_at",
+                              "updated_at",
+                              "type",
+                              "path"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "created_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "nullable": false
+                              },
+                              "type": {
+                                "type": "number",
+                                "nullable": false
+                              },
+                              "path": {
+                                "type": "string",
                                 "nullable": false
                               }
                             },

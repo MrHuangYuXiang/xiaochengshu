@@ -261,7 +261,7 @@ export class WorkService extends BaseService {
     const images: Array<typeof WorkAttachmentTable.$inferInsert> = []
 
     // 解析json数据
-    const jsonData = await formParser.parseJson(createVideoWorkInput)
+    const jsonData = await formParser.execByJson(createVideoWorkInput)
     for (let i = 0; i < 2; i++) {
       const imageId = uuidv4()
       let workType: WorkAttachmentTypeEnum
@@ -310,7 +310,7 @@ export class WorkService extends BaseService {
     const images: Array<typeof WorkAttachmentTable.$inferInsert> = []
 
     // 解析json数据
-    const jsonData = await formParser.parseJson(createImageWorkInput)
+    const jsonData = await formParser.execByJson(createImageWorkInput)
     for (let i = 0; i < jsonData.attachmentCount; i++) {
       const imageId = uuidv4()
       let workType: WorkAttachmentTypeEnum
@@ -463,9 +463,13 @@ export class WorkService extends BaseService {
     const collectionId = uuidv4()
 
     // 解析json数据
-    const jsonData = await formParser.parseJson(createWorkCollectionInput)
+    const jsonData = await formParser.execByJson(createWorkCollectionInput)
     // 解析封面文件
-    const { fileId } = await this.shareService.writeFileByParser(`/work-collection-image/${collectionId}`, formParser, [FileTypeEnum.JSON])
+    const { fileId } = await this.shareService.writeFileByParser(
+      `/work-collection-image/${collectionId}`, 
+      formParser, 
+      [FileTypeEnum.JPG, FileTypeEnum.PNG],
+    )
 
     await current.tx.insert(WorkCollectionTable).values({
       id: collectionId,

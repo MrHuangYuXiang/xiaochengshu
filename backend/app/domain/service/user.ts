@@ -20,7 +20,7 @@ import { getRequestBody, getRequestPage } from "../model/dto/index.js";
 import type { Request, Response } from "express";
 import { getEnv } from "../../helper/env.js";
 import { genJWT } from "../../helper/jwt.js";
-import { FormParser, getFormJsonData } from "../../lib/framework-ext.js";
+import { FormParser } from "../../lib/framework-ext.js";
 import { v4 as uuidv4 } from "uuid";
 import { heartbeatClientEvent, ClientEventType } from "../model/dto/event.js";
 import { AppError } from "../../lib/app-error.js";
@@ -186,7 +186,7 @@ export class UserService extends BaseService {
         const parser = new FormParser(req)
         let avatarPath = ""
 
-        const jsonData = await getFormJsonData(parser, updateUserInput)
+        const jsonData = await parser.execByJson(updateUserInput)
         const user: Record<string, any> = {
             name: jsonData.name,
             desc: jsonData.desc,

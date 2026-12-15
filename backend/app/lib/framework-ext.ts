@@ -297,7 +297,7 @@ export class FormParser {
     }
 
     // 解析json字段
-    async parseJson<T extends z.ZodObject>(schema: T) {
+    async execByJson<T extends z.ZodObject>(schema: T) {
         const stream = new MemoryWritableStream<T>(schema)
         const writer = stream.getWriter()
 
